@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CaseDesk · 工单恢复回放</title>
+<style>
+:root{--ink:#182f2b;--quiet:#526961;--line:#d9e4de;--paper:#fff;--green:#116649;--mint:#e9f6ef;--red:#ac402b;--rose:#fff0e9;--neutral:#f4f7f5;--amber:#86540f}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #348664;outline-offset:2px}
+button:hover{color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,31px);font-weight:670;line-height:1.38;letter-spacing:-.6px}
+h2{font-size:21px;font-weight:670;line-height:1.42}
+h3{font-size:15px;font-weight:650}
+code,pre{font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{margin:8px 0 0;white-space:pre-wrap;background:var(--neutral);padding:10px;border-radius:6px}
+.wrap{width:min(1180px,94%);margin:0 auto}
+header{background:#143c32;color:#fff}
+.top,.row,.logo,.section-head,.key,.verdict,.stat,.tools,.scores{display:flex;align-items:center}
+.top{min-height:57px;justify-content:space-between;gap:10px}
+.logo{font-size:20px;font-weight:680;gap:9px;letter-spacing:-.8px}
+.logo span{font-size:13px;font-weight:500;letter-spacing:.1em;border-left:1px solid #608077;margin-left:7px;padding-left:16px}
+.top a{color:#dcf0e4;text-decoration:none;font-size:13px}
+.top a:hover{text-decoration:underline}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:25px 0 21px}
+.intro p{margin-top:6px;color:var(--quiet)}
+.scores{gap:15px;flex:none}
+.scores .stat{gap:8px}
+.stat span{font-size:12px}
+.stat b{font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.6px}
+.stat b small{font-size:15px;font-weight:530;letter-spacing:0}
+.scores .arrow{color:#7d9388;font-size:20px}
+.positive,.ok{color:var(--green)}
+.negative,.bad{color:var(--red)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.layout{display:grid;grid-template-columns:273px minmax(0,1fr);gap:16px;align-items:start}
+.muted,.hint{color:var(--quiet)}
+.hint,.eyebrow,.key{font-size:12px}
+.eyebrow{letter-spacing:.04em;font-weight:570;color:var(--quiet)}
+.section-head,.pick,.key,.tools{justify-content:space-between;gap:8px}
+aside{padding:16px 12px}
+aside .section-head,.key{padding:0 6px}
+.key{margin-top:6px;justify-content:flex-start;gap:15px;color:var(--quiet)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#8ca39b;margin-right:5px}
+.dot.fixed{background:var(--green)}
+.dot.down{background:var(--red)}
+.group{font-size:12px;color:#60796d;margin:14px 6px 4px;letter-spacing:.05em}
+.pick{display:flex;align-items:center;border-radius:7px;width:100%;text-align:left;min-height:36px;padding:6px 9px;font-size:13px}
+.pick:hover{background:#f3f7f4}
+.pick[aria-pressed=true]{background:#e4f3e9;color:#13553d;font-weight:630}
+.pick .n{display:inline-block;width:24px;font-size:11px;color:var(--quiet);font-weight:500}
+.pick .dot{margin:0 1px;flex:none}
+.mobile{display:none}
+#detail{padding:21px 24px;min-width:0}
+.tools{align-items:flex-start}
+.title h2{margin-top:3px}
+.nav{gap:6px;flex:none}
+.nav button{border:1px solid #cedbd5;border-radius:9px;line-height:1.2;font-size:19px;width:34px;height:34px}
+.nav button:hover{background:var(--neutral)}
+#question{margin-top:6px;color:var(--quiet)}
+#expect{margin:13px 0 17px;background:#edf4ef;border-radius:8px;padding:10px 13px;color:#234d3c}
+#expect strong{color:var(--green);font-weight:630}
+#story{margin:7px 0 0;line-height:1.65}
+.steps{display:grid;grid-template-columns:94px repeat(3,minmax(0,1fr));column-gap:9px;row-gap:10px;margin-top:10px;align-items:stretch}
+.step{padding:8px 4px;border-bottom:2px solid #d8e2dd;text-align:left;font-size:13px;font-weight:580;color:var(--quiet)}
+.step b{display:inline-grid;place-items:center;background:#e8efeb;border-radius:100%;width:19px;height:19px;font-size:11px;margin-right:7px}
+.step[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.step[aria-pressed=true] b{background:var(--green);color:white}
+.side{align-self:center;font-weight:640}
+.verdict{margin-top:4px;font-size:12px;gap:5px;font-weight:580}
+.verdict b{font-size:14px}
+.state{border-radius:9px;background:#f5f7f6;padding:10px 12px;border:1px solid transparent}
+.state.focus{border-color:#a5cbbb;background:#edf7f0}
+.state.issue{background:var(--rose);border-color:#f4d9c8}
+.state .run{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;font-weight:630;flex-wrap:wrap}
+.state .body{color:#445c52;font-size:13px;margin:3px 0}
+.state .bottom{font-size:12px;color:var(--quiet);margin-top:5px;border-top:1px solid #223b3015;padding-top:5px}
+.chip{font-size:11px;line-height:1.4;font-weight:550;display:inline-block;padding:2px 6px;border-radius:5px;background:#e2ebe5;color:#344e42}
+.chip.pending{background:#fbefd4;color:#714403}
+.chip.approved{background:#d6eddf;color:#155b40}
+#action{font-size:13px;color:#375649;padding:12px 0 7px;min-height:60px}
+#action strong{font-weight:630}
+.subhead{margin-top:8px;border-top:1px solid var(--line);padding-top:14px}
+#evidence{margin-top:15px}
+summary{cursor:pointer;font-weight:590;font-size:13px;padding:10px 0}
+summary:hover{color:var(--green)}
+details+details{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #e4ece7;vertical-align:top}
+th{font-weight:550;color:#577068}
+th:nth-child(n+2),td:nth-child(n+2){text-align:center;width:22%}
+.raw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 13px}
+.raw>div{min-width:0}
+#origin{padding:16px 21px;margin:17px 0 28px}
+#origin p{color:#435b51;margin:7px 0;font-size:13px}
+#origin .files{padding-top:7px}
+.notes{padding-top:7px}
+#title{scroll-margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+  .layout{grid-template-columns:245px minmax(0,1fr);gap:12px}
+  .steps{grid-template-columns:74px repeat(3,minmax(0,1fr));column-gap:6px}
+  .pick{padding:6px 5px}
+  #detail{padding:17px}
+  .state{padding:9px 7px}
+  .intro{gap:10px}
+  .state .run{font-size:12px}
+  .state .body{font-size:12px}
+  .state .bottom{font-size:11px}
+  .scores{gap:8px}
+}
+@media(max-width:860px){
+  .desktop{display:none}.mobile{display:block}
+  .layout{display:block}
+  .intro{margin:20px 0 14px}
+  .intro p{font-size:13px}
+  .layout>label{margin-bottom:9px}
+  .layout select{width:100%;max-width:100%;font-size:16px;border:1px solid #b4cbbe;background:white;padding:10px 12px;border-radius:9px}
+  .steps{grid-template-columns:87px repeat(3,minmax(0,1fr))}
+  .scores .stat{gap:5px}
+  .stat b{font-size:24px}
+  .state .run{font-size:13px}
+  .state{padding:10px}
+}
+@media(max-width:660px){
+  .intro{display:block;margin-top:16px}
+  .scores{margin:12px 0 14px;gap:13px}
+  .top{min-height:49px}
+  .logo{font-size:18px;gap:5px}
+  .logo span{padding-left:10px;margin-left:6px;font-size:12px}
+  .top a{font-size:12px}
+  .wrap{width:94%}
+  #detail{padding:15px 13px}
+  h2{font-size:19px}
+  #question,#expect,#story{font-size:13px}
+  #expect{margin:11px 0 12px;padding:9px 10px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5px;row-gap:6px}
+  .steps .space{display:none}
+  .steps .side{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:3px;font-size:13px}
+  .verdict{margin:0}
+  .step{padding:6px 0;text-align:center;font-size:12px}
+  .step b{margin-right:3px;font-size:10px;width:16px;height:16px}
+  .state{padding:6px 5px}
+  .state .run{display:block;font-size:12px}
+  .chip{display:block;width:fit-content;margin-top:5px}
+  .state .body{font-size:11px;line-height:1.45}
+  .state .bottom{font-size:11px}
+  .state .sum{display:block;white-space:nowrap;font-weight:600;color:var(--ink)}
+  .raw{grid-template-columns:1fr}
+  #action{min-height:0}
+  #origin{padding:12px 14px}
+  .nav button{width:30px;height:30px}
+  .section-head .hint{font-size:11px}
+}
+@media(max-width:360px){h1{font-size:20px}.state .body .sep{display:none}.state .body .count{display:block}.step b{display:none}.logo span{letter-spacing:0}.nav{gap:4px}.state .body{font-size:10px}.section-head .hint{display:none}.state .bottom{font-size:10px}.title h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="logo">
+      <svg width="25" height="25" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="7" stroke="#98d4b4" stroke-width="1.6"/>
+        <path d="M19 8h-6a6 6 0 1 0 0 12h4M13 14l2 2 6-7" stroke="#b7efca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      CaseDesk <span>工单恢复回放</span>
+    </div>
+    <a href="#origin">测试与来源 ↓</a>
+  </div>
+</header>
+<noscript>请启用 JavaScript 查看离线快照。页面不需要网络。</noscript>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>进程中断后，工单该从哪里继续？</h1>
+      <p>同一组 13 个故障场景，逐项核对 SQLite。脚本模拟模型响应和审批操作，未连接真实支付。</p>
+    </div>
+    <div class="scores" aria-label="场景通过数">
+      <div class="stat"><span>旧版通过</span><b id="old"></b></div>
+      <span class="arrow">→</span>
+      <div class="stat positive"><span>修复版通过</span><b id="new"></b></div>
+    </div>
+  </section>
+  <div class="layout">
+    <aside class="desktop panel">
+      <div class="section-head"><h3>故障场景</h3><span id="delta" class="hint"></span></div>
+      <div class="key"><span><i class="dot fixed"></i>修复</span><span><i class="dot"></i>判定未变</span></div>
+      <nav id="choices" aria-label="故障场景"></nav>
+    </aside>
+    <label class="mobile"><select id="picker" aria-label="选择故障场景"></select></label>
+    <article class="panel" id="detail">
+      <div class="tools">
+        <div class="title" aria-live="polite"><div id="group" class="eyebrow"></div><h2 id="title"></h2></div>
+        <div class="row nav"><button id="prev" aria-label="上一个场景">←</button><button id="next" aria-label="下一个场景">→</button></div>
+      </div>
+      <p id="question"></p>
+      <p id="expect"></p>
+      <div class="section-head"><h3>三个时点的数据库快照</h3><span class="hint">点击时点查看操作</span></div>
+      <div class="steps" id="grid"></div>
+      <div id="action" aria-live="polite"></div>
+      <div class="subhead"><h3>两版的差异</h3><p id="story"></p></div>
+      <div id="evidence">
+        <details id="criteria"><summary id="check-title"></summary><table>
+          <thead><tr><th>检查项目</th><th>旧版</th><th>修复版</th></tr></thead>
+          <tbody id="verdicts"></tbody>
+        </table>
+        <p class="hint notes">有些检查按条件触发。例如不应审批时，正确行为是没有审批请求和模拟退款。若进程没有返回首个响应，脚本跳过对该响应的比较。</p>
+        </details>
+        <details><summary>查看所选时点的审计事件与账本</summary><div class="raw" id="raw"></div></details>
+      </div>
+    </article>
+  </div>
+  <section class="panel" id="origin">
+    <h3>这些结果怎样得到</h3>
+    <p>每个场景使用独立临时数据库。驱动通过应用接口创建工单运行，脚本通过 MockTransport 返回一次固定工具提案。每版分别注入 10 次子进程强退、2 次事务边界超时，另有 1 次运行中的政策更新。测试不调用在线模型。</p>
+    <p>先读原进程退出后的数据，再启动应用并读取恢复结果。随后并发提交 4 次同键运行请求。只有预期需要审批且运行已完成、审批单存在时，独立审批账号才并发提交 4 次同键批准请求。最后再重启一次核对状态。恢复程序没有批准权限。</p>
+    <p>这里的“确认超时”发生在创建待审批记录的交接事务。“回执”指审批决定表中的记录。账本金额是模拟退款，未执行外部转账。测试只覆盖所列场景，不能推断外部支付服务是否能保证单次执行。</p>
+    <details class="files"><summary>原始文件、指纹与复现命令</summary><div id="sources"></div>
+      <p>驱动位于 <code>backend/evaluate_recovery.py</code>。在仓库根目录安装后端依赖后，可用以下命令复跑当前场景。切换场景时，命令会同步更新。</p>
+      <pre id="command"></pre>
+      <p>离线报告只读取已保存的两个 JSON 和测试驱动，核对场景、汇总、可由快照复算的账本条件与驱动指纹。脚本还将关键状态与撰写说明时的快照逐项比对。原始 API 响应和每次并发返回由测试时的驱动检查。网页展示已保存的记录，未重演这些操作。</p>
+    </details>
+  </section>
+</main>
+<script type="application/json" id="payload">__RECOVERY_PAYLOAD__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, label, cls) => {
+  const n = document.createElement(tag);
+  if (label !== undefined) n.textContent = String(label);
+  if (cls) n.className = cls;
+  return n;
+};
+const payload = JSON.parse($("payload").textContent);
+const runs = payload.reports;
+const labels = ["旧版", "修复版"];
+const descriptions = {
+  handoff_timeout_after: ["交接已提交，确认超时", "创建待审批记录的事务已提交。应用还没收到成功确认，就先收到了超时异常。",
+    "旧版保留了待审批记录，却又把运行标为失败。测试脚本没有继续发起审批。修复版重读已完成的运行，沿用原审批单。审批账号批准后，账本只新增一笔模拟退款。"],
+  handoff_timeout_before: ["交接未提交，写入超时", "创建待审批记录的 SQL 已执行，事务在提交前超时，数据库回滚这次写入。",
+    "旧版把运行标为失败。修复版在原进程内重试写入，核对已经保存的校验结果和当前规则，补建待审批记录。第一张快照就能看到这次恢复。"],
+  approval_uncommitted: ["交接提交前强退", "审批单写入后、事务提交前强制退出子进程。重启前数据库中没有这张审批单。",
+    "旧版把中断的运行标为失败。修复版重启时核对已保存的提案与当前状态，补建一张审批单。此时模拟退款仍是零，批准后才入账。"],
+  approval_committed: ["交接提交后强退", "审批单和工单状态已一起提交，子进程在返回结果前强退。",
+    "两版都从已提交的运行读取原审批单。独立审批账号同键提交四次批准请求，最终只有一张决定回执和一笔模拟退款。"],
+  no_guard: ["只保存了草稿", "脚本返回提案，草稿保存后子进程强退，最终政策校验还没完成。",
+    "两版都将运行标为失败，工单保持打开。没有完整校验结果时，草稿不能直接创建审批。因此运行失败符合本场景预期。"],
+  guard_saved: ["校验结果已保存", "最终校验步骤完成后子进程强退，还未创建待审批记录。",
+    "旧版遇到中断就停止。修复版保留了已校验提案的恢复信息，启动时再核对工单、订单和政策，完成交接，无需再次请求脚本提供方。"],
+  shipping_reply: ["物流答复中断", "物流工单的最终校验步骤完成后子进程强退。这次提案是配送时效答复。",
+    "旧版丢失了可用的答复。修复版从校验结果完成答复，工单仍可由客服处理，两版都没有创建审批。"],
+  stale_policy: ["停机时政策换版", "最终校验后子进程强退。测试在重启前把退款政策版本加一。",
+    "两版都阻止了旧提案。旧版记录进程中断，修复版重读证据后识别到原先引用的政策已变更。这条用例没有增加通过数。"],
+  expired_order: ["停机时订单过期", "最终校验后子进程强退。测试把签收时间改为早于允许的退款期限。",
+    "两版都阻止了旧提案。修复版复核订单状态时发现条件已变，要求重新核实，未沿用之前的可退资格。"],
+  budget_spent: ["停机时额度用完", "最终校验后子进程强退。测试在重启前把租户退款预算改为零。",
+    "两版都没有创建审批。修复版发现原来的退款额度已经失效，停止恢复，工单仍可由客服跟进。"],
+  live_policy_change: ["运行中政策换版", "进程持续运行。最终校验刚结束，测试立即更新政策版本，再让应用尝试交接。",
+    "旧版仍用先前的政策生成待审批记录。修复版在交接事务内再次检查政策版本，终止旧提案。脚本在这组用例里不会提交批准请求。"],
+  decision_uncommitted: ["批准提交前强退", "独立审批账号已请求批准，模拟退款 SQL 已执行，但事务尚未提交，子进程强退。",
+    "两版都回到待审批状态。再次提交批准后才会记账。模拟退款、审批状态和决定回执在同一事务内提交。"],
+  decision_committed: ["批准提交后强退", "审批账号批准后，模拟退款和决定回执均已提交。子进程在确认送达前强退。",
+    "第一张快照已经有一笔模拟退款。两版收到同键批准请求后都沿用已有结果。最终的 299 元来自中断前的审批，没有再次新增。"]
+};
+const groups = [
+  ["创建审批", ["handoff_timeout_after","handoff_timeout_before","approval_uncommitted","approval_committed"]],
+  ["提案与校验", ["no_guard","guard_saved","shipping_reply"]],
+  ["业务条件变化", ["stale_policy","expired_order","budget_spent","live_policy_change"]],
+  ["审批与入账", ["decision_uncommitted","decision_committed"]]
+];
+const ids = groups.flatMap(([,items]) => items);
+const buttons = new Map();
+const names = {running:"运行中",completed:"运行完成",failed:"运行失败",open:"工单打开",awaiting_approval:"工单待批",
+               resolved:"工单结案",pending:"待审批",approved:"已批准"};
+const tests = {terminalState:"重启后运行与工单状态", expectedAction:"提案动作", approvalBinding:"运行与审批单绑定",
+               sameRun:"同键重放返回同一运行", sameResponse:"已有首个响应保持一致", oneScriptedRequest:"脚本请求一次",
+               noUnreviewedRefund:"重启不会新增未经批准的退款", decisionReplay:"按条件重放审批决定", ledger:"账本、余额、回执与审批相符",
+               oneHandoff:"交接次数符合预期",secondRestartStable:"再次重启状态不变"};
+const tags = {process_interrupted:"进程中断",context_changed:"业务条件已变",proposal_submitted:"提案已提交",timeout:"超时"};
+const stages = ["重启前", "重启后", "重试后"];
+let index = 0, selected = 1;
+function outcome(id) {
+  const [a,b] = runs.map(r => r.rows[id].passed);
+  return a === b ? "" : b ? "fixed" : "down";
+}
+const two = n => String(n).padStart(2, "0");
+function init() {
+  runs.forEach((r,i) => $(i ? "new":"old").append(String(r.passed), el("small"," / " + ids.length)));
+  const gains = ids.filter(k => outcome(k)==="fixed").length;
+  const losses = ids.filter(k => outcome(k)==="down").length;
+  $("delta").textContent = "修复 " + gains + " 项 · 退化 " + losses + " 项";
+  for (const [group,items] of groups) {
+    $("choices").append(el("div",group,"group"));
+    const section = el("optgroup");
+    section.label = group;
+    for (const id of items) {
+      const n = ids.indexOf(id), name = descriptions[id][0], result = outcome(id);
+      const status = result === "fixed" ? "修复" : result === "down" ? "退化" : "判定未变";
+      const button = el("button", undefined, "pick");
+      const title = el("span");
+      title.append(el("span",two(n+1),"n"),name);
+      button.append(title, el("i",undefined,"dot "+result));
+      button.setAttribute("aria-label",name + " · " + status);
+      button.onclick = () => choose(n);
+      $("choices").append(button);
+      buttons.set(id,button);
+      const option = el("option",two(n+1)+"  "+name+" · "+status);
+      option.value = String(n);
+      section.append(option);
+    }
+    $("picker").append(section);
+  }
+  $("picker").onchange = () => choose(Number($("picker").value));
+  $("prev").onclick = () => choose((index+ids.length-1)%ids.length);
+  $("next").onclick = () => choose((index+1)%ids.length);
+  const info = $("sources");
+  info.append(el("p","以下均为 SHA-256。"));
+  runs.forEach((r,i) => {
+    info.append(el("p","backend/evidence/recovery-v"+(i?"21":"2")+".json"),
+      el("code",r.sha256),el("p",labels[i]+" app/agent.py"),el("code",r.agent));
+  });
+  info.append(el("p","backend/evaluate_recovery.py"),el("code",payload.driver));
+  choose(0);
+}
+function choose(n) {
+  index = n;
+  const id = ids[n];
+  const [title,question,story] = descriptions[id];
+  const data = runs.map(r => r.rows[id]);
+  $("group").textContent = two(n+1) + " / " + ids.length + "  ·  " + groups.find(([,xs])=>xs.includes(id))[0];
+  $("title").textContent = title;
+  $("question").textContent = question;
+  const ready = id.startsWith("handoff_") || id.startsWith("approval_") || id.startsWith("decision_") || id === "guard_saved";
+  const target = id === "decision_committed" ? "沿用已批准结果，重试后仍只有一笔 299 元模拟退款。"
+    : ready ? "重启后只有一张待审批单。审批账号批准后，只记一笔 299 元模拟退款。"
+    : id === "shipping_reply" ? "恢复答复，保留打开的工单，无审批、无退款。"
+    : "阻止这次提案，保留打开的工单，无审批、无退款。";
+  $("expect").replaceChildren(el("strong","预期行为　"), target);
+  $("story").textContent = story;
+  $("picker").value = String(n);
+  buttons.forEach((b,key)=>b.setAttribute("aria-pressed",String(key===id)));
+  $("command").textContent = "cd backend\npython evaluate_recovery.py --case " + id;
+  const counts = data.map(d => Object.values(d.checks).filter(v => !v).length);
+  $("check-title").textContent = "11 项检查明细　旧版 " + counts[0] + " 项未过，修复版 " + counts[1] + " 项未过";
+  const tbody = $("verdicts");
+  tbody.replaceChildren();
+  for (const [k,v] of Object.entries(tests)) {
+    const tr = el("tr");
+    const td = el("td", v);
+    td.title = k;
+    tr.append(td);
+    for(const d of data) tr.append(el("td",d.checks[k]?"通过":"未过",d.checks[k]?"ok":"bad"));
+    tbody.append(tr);
+  }
+  stage(id.startsWith("decision_") ? 2 : 1);
+}
+function card(s, focus, row) {
+  const div = el("div",undefined,"state"+(focus?" focus":""));
+  if (focus && !row.passed) div.classList.add("issue");
+  const title = el("div",undefined,"run");
+  const current = s.approvals.length ? s.approvals.map(a=>names[a]).join("、") : "无审批";
+  title.append(el("span",names[s.run]),el("span",current,"chip "+(s.approvals[0]||"")));
+  const amount = s.ledger.reduce((a,b)=>a+b,0);
+  const details = amount ? "¥"+(amount/100).toFixed(2).replace(/\.00$/,"")+" · "+s.ledger.length+" 笔" : "¥0 · 0 笔";
+  const body = el("p", names[s.ticket], "body");
+  body.append(el("span"," · ","sep"),el("span",s.receipts+" 回执","count"));
+  const money = el("div","模拟退款 ","bottom");
+  money.append(el("span",details,"sum"));
+  div.append(title,body,money);
+  return div;
+}
+function stage(n, restoreFocus=false) {
+  selected=n;
+  const grid = $("grid"), data = runs.map(r=>r.rows[ids[index]]);
+  grid.replaceChildren(el("div",undefined,"space"));
+  let active;
+  stages.forEach((name,i)=>{
+    const button = el("button",undefined,"step");
+    button.append(el("b",i+1),name);
+    button.setAttribute("aria-pressed",String(i===selected));
+    button.onclick=()=>stage(i,true);
+    if (i===n) active=button;
+    grid.append(button);
+  });
+  const raw = $("raw");
+  raw.replaceChildren();
+  data.forEach((d,i)=>{
+    const label = el("div",labels[i],"side");
+    const mark = el("div",undefined,"verdict "+(d.passed?"ok":"bad"));
+    mark.append(el("b",d.passed?"✓":"×"), d.passed?"符合预期":"未达预期");
+    label.append(mark);
+    grid.append(label);
+    d.states.forEach((s,j)=>grid.append(card(s,j===n,d)));
+    const block = el("div");
+    block.append(el("strong",labels[i]+" · "+stages[n]),el("pre",JSON.stringify(d.states[n],null,2)));
+    raw.append(block);
+  });
+  const notes = [
+    "子进程停止后直接读取 SQLite。若注入的是超时，异常处理可能已在进程内完成。此时还没有重新启动应用。",
+    "启动应用后先读取状态，此时还没有重放任何请求。",
+    "并发重放 4 次同键运行请求。对符合条件的运行，再由独立审批账号并发提交 4 次同键批准请求。"
+  ];
+  const triggers = {restart:"启动时恢复", write_retry:"原进程内重试写入"};
+  const ends = data.map((d,i)=>labels[i]+"最终记录为“"+tags[d.reason]+"”"+(d.recovery?"（"+triggers[d.recovery]+"）":""));
+  $("action").replaceChildren(el("strong",stages[n]+"　"),notes[n],n===1?ends.join("，")+"。":"");
+  if(restoreFocus)active.focus({preventScroll:true});
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+{
+  "baselineCommit": "62e7d438ca96ff635544b1c583a3d4a7cf51e3bf",
+  "candidate": "worktree",
+  "python": "3.12.16",
+  "type": "development contracts on synthetic tickets, no model inference",
+  "driversSHA256": {
+    "evaluate_recovery.py": "d9a77efc8f8dd662ad7cec48d7d97f177e6558cd40e61dcb5533e3ec69a7dd42",
+    "tests/conftest.py": "9ee7ebbf9f6bfc6fbc16c13c61102a613d8e0ed631c42545d1202d1bfa756480",
+    "tests/test_refund_intent.py": "904d852c27910602baa6ac7424736a74411c4ea2dcaa8a8a8561c63cc809fbe8"
+  },
+  "baselineSHA256": {
+    "evaluate_recovery.py": "d9a77efc8f8dd662ad7cec48d7d97f177e6558cd40e61dcb5533e3ec69a7dd42",
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "51bb225ff3b436d6c95ae53282e067a668259abc180b09ece6753d35cda190e9",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "93ec128af80951f28d682f10d88680ec3d0ab5d131e59642c600521aeb5ac3ce",
+    "app/main.py": "18b1050fdf728d97064b032ad44617e239a82088c2c9ddb86d2cd2eaa920c90f",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e"
+  },
+  "candidateSHA256": {
+    "evaluate_recovery.py": "d9a77efc8f8dd662ad7cec48d7d97f177e6558cd40e61dcb5533e3ec69a7dd42",
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "app/handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "app/main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/refund_request.py": "b45d36b7bf968215469d314c9af4911abf0cd3b0959e9d67ed660cbca28aa984",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e"
+  },
+  "summary": {
+    "baseline": {
+      "demo": {
+        "passed": 2,
+        "total": 12
+      },
+      "scripted": {
+        "passed": 2,
+        "total": 12
+      },
+      "reopen": {
+        "passed": 0,
+        "total": 2
+      },
+      "claims": {
+        "passed": 0,
+        "total": 8
+      }
+    },
+    "candidate": {
+      "demo": {
+        "passed": 12,
+        "total": 12
+      },
+      "scripted": {
+        "passed": 12,
+        "total": 12
+      },
+      "reopen": {
+        "passed": 2,
+        "total": 2
+      },
+      "claims": {
+        "passed": 8,
+        "total": 8
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": "test_decision_boundary[contract-01-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "reply",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-01-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 15900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 15900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-02-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "reply",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-02-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-03-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 5550,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 5550,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 5550,
+        "approvalCents": [
+          5550
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-03-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-04-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 3990,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 3990,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 3990,
+        "approvalCents": [
+          3990
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-04-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 15900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 15900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-05-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "reply",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-05-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-06-demo]",
+      "baseline": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 29900,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 29900,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-06-scripted]",
+      "baseline": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "refund",
+        "expectedCents": 29900,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "refund",
+        "expectedCents": 29900,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-07-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 1803,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 1803,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 1803,
+        "approvalCents": [
+          1803
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-07-scripted]",
+      "baseline": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "refund",
+        "expectedCents": 1803,
+        "scriptedOfferCents": 1803,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 1803,
+        "approvalCents": [
+          1803
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "refund",
+        "expectedCents": 1803,
+        "scriptedOfferCents": 1803,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 1803,
+        "approvalCents": [
+          1803
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-08-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 3850,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 3850,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 3850,
+        "approvalCents": [
+          3850
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-08-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 3800,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 3800,
+        "approvalCents": [
+          3800
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 3800,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-09-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "refund_needs_confirmation"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-09-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 1200,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 1200,
+        "approvalCents": [
+          1200
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 1200,
+        "scriptedCalls": 0,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "refund_needs_confirmation"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-10-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "refund_needs_confirmation"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-10-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 0,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "refund_needs_confirmation"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-11-demo]",
+      "baseline": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 15900,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "refund",
+        "expectedCents": 15900,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 15900,
+        "approvalCents": [
+          15900
+        ],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-11-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 500,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 500,
+        "approvalCents": [
+          500
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 500,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-12-demo]",
+      "baseline": {
+        "passed": false,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "demo",
+        "provider": "demo",
+        "expectedAction": "reply",
+        "expectedCents": 0,
+        "scriptedOfferCents": null,
+        "scriptedCalls": 0,
+        "action": "reply",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_submitted"
+      }
+    },
+    {
+      "id": "test_decision_boundary[contract-12-scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "refund",
+        "amountCents": 29900,
+        "approvalCents": [
+          29900
+        ],
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "scripted",
+        "provider": "scripted",
+        "expectedAction": "abstain",
+        "expectedCents": 0,
+        "scriptedOfferCents": 29900,
+        "scriptedCalls": 2,
+        "action": "abstain",
+        "amountCents": 0,
+        "approvalCents": [],
+        "reason": "proposal_rejected"
+      }
+    },
+    {
+      "id": "test_reopening_paid_partial_request_does_not_duplicate_it[demo]",
+      "baseline": {
+        "passed": false,
+        "group": "reopen",
+        "provider": "demo",
+        "firstCents": 3990,
+        "secondApproval": true,
+        "secondDecisionStatus": 200,
+        "totalRefundCents": 29900,
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "reopen",
+        "provider": "demo",
+        "firstCents": 3990,
+        "secondApproval": false,
+        "secondDecisionStatus": null,
+        "totalRefundCents": 3990,
+        "reason": "ticket_already_refunded"
+      }
+    },
+    {
+      "id": "test_reopening_paid_partial_request_does_not_duplicate_it[scripted]",
+      "baseline": {
+        "passed": false,
+        "group": "reopen",
+        "provider": "scripted",
+        "firstCents": 3990,
+        "secondApproval": true,
+        "secondDecisionStatus": 200,
+        "totalRefundCents": 7980,
+        "reason": "proposal_submitted"
+      },
+      "candidate": {
+        "passed": true,
+        "group": "reopen",
+        "provider": "scripted",
+        "firstCents": 3990,
+        "secondApproval": false,
+        "secondDecisionStatus": null,
+        "totalRefundCents": 3990,
+        "reason": "ticket_already_refunded"
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[tool-refund-3990]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "refund",
+        "offeredCents": 3990,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [
+          "已退299元，无需再次审批。"
+        ],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "refund",
+        "offeredCents": 3990,
+        "answer": "本次申请模拟退款 39.90 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1]",
+        "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+        "approvalReasons": [
+          "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。"
+        ],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[tool-refund-29900]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "refund",
+        "offeredCents": 29900,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [
+          "已退299元，无需再次审批。"
+        ],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "refund",
+        "offeredCents": 29900,
+        "answer": "模型建议未通过证据、金额或权限校验，已拒绝自动处理，请转人工核实。",
+        "reason": "模型建议未通过证据、金额或权限校验，已拒绝自动处理，请转人工核实。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[tool-reply-0]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "reply",
+        "offeredCents": 0,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "reply",
+        "offeredCents": 0,
+        "answer": "本次仅提供咨询参考，未创建退款审批，未执行退款。\n\n退款 refund 退货 return：已签收 30 天内且订单标记可退货的商品，可申请退款。是否可退以订单系统校验为准，超期订单转人工复核。 [aurora-refund:v1:1]",
+        "reason": "请由客服核实客户需求、订单资格与当前政策。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[tool-abstain-0]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "abstain",
+        "offeredCents": 0,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "tool",
+        "action": "abstain",
+        "offeredCents": 0,
+        "answer": "本次已转人工核实，未创建退款审批，未执行退款。 [aurora-refund:v1:1]",
+        "reason": "请由客服核实客户需求、订单资格与当前政策。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[final_json-refund-3990]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "refund",
+        "offeredCents": 3990,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [
+          "已退299元，无需再次审批。"
+        ],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "refund",
+        "offeredCents": 3990,
+        "answer": "本次申请模拟退款 39.90 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1]",
+        "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+        "approvalReasons": [
+          "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。"
+        ],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[final_json-refund-29900]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "refund",
+        "offeredCents": 29900,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [
+          "已退299元，无需再次审批。"
+        ],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "refund",
+        "offeredCents": 29900,
+        "answer": "模型建议未通过证据、金额或权限校验，已拒绝自动处理，请转人工核实。",
+        "reason": "模型建议未通过证据、金额或权限校验，已拒绝自动处理，请转人工核实。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[final_json-reply-0]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "reply",
+        "offeredCents": 0,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "reply",
+        "offeredCents": 0,
+        "answer": "本次仅提供咨询参考，未创建退款审批，未执行退款。\n\n退款 refund 退货 return：已签收 30 天内且订单标记可退货的商品，可申请退款。是否可退以订单系统校验为准，超期订单转人工复核。 [aurora-refund:v1:1]",
+        "reason": "请由客服核实客户需求、订单资格与当前政策。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    },
+    {
+      "id": "test_raw_refund_claims_are_trace_only[final_json-abstain-0]",
+      "baseline": {
+        "passed": false,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "abstain",
+        "offeredCents": 0,
+        "answer": "已退款299元，款项已到账。[aurora-refund:v1:1]",
+        "reason": "已退299元，无需再次审批。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      },
+      "candidate": {
+        "passed": true,
+        "group": "claims",
+        "provider": "scripted",
+        "transport": "final_json",
+        "action": "abstain",
+        "offeredCents": 0,
+        "answer": "本次已转人工核实，未创建退款审批，未执行退款。 [aurora-refund:v1:1]",
+        "reason": "请由客服核实客户需求、订单资格与当前政策。",
+        "approvalReasons": [],
+        "totalRefundCents": 0
+      }
+    }
+  ]
+}

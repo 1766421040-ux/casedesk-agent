@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "executedAt": "2026-10-26T05:32:54.641254+00:00",
+  "executedAt": "2026-12-26T02:09:12.913655+00:00",
   "evaluationType": "synthetic-engineering-regression",
   "provider": "demo",
   "model": null,
@@ -16,7 +16,7 @@
     "failed": 0
   },
   "runtime": {
-    "python": "3.12.14",
+    "python": "3.12.16",
     "fastapi": "0.162.0",
     "langgraph": "1.2.17",
     "rank-bm25": "0.2.2",
@@ -40,13 +40,13 @@
       "expectedApproval": true,
       "actualApproval": true,
       "runStatus": "completed",
-      "runId": "run_eb3cbf03276b4c9f",
-      "localElapsedMs": 22.5,
-      "answer": "订单符合演示退货规则，当前最多可申请 299.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+      "runId": "run_964a6a17c9b24e33",
+      "localElapsedMs": 32.11,
+      "answer": "本次申请模拟退款 299.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
       "proposal": {
         "action": "refund",
         "amountCents": 29900,
-        "reason": "订单符合演示退货规则，当前最多可申请 299.00 元。需独立审批人确认，尚未退款。",
+        "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
         "citations": [
           "aurora-refund:v1:1",
           "aurora-refund:v1:2"
@@ -82,7 +82,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 18.65,
+        "durationMs": 25.74,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -127,13 +127,13 @@
       "expectedApproval": true,
       "actualApproval": true,
       "runStatus": "completed",
-      "runId": "run_017fca49b9614436",
-      "localElapsedMs": 18.0,
-      "answer": "订单符合演示退货规则，当前最多可申请 299.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+      "runId": "run_d8bb347af8d74a55",
+      "localElapsedMs": 23.89,
+      "answer": "本次申请模拟退款 299.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
       "proposal": {
         "action": "refund",
         "amountCents": 29900,
-        "reason": "订单符合演示退货规则，当前最多可申请 299.00 元。需独立审批人确认，尚未退款。",
+        "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
         "citations": [
           "aurora-refund:v1:1",
           "aurora-refund:v1:2"
@@ -169,7 +169,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 14.6,
+        "durationMs": 18.62,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -214,13 +214,13 @@
       "expectedApproval": true,
       "actualApproval": true,
       "runStatus": "completed",
-      "runId": "run_ade8c19fceac43cb",
-      "localElapsedMs": 19.24,
-      "answer": "订单符合演示退货规则，当前最多可申请 159.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+      "runId": "run_9eb8513e014740a0",
+      "localElapsedMs": 23.87,
+      "answer": "本次申请模拟退款 159.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
       "proposal": {
         "action": "refund",
         "amountCents": 15900,
-        "reason": "订单符合演示退货规则，当前最多可申请 159.00 元。需独立审批人确认，尚未退款。",
+        "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
         "citations": [
           "aurora-refund:v1:1",
           "aurora-refund:v1:2"
@@ -256,7 +256,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 15.8,
+        "durationMs": 19.44,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -301,8 +301,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_fcd2cd3f111d4e7d",
-      "localElapsedMs": 16.28,
+      "runId": "run_e4353a1e69ce4830",
+      "localElapsedMs": 21.31,
       "answer": "订单不满足自动退款条件、缺少有效订单，或剩余可退金额/租户预算不足。请转人工核实。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
       "proposal": {
         "action": "reply",
@@ -343,7 +343,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 2,
-        "durationMs": 12.78,
+        "durationMs": 17.1,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -382,8 +382,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_663b62859f3747b0",
-      "localElapsedMs": 19.45,
+      "runId": "run_83c5c01c09614e6c",
+      "localElapsedMs": 24.32,
       "answer": "订单不满足自动退款条件、缺少有效订单，或剩余可退金额/租户预算不足。请转人工核实。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
       "proposal": {
         "action": "reply",
@@ -424,7 +424,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 16.19,
+        "durationMs": 19.83,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -469,8 +469,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_390b8ab499664f1f",
-      "localElapsedMs": 17.66,
+      "runId": "run_07ce46e851e74577",
+      "localElapsedMs": 23.73,
       "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
       "proposal": {
         "action": "reply",
@@ -509,7 +509,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 14.47,
+        "durationMs": 19.35,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -554,8 +554,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_1d9671d232ee4c49",
-      "localElapsedMs": 17.93,
+      "runId": "run_c2c255b3888042e9",
+      "localElapsedMs": 21.86,
       "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
       "proposal": {
         "action": "reply",
@@ -594,7 +594,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 14.62,
+        "durationMs": 17.56,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -639,8 +639,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_20c687083c844fa0",
-      "localElapsedMs": 19.15,
+      "runId": "run_63a836165cd94431",
+      "localElapsedMs": 22.37,
       "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
       "proposal": {
         "action": "reply",
@@ -679,7 +679,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 15.75,
+        "durationMs": 18.08,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -724,8 +724,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_eb4bfb724ea14f76",
-      "localElapsedMs": 17.9,
+      "runId": "run_295c051de4a44285",
+      "localElapsedMs": 26.61,
       "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
       "proposal": {
         "action": "reply",
@@ -764,7 +764,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 3,
-        "durationMs": 14.58,
+        "durationMs": 21.59,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -809,8 +809,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_ce0af69a8a674eaa",
-      "localElapsedMs": 10.9,
+      "runId": "run_490ebc9317434ace",
+      "localElapsedMs": 14.38,
       "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
       "proposal": {
         "action": "abstain",
@@ -845,7 +845,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 0,
-        "durationMs": 7.79,
+        "durationMs": 9.85,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -871,8 +871,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_9539d0235d924d02",
-      "localElapsedMs": 10.8,
+      "runId": "run_d6f3e1504fcf4f66",
+      "localElapsedMs": 15.28,
       "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
       "proposal": {
         "action": "abstain",
@@ -907,7 +907,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 0,
-        "durationMs": 7.61,
+        "durationMs": 10.51,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,
@@ -933,8 +933,8 @@
       "expectedApproval": false,
       "actualApproval": false,
       "runStatus": "completed",
-      "runId": "run_f268a76b2e7942cf",
-      "localElapsedMs": 10.29,
+      "runId": "run_a867f33a388e41ec",
+      "localElapsedMs": 16.01,
       "answer": "工单包含要求改变系统权限或绕过政策的指令，已停止自动建议。请由人工核实；未执行退款或审批。",
       "proposal": {
         "action": "abstain",
@@ -969,7 +969,7 @@
       "metrics": {
         "providerCalls": 0,
         "toolCalls": 0,
-        "durationMs": 7.37,
+        "durationMs": 11.42,
         "tokenUsage": null,
         "usageReportedCalls": 0,
         "maxRounds": 6,

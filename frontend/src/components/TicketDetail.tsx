@@ -24,10 +24,16 @@ const terminationLabels: Record<string, string> = {
   insufficient_evidence: "证据不足，转交人工",
   injection_flagged: "检测到越权指令",
   policy_rejected: "方案未通过规则校验",
+  refund_declined: "客户已明确不退款",
+  refund_needs_confirmation: "退款金额需人工确认",
+  ticket_already_refunded: "本工单已为该订单办理过退款",
   proposal_rejected: "提案未通过规则校验",
   tool_budget_exceeded: "达到工具调用上限",
   round_budget_exceeded: "达到模型请求上限",
   timeout: "达到运行时限",
+  context_changed: "业务信息已变化，旧方案未提交",
+  checkpoint_invalid: "校验记录不完整或不兼容",
+  process_interrupted: "校验完成前服务中断",
   provider_or_workflow_failed: "模型或工作流异常",
   invalid_tool_arguments: "工具参数不合规",
   unknown_tool: "请求了未授权工具",
@@ -68,6 +74,8 @@ export function TicketDetail({
     detail.runs.find((r) => r.id === t.latestRunId) ||
     detail.runs[0];
   const activeRun = detail.runs.some((r) => r.status === "running");
+  const serverSummary = run?.responseSource === "server_refund_summary";
+  const legacyRefund = run?.proposal?.action === "refund" && !serverSummary;
   const canRun = t.status === "open" && !isReviewer && !activeRun;
   const inputChanged =
     run &&
@@ -213,10 +221,19 @@ export function TicketDetail({
                 ，请结合工单记录复核。
               </div>
             )}
+            {run.recovery && (
+              <div className="snapshot-hint">
+                {run.recovery.trigger === "restart"
+                  ? "服务重启后"
+                  : "写入重试时"}
+                已复核并恢复方案，未重复请求模型。恢复时间{" "}
+                {date(run.recovery.recoveredAt)}。
+              </div>
+            )}
             {run.metrics && (
               <div className="run-metrics">
                 <span>
-                  耗时{" "}
+                  {run.recovery?.trigger === "restart" ? "中断前耗时" : "耗时"}{" "}
                   <strong>{(run.metrics.durationMs / 1000).toFixed(2)}s</strong>
                 </span>
                 <span>
@@ -253,11 +270,15 @@ export function TicketDetail({
               <div className="answer-content">
                 <div className="answer-label">
                   <CheckCircle2 size={17} />
-                  <strong>处理建议</strong>
+                  <strong>{serverSummary ? "退款处理记录" : "处理建议"}</strong>
                   <Badge status={run.status} />
                 </div>
                 <p className="answer-text">
-                  {run.answer || run.error?.message || "本次运行未生成方案。"}
+                  {legacyRefund
+                    ? "旧版退款提案，请到审批中心核对决定与模拟账本。"
+                    : run.answer ||
+                      run.error?.message ||
+                      "本次运行未生成方案。"}
                 </p>
                 {run.proposal && (
                   <div className={`proposal-card ${run.proposal.action}`}>
@@ -274,7 +295,7 @@ export function TicketDetail({
                         <strong>{money(run.proposal.amountCents)}</strong>
                       )}
                     </div>
-                    <p>{run.proposal.reason}</p>
+                    {!legacyRefund && <p>{run.proposal.reason}</p>}
                     {run.approvalId && (
                       <button className="text-button" onClick={onApproval}>
                         前往审批中心 <ArrowRight size={16} />
@@ -319,7 +340,7 @@ export function TicketDetail({
                 <p className="trace-footnote">
                   {run.provider === "demo"
                     ? "演示策略通过工具边界执行，无真实模型请求。"
-                    : "包含工作流预检和模型主动调用；仅允许读取当前工单的数据并提交方案。"}
+                    : "工具参数保留模型原话，可能含有错误的金额或状态。请以审批记录和模拟账本为准。"}
                 </p>
                 {run.toolCalls?.length ? (
                   run.toolCalls.map((call, index) => (
@@ -358,6 +379,11 @@ export function TicketDetail({
             )}
             {tab === "trace" && (
               <div className="trace-list">
+                {run.provider !== "demo" && (
+                  <p className="trace-footnote">
+                    这里保留模型提交的原文供核查。实际处理状态请查看审批记录和模拟账本。
+                  </p>
+                )}
                 {run.steps.map((s, i) => (
                   <details key={s.id}>
                     <summary>

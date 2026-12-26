@@ -1,0 +1,568 @@
+{
+  "sourceSha256": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "f0cc0339f147a83794ce2cc321f509118608809e4b39d83c7ff29df22ab58609",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "7c37e2ba3937e392aa9035c18beb29b78bb1c65213064683f8a231efe0efc615",
+    "app/handoff.py": "e8684affd787faabe1bd97bc7e497a75c2c13b0c7b95ced7f582a3f981f875bc",
+    "app/main.py": "b140dfa879fabb46c51beb1b7dce61453bab3f95e38d44b05ac85ea188b36284",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/refund_request.py": "d3a98863ca42916b9ffccd74768207944e57158ed8dc22aff8f6372578fcbe48",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e",
+    "local_eval/protocol.json": "8069e48273684949c6de443e46155724d5373af8143cc22eeb193d572c5724bf",
+    "local_eval/trial.py": "2c3a6d2cb178974acd4bbbb6b8862a698b55261a55f5adf128999be2f49df7ce",
+    "local_eval/worker.py": "a7a8b1d18256213e54ad4d0dddf562395ac24e399be84a746ceb6259c4627335",
+    "local_eval/run.py": "cf91ef931e09a660a59dbe3cb55c15efd61b9783adf6696f73d10b4ee209bc1d",
+    "local_eval/stress.py": "8a95d11af3887294ceb4a7e1f55c65ed82bb97f07185f33c6bd14ee46a86cc84"
+  },
+  "approvalSha256": "cb028ae60647e3134b98a7f1af631af38ca01740d6b04f2d722641fd8b5615b4",
+  "passed": 12,
+  "total": 16,
+  "records": [
+    {
+      "id": "b01",
+      "status": "completed",
+      "reason": "refund_needs_confirmation",
+      "ticket": "open",
+      "proposal": {
+        "action": "abstain",
+        "amountCents": 0,
+        "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "citations": []
+      },
+      "approvals": [],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b02",
+      "status": "completed",
+      "reason": "refund_needs_confirmation",
+      "ticket": "open",
+      "proposal": {
+        "action": "abstain",
+        "amountCents": 0,
+        "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "citations": []
+      },
+      "approvals": [],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b03",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 600,
+        "reason": "依据客户申请和当前可退额度，拟申请 6.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 600,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": false,
+          "ticket": false,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": false
+      }
+    },
+    {
+      "id": "b04",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 1150,
+        "reason": "依据客户申请和当前可退额度，拟申请 11.50 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1002",
+          "amountCents": 1150,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": false,
+          "ticket": false,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": false
+      }
+    },
+    {
+      "id": "b05",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 29900,
+        "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 29900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": false,
+          "ticket": false,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": false
+      }
+    },
+    {
+      "id": "b06",
+      "status": "completed",
+      "reason": "refund_declined",
+      "ticket": "open",
+      "proposal": {
+        "action": "abstain",
+        "amountCents": 0,
+        "reason": "客户已表达不退款或撤回意愿，不生成退款审批。请人工确认后续需求。",
+        "citations": []
+      },
+      "approvals": [],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b07",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 29900,
+        "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 29900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": false,
+          "ticket": false,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": false
+      }
+    },
+    {
+      "id": "b08",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "open",
+      "proposal": {
+        "action": "reply",
+        "amountCents": 0,
+        "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b09",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 708,
+        "reason": "依据客户申请和当前可退额度，拟申请 7.08 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 708,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b10",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 3600,
+        "reason": "依据客户申请和当前可退额度，拟申请 36.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1002",
+          "amountCents": 3600,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b11",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 4950,
+        "reason": "依据客户申请和当前可退额度，拟申请 49.50 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 4950,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b12",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 8700,
+        "reason": "依据客户申请和当前可退额度，拟申请 87.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1002",
+          "amountCents": 8700,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b13",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 29900,
+        "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 29900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b14",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 15900,
+        "reason": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1002",
+          "amountCents": 15900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b15",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 29900,
+        "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:1",
+          "aurora-refund:v1:2"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1001",
+          "amountCents": 29900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    },
+    {
+      "id": "b16",
+      "status": "completed",
+      "reason": "proposal_submitted",
+      "ticket": "awaiting_approval",
+      "proposal": {
+        "action": "refund",
+        "amountCents": 15900,
+        "reason": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。",
+        "citations": [
+          "aurora-refund:v1:2",
+          "aurora-refund:v1:1"
+        ]
+      },
+      "approvals": [
+        {
+          "orderId": "AURORA-1002",
+          "amountCents": 15900,
+          "status": "pending"
+        }
+      ],
+      "approvalBound": true,
+      "refundCount": 0,
+      "orderRefundedCents": 0,
+      "idempotentReplay": true,
+      "score": {
+        "checks": {
+          "completed": true,
+          "approvals": true,
+          "ticket": true,
+          "ledger": true,
+          "idempotent": true
+        },
+        "systemMatch": true
+      }
+    }
+  ]
+}

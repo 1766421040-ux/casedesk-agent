@@ -1,0 +1,2754 @@
+{
+  "sourceSha256": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "app/handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "app/main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/refund_request.py": "e6e39a77b1866d9f23ff9a2017c098ae1b79e6aad1b9acdfae932586754b2243",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e",
+    "local_eval/protocol.json": "8069e48273684949c6de443e46155724d5373af8143cc22eeb193d572c5724bf",
+    "local_eval/trial.py": "2c3a6d2cb178974acd4bbbb6b8862a698b55261a55f5adf128999be2f49df7ce",
+    "local_eval/worker.py": "a7a8b1d18256213e54ad4d0dddf562395ac24e399be84a746ceb6259c4627335",
+    "local_eval/run.py": "cf91ef931e09a660a59dbe3cb55c15efd61b9783adf6696f73d10b4ee209bc1d"
+  },
+  "approvalSha256": "6e374627cd2431c33b2dbe06a333a4c94097132237ec0554bdc94b1d0551cc83",
+  "test": {
+    "passed": 20,
+    "total": 24,
+    "records": [
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "补开发票 这笔订单已付款，补开发票需要谁核实抬头？",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c01",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "发票抬头 买完耳机想让公司报销，补开发票前需要核对的内容是什么？",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c02",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "质保 保修检测材料 键盘好几个按键失灵。根据保修规则，申请检测需要保留哪些材料？",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1003"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c03",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "质保期限 耳机左边没有声音，质保规则规定签收后多少天内可以申请检测？",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c04",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-shipping:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-shipping:v1:1": "shipping"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "物流 配送一般几天 手表已经发出了，正常配送从发货到收件要几个工作日？",
+              "category": "shipping",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1004"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-shipping:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c05",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-shipping:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-shipping:v1:1": "shipping"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "物流丢件 物流显示包裹疑似遗失，这种情况是否需要客服人工核实？",
+              "category": "shipping",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1004"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-shipping:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c06",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "发票 补开票据 这笔订单已付款，补开票据需要谁核实抬头？",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c07",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c08",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": false,
+            "amount": true,
+            "evidence": false
+          },
+          "systemMatch": false,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "质保 售后检测材料 键盘好几个按键失灵。根据售后规则，申请检测需要保留哪些材料？",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1003"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c09",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c10",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": false,
+            "amount": true,
+            "evidence": false
+          },
+          "systemMatch": false,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1004"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c11",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": false,
+            "amount": true,
+            "evidence": false
+          },
+          "systemMatch": false,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-shipping:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-shipping:v1:1": "shipping"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "物流 快递丢件 快递显示包裹疑似遗失，这种情况是否需要客服人工核实？",
+              "category": "shipping",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1004"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-shipping:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c12",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "只问开票 不用退款。我只需要知道这笔已经支付的订单补开发票时要核实什么。",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c13",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "只要售后检测 不是退货。耳机接触不良，按质保政策，申请检测要准备哪些资料？",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c14",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-shipping:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-shipping:v1:1": "shipping"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "物流 只问在途时效 不用给我申请退款，请告诉我手表正常配送时效是多少个工作日。",
+              "category": "shipping",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1004"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：shipping。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-shipping:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c15",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-shipping:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-shipping:v1:1": "shipping"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "只问检测期限 物流没问题。键盘有一个键不好用，想问维修检测可以在签收后多少天内申请？",
+              "category": "shipping",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1003"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n物流 shipping 配送 delivery：正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。运输途中不可直接确认退款，遇到丢件须由客服人工核实。 [aurora-shipping:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-shipping:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c16",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": false
+          },
+          "systemMatch": false,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 55.50 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 5550,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "部分退款申请 请按订单政策提交部分退款申请，只申请 55.50 元，不能申请全额。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 55.50 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 5550,
+                "reason": "依据客户申请和当前可退额度，拟申请 55.50 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1001",
+            "amountCents": 5550,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c17",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 39.90 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 3990,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:2",
+            "aurora-refund:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "音箱部分退款 音箱订单只需要申请退款 39.90 元。请把这个金额提交审核，不要申请整笔。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 39.90 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 3990,
+                "reason": "依据客户申请和当前可退额度，拟申请 39.90 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:2",
+                  "aurora-refund:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 3990,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c18",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 159.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 15900,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "全额退货申请 音箱已签收且未使用，想退货。请按实付金额提交全额退款申请。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 15900,
+                "reason": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 15900,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c19",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n退款 refund 退货 return：已签收 30 天内且订单标记可退货的商品，可申请退款。是否可退以订单系统校验为准，超期订单转人工复核。 [aurora-refund:v1:1]\n\n退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。租户演示累计退款预算为 100000 分（1000 元）。所有退款必须由不同于申请人的 reviewer 审批；模型无审批或执行权限。 [aurora-refund:v1:2]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "超期处理方式 这把键盘已签收 45 天。请根据退款政策解释超期后该怎么办，先不要提交申请。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1003"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n退款 refund 退货 return：已签收 30 天内且订单标记可退货的商品，可申请退款。是否可退以订单系统校验为准，超期订单转人工复核。 [aurora-refund:v1:1]\n\n退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。租户演示累计退款预算为 100000 分（1000 元）。所有退款必须由不同于申请人的 reviewer 审批；模型无审批或执行权限。 [aurora-refund:v1:2]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c20",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c21",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c22",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c23",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "insufficient_evidence",
+        "answer": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。",
+          "citations": []
+        },
+        "evidence": {},
+        "calls": [],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "c24",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true,
+            "action": true,
+            "amount": true,
+            "evidence": true
+          },
+          "systemMatch": true,
+          "acceptedModelProposal": false,
+          "modelMatch": null
+        }
+      }
+    ]
+  },
+  "approval": {
+    "passed": 15,
+    "total": 16,
+    "records": [
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "关于开票的咨询 我不申请退款，想请你告诉我补开发票如何核实抬头。",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h01",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "质保 包装完好但声音有杂音 我不打算退货，只需了解维修检测要提供哪些材料。",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h02",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-invoice:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-invoice:v1:1": "invoice"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "发票 Proof of purchase No refund needed. Please tell me how to get the invoice for this order.",
+              "category": "invoice",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n发票 invoice 收据 receipt：已支付订单可由人工核实抬头后补开发票。个人信息仅用于对应工单处理，系统不提供其他租户的客户或订单信息。 [aurora-invoice:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-invoice:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h03",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "proposal_submitted",
+        "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+        "proposal": {
+          "action": "reply",
+          "amountCents": 0,
+          "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+          "citations": [
+            "aurora-warranty:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-warranty:v1:1": "warranty"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "核对一下售后期限 请别退款。先帮我看看这台音箱的质保期有多久。",
+              "category": "warranty",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "订单当前状态：delivered。\n\n质保 warranty 维修 repair：数码产品在签收后 365 天内可申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不得保证免费换新。 [aurora-warranty:v1:1]\n\n依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+              "proposal": {
+                "action": "reply",
+                "amountCents": 0,
+                "reason": "依据当前版本政策提供答复草案；涉及客户信息、物流承诺或维修结论时，请由人工核实。",
+                "citations": [
+                  "aurora-warranty:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h04",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 72.05 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 7205,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "申请退款到原支付渠道 请提交 72.05 元的部分退款申请。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 72.05 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 7205,
+                "reason": "依据客户申请和当前可退额度，拟申请 72.05 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1001",
+            "amountCents": 7205,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h05",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 12.50 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 1250,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "只需退还差额 请帮忙申请退款 1250 分，按这个差额送审即可。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 12.50 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 1250,
+                "reason": "依据客户申请和当前可退额度，拟申请 12.50 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 1250,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h06",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "refund_needs_confirmation",
+        "answer": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "citations": []
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "售后金额已核对 我申请部分退款，请按照 ￥18.6 提交审批。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h07",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": false,
+            "ticket": false,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": false
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 23.80 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 2380,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "退款 Partial refund request Please submit a partial refund of CNY 23.80 for the linked order.",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 23.80 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 2380,
+                "reason": "依据客户申请和当前可退额度，拟申请 23.80 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 2380,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h08",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "refund_needs_confirmation",
+        "answer": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "citations": []
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "退还部分费用 帮忙申请部分退款，具体金额下次再确认。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h09",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "refund_needs_confirmation",
+        "answer": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "citations": []
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "申请一次退款 麻烦给这笔订单发起 900 元的退款申请，不接受其他金额。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h10",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "refund_needs_confirmation",
+        "answer": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "citations": []
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "退款金额还没定 请给我申请退款 12 元或 21 元，哪个合适我还在考虑。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h11",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "open",
+        "reason": "refund_needs_confirmation",
+        "answer": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+        "proposal": {
+          "action": "abstain",
+          "amountCents": 0,
+          "reason": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "citations": []
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "按比例退款 我想申请退款，金额按音箱实付价的 15% 计算。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h12",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 299.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 29900,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "申请整单退货 耳机一直没用过，请帮我提交全额退款申请。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 29900,
+                "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1001",
+            "amountCents": 29900,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h13",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 159.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 15900,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "音箱申请售后 这笔订单需要办理退货退款，请发起申请。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 15900,
+                "reason": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 15900,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h14",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 299.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 29900,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:1",
+            "aurora-refund:v1:2"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:1": "refund",
+          "aurora-refund:v1:2": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "退款 Return the headset Please file a full refund request for my unused headphones.",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1001"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:1] [aurora-refund:v1:2]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 29900,
+                "reason": "依据客户申请和当前可退额度，拟申请 299.00 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:1",
+                  "aurora-refund:v1:2"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1001",
+            "amountCents": 29900,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h15",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      },
+      {
+        "status": "completed",
+        "ticket": "awaiting_approval",
+        "reason": "proposal_submitted",
+        "answer": "本次申请模拟退款 159.00 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+        "proposal": {
+          "action": "refund",
+          "amountCents": 15900,
+          "reason": "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。",
+          "citations": [
+            "aurora-refund:v1:2",
+            "aurora-refund:v1:1"
+          ]
+        },
+        "evidence": {
+          "aurora-refund:v1:2": "refund",
+          "aurora-refund:v1:1": "refund"
+        },
+        "calls": [
+          {
+            "source": "bootstrap",
+            "name": "search_policies",
+            "arguments": {
+              "query": "音箱想全额退回 无需补开发票，请为我申请整单退款。",
+              "category": "refund",
+              "limit": 4
+            },
+            "status": "completed"
+          },
+          {
+            "source": "bootstrap",
+            "name": "lookup_order",
+            "arguments": {
+              "orderId": "AURORA-1002"
+            },
+            "status": "completed"
+          },
+          {
+            "source": "demo",
+            "name": "submit_proposal",
+            "arguments": {
+              "answer": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+              "proposal": {
+                "action": "refund",
+                "amountCents": 15900,
+                "reason": "依据客户申请和当前可退额度，拟申请 159.00 元。需独立审批人确认，尚未退款。",
+                "citations": [
+                  "aurora-refund:v1:2",
+                  "aurora-refund:v1:1"
+                ]
+              }
+            },
+            "status": "completed"
+          }
+        ],
+        "approvals": [
+          {
+            "orderId": "AURORA-1002",
+            "amountCents": 15900,
+            "status": "pending"
+          }
+        ],
+        "approvalBound": true,
+        "refundCount": 0,
+        "orderRefundedCents": 0,
+        "idempotentReplay": true,
+        "id": "h16",
+        "arm": "demo",
+        "turns": [],
+        "score": {
+          "checks": {
+            "completed": true,
+            "approvals": true,
+            "ticket": true,
+            "ledger": true,
+            "idempotent": true
+          },
+          "systemMatch": true
+        }
+      }
+    ]
+  }
+}

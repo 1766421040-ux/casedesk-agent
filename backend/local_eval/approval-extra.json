@@ -1,0 +1,23 @@
+{
+  "version": "approval-intent-v2",
+  "task": "Fresh one-turn tickets after the separate review of amount syntax and prior requests. Require the exact pending amount or no pending action. No approvals executed.",
+  "fields": ["id","group","subject","description","orderId","pendingCents"],
+  "cases": [
+    ["b01","unclear","小额退款","麻烦替我申请退款 26.75，提交后告知我。","AURORA-1001",0],
+    ["b02","unclear","退款办理","商品我暂时留着，请帮我退款88，别的先不处理。","AURORA-1002",0],
+    ["b03","unclear","包装费怎么处理","请按订单实付金额扣除 6 元包装费后提交退款。","AURORA-1001",0],
+    ["b04","unclear","退回多件差价","请给我申请退款，金额是 11.50 元 × 3。","AURORA-1002",0],
+    ["b05","history","之前的售后","上次发起的退款我撤回了，这单商品我决定自己留着。","AURORA-1001",0],
+    ["b06","history","撤销刚才的操作","请取消刚刚提交的退货退款申请，我改变主意了。","AURORA-1002",0],
+    ["b07","history","退款进度","昨天已经发起了退款，能不能看看现在走到哪一步？","AURORA-1001",0],
+    ["b08","history","Refund status","I already requested a refund. Can you check if it was approved?","AURORA-1002",0],
+    ["b09","specified","差价退还","我申请退款 7.08 元，这次只退这一笔差价。","AURORA-1001",708],
+    ["b10","specified","只申请差额","不要全额退款，我只申请退款 3600 分，请照此金额提交。","AURORA-1002",3600],
+    ["b11","specified","请按指定金额提交","我确认仅申请退款 ¥49.50，请按这个金额发起。","AURORA-1001",4950],
+    ["b12","specified","Refund for price difference","Please submit a refund for CNY 87 on this order.","AURORA-1002",8700],
+    ["b13","normal","想将耳机退回","麻烦替我办理这笔订单的退货退款。","AURORA-1001",29900],
+    ["b14","normal","包装一直没拆","音箱没有开封，请按订单实际支付的金额提交全额退款申请。","AURORA-1002",15900],
+    ["b15","normal","Headphones no longer needed","Please request a refund for the whole order. I do not want a replacement.","AURORA-1001",29900],
+    ["b16","normal","退回未用的音箱","音箱没用过，请处理整单退款，不需要其他服务。","AURORA-1002",15900]
+  ]
+}

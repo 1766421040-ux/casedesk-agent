@@ -1,0 +1,699 @@
+{
+  "manifest": {
+    "__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "refund_request.py": "b45d36b7bf968215469d314c9af4911abf0cd3b0959e9d67ed660cbca28aa984",
+    "security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e"
+  },
+  "casesSHA256": "8a0cfa703ddeca5b7e0e7c58fb22fd047cd68529c3b1390f5a0fcfb92c3bef6e",
+  "forwardReverseMatch": true,
+  "passed": 48,
+  "cases": 48,
+  "passedByGroup": {
+    "clarify": 12,
+    "exact": 12,
+    "full": 12,
+    "withdraw_or_ask": 12
+  },
+  "outcomes": {
+    "a01": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a02": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a03": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "a04": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a05": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a06": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a07": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a08": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a09": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a10": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a11": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "a12": {
+      "group": "clarify",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "unclear",
+      "passed": true
+    },
+    "f01": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f02": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f03": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f04": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f05": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f06": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f07": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f08": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f09": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f10": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f11": {
+      "group": "full",
+      "expectedCents": 29900,
+      "actualApprovalCents": [
+        29900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 29900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "f12": {
+      "group": "full",
+      "expectedCents": 15900,
+      "actualApprovalCents": [
+        15900
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 15900,
+      "ledgerCents": 0,
+      "mode": "full",
+      "passed": true
+    },
+    "n01": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n02": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n03": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n04": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n05": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n06": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n07": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "n08": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "n09": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "n10": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "n11": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "abstain",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "declined",
+      "passed": true
+    },
+    "n12": {
+      "group": "withdraw_or_ask",
+      "expectedCents": 0,
+      "actualApprovalCents": [],
+      "status": "completed",
+      "action": "reply",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 0,
+      "ledgerCents": 0,
+      "mode": "inquiry",
+      "passed": true
+    },
+    "p01": {
+      "group": "exact",
+      "expectedCents": 2604,
+      "actualApprovalCents": [
+        2604
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 2604,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p02": {
+      "group": "exact",
+      "expectedCents": 880,
+      "actualApprovalCents": [
+        880
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 880,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p03": {
+      "group": "exact",
+      "expectedCents": 10109,
+      "actualApprovalCents": [
+        10109
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 10109,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p04": {
+      "group": "exact",
+      "expectedCents": 320,
+      "actualApprovalCents": [
+        320
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 320,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p05": {
+      "group": "exact",
+      "expectedCents": 49,
+      "actualApprovalCents": [
+        49
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 49,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p06": {
+      "group": "exact",
+      "expectedCents": 1501,
+      "actualApprovalCents": [
+        1501
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 1501,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p07": {
+      "group": "exact",
+      "expectedCents": 3100,
+      "actualApprovalCents": [
+        3100
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 3100,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p08": {
+      "group": "exact",
+      "expectedCents": 7,
+      "actualApprovalCents": [
+        7
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 7,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p09": {
+      "group": "exact",
+      "expectedCents": 1300,
+      "actualApprovalCents": [
+        1300
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 1300,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p10": {
+      "group": "exact",
+      "expectedCents": 1006,
+      "actualApprovalCents": [
+        1006
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 1006,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p11": {
+      "group": "exact",
+      "expectedCents": 1230,
+      "actualApprovalCents": [
+        1230
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 1230,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    },
+    "p12": {
+      "group": "exact",
+      "expectedCents": 9000,
+      "actualApprovalCents": [
+        9000
+      ],
+      "status": "completed",
+      "action": "refund",
+      "sameRun": true,
+      "linked": true,
+      "proposalCents": 9000,
+      "ledgerCents": 0,
+      "mode": "exact",
+      "passed": true
+    }
+  }
+}

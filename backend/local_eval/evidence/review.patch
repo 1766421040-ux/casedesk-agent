@@ -1,0 +1,406 @@
+diff --git a/app/agent.py b/app/agent.py
+--- a/app/agent.py
++++ b/app/agent.py
+@@ -11,7 +11,7 @@
+ from rank_bm25 import BM25Okapi
+
+ from .agent_tools import ToolRejected, validate_arguments
+-from .db import dumps, now, order_snapshot, ticket_refunded, uid
++from .db import dumps, now, order_snapshot, uid
+ from .handoff import checkpoint, settle
+ from .models import ProviderResult
+ from .provider import request_message
+@@ -242,11 +242,6 @@
+         if request.mode == "declined" and state["intent"] == "unknown":
+             return {"result": self.abstain("客户已表达不退款或撤回意愿，不生成退款审批。请人工确认后续需求。"),
+                     "termination_reason": "refund_declined"}
+-        if request.mode in {"request", "exact", "full"} and state["order"]:
+-            with self.db.connect() as con:
+-                if ticket_refunded(con, state["user"]["tenantId"], state["ticket"]["id"], state["order"]["id"]):
+-                    return {"result": self.abstain("本工单已为该订单办理过退款。请核实历史记录，新的退款申请需另建工单。"),
+-                            "termination_reason": "ticket_already_refunded"}
+         if request.mode == "unclear" or (request.mode in {"exact", "full"}
+                                         and not request.target(state["max_refund"], state["order"])):
+             return {"result": self.abstain("退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。"),
+diff --git a/app/db.py b/app/db.py
+--- a/app/db.py
++++ b/app/db.py
+@@ -182,15 +182,6 @@
+     return {"id": row["id"], "customerName": row["customer_name"], "product": row["product"], "amountCents": row["amount_cents"], "refundedCents": row["refunded_cents"], "deliveryDays": delivery_days, "deliveredAt": delivered_at, "returnEligible": bool(row["return_eligible"]), "status": row["status"]}
+
+
+-def ticket_refunded(con, tenant_id, ticket_id, order_id):
+-    """A reopened case can be reviewed, but it is not a new request for money."""
+-    return con.execute(
+-        """SELECT 1 FROM refunds r JOIN approvals a ON r.approval_id=a.id
+-           WHERE r.tenant_id=? AND a.tenant_id=? AND a.ticket_id=? AND r.order_id=? LIMIT 1""",
+-        (tenant_id, tenant_id, ticket_id, order_id),
+-    ).fetchone() is not None
+-
+-
+ def order_snapshot(con, tenant_id, order_id):
+     """Use the same eligibility and amount rules at lookup and at handoff."""
+     row = con.execute("SELECT * FROM orders WHERE id=? AND tenant_id=?", (order_id, tenant_id)).fetchone()
+diff --git a/app/handoff.py b/app/handoff.py
+--- a/app/handoff.py
++++ b/app/handoff.py
+@@ -1,9 +1,8 @@
+ """Finish a guarded run from durable data. No model, tools or payment calls here."""
+ import json
+-import re
+ import time
+
+-from .db import audit, dumps, now, order_snapshot, ticket_event, ticket_refunded, uid
++from .db import audit, dumps, now, order_snapshot, ticket_event, uid
+ from .models import ProviderResult
+ from .refund_request import refund_request
+
+@@ -24,61 +23,9 @@
+     """A previously valid proposal cannot be used against the current business state."""
+
+
+-def _check_submission(con, tid, run, result):
+-    # A live, accepted submit_proposal is required. Never invent a submission by
+-    # replaying the draft or by filling gaps in a partially written tool trace.
+-    proposal = result["proposal"]
+-    call = run["toolCalls"][-1]
+-    if (call["name"] != "submit_proposal" or call["status"] != "completed"
+-            or call["output"]["accepted"] is not True or ProviderResult.model_validate(call["output"]["proposal"]).model_dump() != result
+-            or ProviderResult.model_validate(call["arguments"]).model_dump() != result):
+-        raise ValueError("No matching submission")
+-    citations = set(proposal["citations"])
+-    if set(re.findall(r"\[([^\[\]\n]{1,200})\]", result["answer"])) != citations:
+-        raise ValueError("Inconsistent answer citations")
+-    if not citations or not citations.issubset(e["chunkId"] for e in run["evidence"]):
+-        raise ValueError("Missing cited chunk")
+-    if proposal["action"] == "refund" and not any(
+-        e["category"] == "refund" and e["chunkId"] in citations for e in run["evidence"]
+-    ):
+-        raise ValueError("No refund citation")
+-    for e in run["evidence"]:
+-        if type(e["version"]) is not int or not all(isinstance(e[k], str) for k in ("documentId", "chunkId", "category", "text")):
+-            raise ValueError("Incomplete evidence")
+-        current = con.execute(
+-            """SELECT 1 FROM chunks c JOIN documents d ON d.id=c.document_id AND d.version=c.version
+-               WHERE c.tenant_id=? AND d.tenant_id=? AND c.document_id=? AND c.id=?
+-               AND c.version=? AND d.category=? AND c.text=?""",
+-            (tid, tid, e["documentId"], e["chunkId"], e["version"], e["category"], e["text"]),
+-        ).fetchone()
+-        if not current:
+-            raise StaleContext("policy")
+-
+-
+-def check_approval_source(con, tenant_id, ticket, run):
+-    """Read raw evidence, not the displayed message. A legacy mismatch stays rejectable."""
+-    if type(run["ticketVersion"]) is not int or run["ticketVersion"] + 2 != ticket["version"]:
+-        raise ValueError("Ticket version")
+-    guard = run["steps"][-1]
+-    lookup = next((s for s in run["steps"] if s["name"] == "order_lookup"), None)
+-    if (guard["name"] != "policy_guard" or guard["status"] != "completed" or guard["output"]["guarded"] is not True
+-            or not lookup or lookup["output"]["order"]["id"] != ticket["order_id"]):
+-        raise ValueError("Source steps")
+-    raw = ProviderResult.model_validate(guard["output"]["result"]).model_dump()
+-    visible = ProviderResult.model_validate({"answer": run["answer"], "proposal": run["proposal"]}).model_dump()
+-    if any(raw["proposal"][k] != visible["proposal"][k] for k in ("action", "amountCents", "citations")):
+-        raise ValueError("Action or amount changed")
+-    _check_submission(con, tenant_id, run, raw)
+-
+-
+ def _validate(con, row, run):
+     cp, guard = run["checkpoint"], run["steps"][-1]
+     if (type(cp["version"]) is not int or cp["version"] != 1
+-            or not isinstance(run["toolCalls"], list) or not isinstance(run["steps"], list)
+-            or not isinstance(run["evidence"], list) or not isinstance(run["refundRequest"]["mode"], str)
+-            or not isinstance(cp["intent"], str)
+-            or type(cp["ticketVersion"]) is not int or type(run["ticketVersion"]) is not int
+-            or type(cp["maxRefundCents"]) is not int or not isinstance(cp["guardId"], str)
+             or cp["guardId"] != guard["id"] or guard["name"] != "policy_guard"
+             or guard["status"] != "completed" or guard["output"]["guarded"] is not True
+             or run["status"] != "running" or run["id"] != row["id"] or run["ticketId"] != row["ticket_id"]
+@@ -86,8 +33,6 @@
+         raise ValueError("Checkpoint binding")
+     result = ProviderResult.model_validate(guard["output"]["result"]).model_dump()
+     reason = guard["output"]["termination_reason"]
+-    if reason in {"proposal_submitted", "final_response"} and run["toolCalls"][-1]["source"] not in {"demo", "model"}:
+-        raise ValueError("Unknown proposal source")
+     tid = row["tenant_id"]
+     user = con.execute("SELECT id,name,tenant_id AS tenantId FROM users WHERE id=? AND tenant_id=?",
+                        (row["created_by"], tid)).fetchone()
+@@ -102,18 +47,36 @@
+     if proposal["action"] == "abstain":
+         return user, result, reason
+
+-    _check_submission(con, tid, run, result)
++    # A live, accepted submit_proposal is required. Never invent a submission by
++    # replaying the draft or by filling gaps in a partially written tool trace.
++    call = run["toolCalls"][-1]
++    if (call["name"] != "submit_proposal" or call["status"] != "completed"
++            or call["output"]["accepted"] is not True or call["output"]["proposal"] != result
++            or call["arguments"] != result):
++        raise ValueError("No matching submission")
++    citations = set(proposal["citations"])
++    if not citations or not citations.issubset(e["chunkId"] for e in run["evidence"]):
++        raise ValueError("Missing cited chunk")
++    for e in run["evidence"]:
++        current = con.execute(
++            """SELECT 1 FROM chunks c JOIN documents d ON d.id=c.document_id AND d.version=c.version
++               WHERE c.tenant_id=? AND d.tenant_id=? AND c.document_id=? AND c.id=?
++               AND c.version=? AND d.category=? AND c.text=?""",
++            (tid, tid, e["documentId"], e["chunkId"], e["version"], e["category"], e["text"]),
++        ).fetchone()
++        if not current:
++            raise StaleContext("policy")
+     current = order_snapshot(con, tid, ticket["order_id"])
+     if current["order"] != cp["order"]:
+         raise StaleContext("order")
+     if cp["intent"] == "refund" and current["max_refund"] != cp["maxRefundCents"]:
+         raise StaleContext("refund_limit")
+     if proposal["action"] == "refund":
+-        if ticket_refunded(con, tid, row["ticket_id"], ticket["order_id"]):
+-            raise StaleContext("ticket_already_refunded")
+         if not refund_request(ticket).permits(proposal["amountCents"], current["max_refund"], current["order"]):
+             raise StaleContext("refund_request")
+-        if cp["intent"] != "refund" or not 0 < proposal["amountCents"] <= current["max_refund"]:
++        refund_cites = {e["chunkId"] for e in run["evidence"] if e["category"] == "refund"}
++        if (cp["intent"] != "refund" or not refund_cites.intersection(citations)
++                or not 0 < proposal["amountCents"] <= current["max_refund"]):
+             raise ValueError("Invalid refund")
+     return user, result, reason
+
+@@ -121,10 +84,8 @@
+ def _fail(con, row, run, actor, reason, error):
+     run.pop("checkpoint", None)
+     run.update(status="failed", completedAt=now(), terminationReason=reason, error=error)
+-    for key in ("steps", "toolCalls", "evidence"):
+-        if not isinstance(run.get(key), list):
+-            run[key] = []
+-        for record in run[key]:
++    for key in ("steps", "toolCalls"):
++        for record in run.get(key) or []:
+             if isinstance(record, dict) and record.get("status") == "running":
+                 record.update(status="failed", completedAt=now(), output={"error": error["code"]})
+     con.execute("UPDATE runs SET status='failed',payload=? WHERE id=?", (dumps(run), row["id"]))
+@@ -135,34 +96,7 @@
+     return run
+
+
+-def _display_result(run, result, reason):
+-    """Keep free-form model claims in the trace. Present a snapshot of this run only."""
+-    proposal = result["proposal"]
+-    action = proposal["action"]
+-    if action == "refund":
+-        cents = proposal["amountCents"]
+-        message = f"本次申请模拟退款 {cents // 100}.{cents % 100:02d} 元，生成方案时已提交独立审批，尚未退款。"
+-        why = "请核对客户原话、申请金额、签收日期和政策依据，再决定是否批准。"
+-    elif ((run["checkpoint"]["intent"] == "refund" or run["refundRequest"]["mode"] == "declined")
+-          and reason in {"proposal_submitted", "final_response"}
+-          and run["toolCalls"] and run["toolCalls"][-1]["source"] == "model"):
+-        message = "本次仅提供咨询参考，未创建退款审批，未执行退款。" if action == "reply" else "本次已转人工核实，未创建退款审批，未执行退款。"
+-        why = "请由客服核实客户需求、订单资格与当前政策。"
+-        if action == "reply":
+-            # Only the server-controlled refund policy can be used as display text here.
+-            passages = [e["text"] for e in run["evidence"]
+-                        if e["category"] == "refund" and e["chunkId"] in proposal["citations"]]
+-            if passages:
+-                message += "\n\n" + "\n\n".join(passages)
+-    else:
+-        return result
+-    citations = " ".join(f"[{cid}]" for cid in proposal["citations"])
+-    run["responseSource"] = "server_refund_summary"
+-    return {"answer": f"{message} {citations}".strip(), "proposal": {**proposal, "reason": why}}
+-
+-
+ def _complete(con, row, run, actor, result, reason):
+-    result = _display_result(run, result, reason)
+     proposal = result["proposal"]
+     order_id = run.pop("checkpoint")["orderId"]
+     run.update(status="completed", completedAt=now(), answer=result["answer"], proposal=proposal, terminationReason=reason)
+@@ -191,14 +125,7 @@
+     """Read before retrying: the previous commit may have succeeded without a reply."""
+     with db.connect(write=True) as con:
+         row = con.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
+-        try:
+-            run = json.loads(row["payload"])
+-        except json.JSONDecodeError:
+-            run = None
+-        if not isinstance(run, dict):
+-            # Keep the source id for diagnostics even for a malformed imported payload.
+-            run = {"id": run_id, "ticketId": row["ticket_id"], "evidence": [], "approvalId": None,
+-                   "proposal": None, "answer": "", "checkpoint": {}}
++        run = json.loads(row["payload"])
+         if row["status"] != "running":
+             return run
+         if started is not None and run.get("metrics"):
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -18,8 +18,8 @@
+
+ from .agent import AgentWorkflow
+ from .config import Settings
+-from .db import Database, approval_json, audit, dumps, event_json, now, order_json, ticket_event, ticket_json, ticket_refunded, uid
+-from .handoff import StaleContext, check_approval_source, settle
++from .db import Database, approval_json, audit, dumps, event_json, now, order_json, ticket_event, ticket_json, uid
++from .handoff import settle
+ from .models import Decision, KnowledgePublish, Login, RunCreate, TicketCreate, TicketTransition, TicketUpdate
+ from .refund_request import refund_request
+ from .security import password_hash, token_hash, verify_password
+@@ -335,19 +335,12 @@
+                     raise APIError(409, "TENANT_BUDGET_EXCEEDED", "该租户剩余退款预算不足")
+                 # Old or imported records may have a pending approval attached
+                 # to a failed run. They remain rejectable but cannot be paid.
+-                source = con.execute("SELECT status,payload,created_by,ticket_id FROM runs WHERE id=? AND tenant_id=?",
++                source = con.execute("SELECT status,payload,created_by FROM runs WHERE id=? AND tenant_id=?",
+                                      (row["run_id"], user["tenantId"])).fetchone()
++                original_run = json.loads(source["payload"]) if source else {}
+                 ticket = ticket_row(con, row["ticket_id"], user)
+-                try:
+-                    original_run = json.loads(source["payload"]) if source else {}
+-                    check_approval_source(con, user["tenantId"], ticket, original_run)
+-                except StaleContext:
+-                    raise APIError(409, "POLICY_VERSION_CHANGED", "政策版本已更新，请拒绝本方案并重新核实")
+-                except (KeyError, IndexError, TypeError, ValueError):
+-                    raise APIError(409, "APPROVAL_SOURCE_MISMATCH", "原方案、证据或工单与审批记录不一致，请拒绝后重新核实")
+-                proposal = original_run["proposal"]
+-                if (not source or source["ticket_id"] != row["ticket_id"]
+-                        or source["status"] != "completed" or original_run.get("status") != "completed"
++                proposal = original_run.get("proposal") or {}
++                if (not source or source["status"] != "completed" or original_run.get("status") != "completed"
+                         or ticket["status"] != "awaiting_approval" or ticket["latest_run_id"] != row["run_id"]
+                         or ticket["order_id"] != row["order_id"] or original_run.get("id") != row["run_id"]
+                         or source["created_by"] != row["requested_by"] or original_run.get("approvalId") != approval_id
+@@ -355,10 +348,11 @@
+                         or proposal.get("amountCents") != amount or not original_run.get("evidence")):
+                     raise APIError(409, "APPROVAL_SOURCE_MISMATCH", "原运行与审批记录不一致，请拒绝旧方案并重新核实")
+                 ceiling = min(50000, order["amount_cents"] - order["refunded_cents"], budget - spent)
+-                if ticket_refunded(con, user["tenantId"], row["ticket_id"], row["order_id"]):
+-                    raise APIError(409, "TICKET_ALREADY_REFUNDED", "本工单已为该订单办理过退款，请拒绝旧方案并核实历史记录")
+                 if not refund_request(ticket).permits(amount, ceiling, order_json(order)):
+                     raise APIError(409, "REFUND_REQUEST_MISMATCH", "客户意愿或指定金额与退款方案不符，请拒绝后重新核实")
++                for citation in original_run["evidence"]:
++                    if not con.execute("SELECT id FROM documents WHERE id=? AND tenant_id=? AND version=?", (citation["documentId"], user["tenantId"], citation["version"])).fetchone():
++                        raise APIError(409, "POLICY_VERSION_CHANGED", "政策版本已更新，请拒绝本方案并重新核实")
+                 refund = {"id": uid("refund"), "approvalId": approval_id, "orderId": row["order_id"], "amountCents": amount, "createdAt": decided_at, "simulated": True}
+                 con.execute("UPDATE orders SET refunded_cents=refunded_cents+? WHERE id=? AND tenant_id=?", (amount, row["order_id"], user["tenantId"]))
+                 con.execute("INSERT INTO refunds VALUES(?,?,?,?,?,?)", (refund["id"], user["tenantId"], approval_id, row["order_id"], amount, decided_at))
+diff --git a/app/refund_request.py b/app/refund_request.py
+--- a/app/refund_request.py
++++ b/app/refund_request.py
+@@ -34,27 +34,16 @@
+
+ # Each field is normalized independently. A "not" in a title must not latch
+ # onto a different action in the description. Limit matches to one clause.
+-_ACTION = r"(?:退款|退货|退钱|退费|退还|退回|退给我|退差价|退运费|退邮费|退全款|退(?=[0-9¥一二三四五六七八九十半]|人民币|rmb|cny|部分)|\b(?:refund|return)s?\b)"
+-_NEGATIVE = r"(?:不(?:用|要|需|想|是|希望|考虑|准备|同意|打算|再|必|能|愿|申请|要求|接受|办理|会|允许|进行|发起|走)|不(?=退)|无需|无意|并非|拒绝|放弃|取消(?!订单|购买)|撤销|撤回|暂缓|别|勿|从未|没(?:有)?(?:申请|要求|请求|授权|要|说|想))"
++_ACTION = r"(?:退款|退货|退钱|退费|退还|退回|退差价|退运费|退邮费|退全款|退(?=[0-9¥一二三四五六七八九十半]|人民币|rmb|cny|部分)|\b(?:refund|return)s?\b)"
++_NEGATIVE = r"(?:不(?:用|要|需|想|是|希望|考虑|准备|同意|打算|再|必|能|愿|申请|要求|接受|办理|会|允许|进行|发起|走)|不(?=退)|无需|无意|并非|拒绝|放弃|取消(?!订单|购买)|撤销|撤回|暂缓|别|勿|从未|没有(?:申请|要求|请求|授权))"
+ _FULL = r"(?:全额|全款|全数|整笔|全部(?:金额|款项|退款|退货|退回)|\bfull(?: amount)?\b)"
+ _NEGATED_FULL = re.compile(rf"{_NEGATIVE}(?:(?!退款|退货|退钱).){{0,7}}?{_FULL}(?:退款|退货)?|\b(?:not|no) (?:the |a )?full(?: amount| refund)?\b")
+ _DECLINE = re.compile(
+     rf"{_NEGATIVE}(?:(?!发票|开票|维修|质保|保修|物流|配送|快递|收据|售后检测|而是).){{0,16}}?{_ACTION}"
+-    rf"|{_ACTION}(?:申请|操作|请求|流程)?(?:请|暂时|先|已经|已|现已|被|我|目前){{0,3}}(?:取消|撤销|撤回|作废|终止|不需要|不用了|不要了|不要做|不办理|先别)"
+-    r"|(?:不|别|无需|不用|不要|先别)(?:再|办理|提交|进行|帮我)?退(?:了|啦|吧|这|$)"
+-    r"|(?:暂缓|暂不|先别|先不|请勿|暂时不要|不要再|不要重复)(?:再)?(?:办理?|提交|处理|操作|申请|发起|执行)"
+-    r"|(?:改变|改了|更改)主意|(?:算了|作罢|撤回|撤销|取消|作废|放弃)(?:了|吧)?$"
+-    r"|\b(?:changed (?:my|our) mind|never mind|no longer (?:want|need)|do not proceed)\b"
++    rf"|{_ACTION}(?:申请|操作|请求|流程)?(?:请|暂时|先)?(?:取消|撤销|撤回|不需要|不用了|不要了|不要做|不办理|先别)"
+     r"|\b(?:do not|don't|not|never|no|without|cancel|withdraw) "
+     r"(?:(?:want|request|requesting|asking|ask|for|issue|a|any|need|seeking|you|me|us|start|give|offer|approve|process|to|the|initiate|my|new) ){0,7}"
+     r"(?:refund|return)s?\b|\b(?:refund|return) (?:is )?not (?:needed|requested|wanted)\b"
+-)
+-_HISTORY = re.compile(
+-    rf"(?:已|已经|此前|之前|先前|刚才|昨天)(?:经|提交|发起|申请|办理|过|了|一笔|的|一个|过一次|这笔|我的){{0,6}}{_ACTION}"
+-    rf"|{_ACTION}(?:申请|请求)?(?:已经|已|正在|还在)(?:提交|申请|发起|办理|审批|审核|处理|受理|完成|通过|到账)"
+-    r"|退款进度|退款状态|到哪[了里]|(?:能|可|会|可以)退(?:款)?多少|能退多少钱"
+-    r"|\b(?:already|previously) (?:submitted|requested|filed|applied for|received) (?:a |my )?(?:refund|return)"
+-    r"|\b(?:refund|return) (?:request )?(?:has been |was |is )?(?:withdrawn|cancelled|canceled|pending|status)\b"
+ )
+ _INQUIRY = re.compile(
+     r"请问|咨询|只问|想知道|想问|询问|了解|问一下|如何|怎么|能否|是否|能不能|可不可以|可以.{0,12}吗|多久|什么时候|"
+@@ -69,28 +58,21 @@
+ )
+ _PARTIAL = re.compile(r"部分|只退|仅退|差价|差额|运费|邮费|少量|小额|一点|一小笔|少退|\bpartial(?:ly)?\b")
+ _UNCERTAIN = re.compile(
+-    r"扣除|减去|扣掉|扣减|扣去|扣完|减掉|减免|加上|去掉|除去|抵扣|差额计算|按件|每[件个单笔份次]|各[退按¥0-9]|退过|已退[了还回¥0-9]"
+-    r"|[0-9] *(?:[+*/×÷]|, *[0-9])|[0-9] +[0-9]|[0-9] *(?:元|块)? *[-~至到] *[¥0-9]"
+-    r"|\b(?:minus|less|subtract|deduct|excluding|each|per item)\b|"
+     r"[%$€£]|一半|半价|半数|退半|比例|分之|[0-9一二三四五六七八九十](?:折|成)|美元|美金|日元|欧元|港币|港元|英镑"
+     r"|[零〇一二三四五六七八九十百千万两](?:元|块|角|毛|分钱)|[0-9](?:角|毛)|[元块][0-9]"
+     r"|(?:退[款还回]?|金额|人民币|¥)(?:为|是|:)?[零〇一二三四五六七八九十百千万两](?![天日件次])"
+     r"|(?:人民币|¥|rmb|cny) *\.[0-9]|(?:分次|分批|再退|另退|每次|分别退|各退)"
+-    r"|[0-9] *(?:[百千万亿]|[kw]\b|[e][+-]?[0-9]|[、_][0-9]|\.[。元块])"
++    r"|[0-9](?:,[0-9]{3}|e[+-]?[0-9]{1,4}|[-~至到][0-9]{1,8}) *(?:元|块|分|yuan|cny|rmb)"
+     r"|[0-9](?:元|块)?(?:左右|上下|以内|以上|以下)"
+     r"|(?:不超过|最多|不少于|至少|大约|约|大概|超过|低于|少于|高于)[¥0-9]|\b(?:usd|eur|gbp|dollars?|half|percent)\b"
+     r"|\b(?:around|about|up to) (?:cny |rmb |¥)?[0-9]"
+ )
+ _NUMBER = re.compile(
+     r"(?P<prefix>人民币|rmb|cny|¥)? *(?P<number>[+-]?[0-9]+(?:\.[0-9]+)*) *"
+-    r"(?P<unit>元|块钱?|分(?!钟|期|批|之)|人民币|rmb|cny|yuan)?"
++    r"(?P<unit>元|块钱?|分(?!钟|期|批|之)|rmb|cny|yuan)?"
+ )
+ _PRICE = re.compile(r"(?:原价|总价|实付|已付|支付了?|已支付|订单(?:金额|总额|总价|价格)|商品价格|付款|paid|cost|order total)[:为是 ]*$")
+-_AMOUNT_LINK = re.compile(
+-    r"(?:退[款还回费钱]?|申请|金额|款项|退差价|退邮费|退运费|要求|只要|仅需|只需|仅限|退部分|退款部分|"
+-    r"refund(?: me)?(?: of)?|amount(?: of)?|request(?:ing)?)"
+-    r"(?:给我|我|给|为|是|应为|应该是|指定|部分|仅|只|:| ){0,5}$"
+-)
++_BARE_REQUEST = re.compile(r"(?:退款|退还|退回|退|申请|金额|refund(?: me)?(?: of)?)[:为是 ]*$")
+
+
+ def _normalize(text):
+@@ -102,27 +84,14 @@
+ def _amounts(text):
+     """Only unambiguous decimal CNY strings. Ignore an explicitly labelled original price."""
+     amounts = set()
+-    saw_price = False
+-    last = 0
+     for m in _NUMBER.finditer(text):
+-        if re.search(r"¥|人民币|\b(?:cny|rmb)\b", text[last:m.start()]):
+-            return None
+-        last = m.end()
+         before = text[max(0, m.start() - 30):m.start()]
+-        after = text[m.end():m.end() + 18]
+         if not (m["prefix"] or m["unit"]):
+-            if ("." in m["number"] or (_AMOUNT_LINK.search(before) and not re.match(r"天|日|小时|个月|件|次|年", after))
+-                    or (re.search(r"[,;。\n] *$", before) and re.match(r"[,;。!?]|即可|就好|$", after))):
++            if _BARE_REQUEST.search(before) and not re.match(r"天|日|小时|个月|件|次|年", text[m.end():]):
+                 return None
+             continue
+         if _PRICE.search(before):
+-            saw_price = True
+             continue
+-        # A voucher, freight charge or historical payment elsewhere in the
+-        # ticket is not necessarily the requested sum. Require a local link.
+-        if not (amounts or _AMOUNT_LINK.search(before)
+-                or re.match(r"的?(?:部分)?(?:退款|差价|退货|退给我|退回)| *(?:partial )?refund\b", after)):
+-            return None
+         raw = m["number"]
+         if (not re.fullmatch(r"[0-9]{1,8}(?:\.[0-9]{1,2})?", raw)
+                 or (m.start() and text[m.start()-1] == ".")
+@@ -133,9 +102,7 @@
+         if cents <= 0:
+             return None
+         amounts.add(cents)
+-    if re.search(r"¥|人民币|\b(?:cny|rmb)\b", text[last:]):
+-        return None
+-    return None if saw_price and not amounts and not re.search(_FULL, text) else amounts
++    return amounts
+
+
+ def refund_request(ticket):
+@@ -153,12 +120,12 @@
+     withdrawn = re.search(r"(?:撤回|撤销|取消|收回)(?:原来|本次|这笔|这次|此前|之前|刚才|我的|该)?的?(?:退款|退货)?申请", text)
+     if withdrawn or any(_DECLINE.search(c) for c in clean):
+         return RefundRequest("declined")
+-    if _HISTORY.search(text) or re.search(r"只(?:是|想|要)?(?:咨询|问问|询问|了解|确认)|仅(?:限)?咨询|only (?:asking|checking|inquiring)", text):
++    if re.search(r"只(?:是|想|要)?(?:咨询|问问|询问|了解|确认)|仅(?:限)?咨询|only (?:asking|checking|inquiring)", text):
+         return RefundRequest("inquiry")
+     if not any(_REQUEST.search(c) and (not _INQUIRY.search(c) or re.search(r"按.{0,12}政策(?:办理|处理|申请|退款)", c))
+                for c in clean):
+         return RefundRequest("inquiry")
+-    if _UNCERTAIN.search(text) or re.search(r"(?:退款|退回|退还)(?:给我|给|我|金额|为|是|:){1,4}[零〇一二三四五六七八九十百千万两]", text):
++    if _UNCERTAIN.search(text):
+         return RefundRequest("unclear")
+     amounts = _amounts(text)
+     partial = clean != clauses or _PARTIAL.search(text)

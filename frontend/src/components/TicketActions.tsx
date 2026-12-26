@@ -20,6 +20,8 @@ const eventNames: Record<string, string> = {
   "agent.started": "开始处理",
   "agent.completed": "处理完成",
   "agent.failed": "处理失败",
+  "agent.recovered": "已恢复校验通过的方案",
+  "agent.interrupted": "处理中断",
   "approval.requested": "提交审批",
   "approval.approved": "审批通过",
   "approval.rejected": "审批拒绝",
@@ -269,7 +271,7 @@ function TicketEditDialog({
           <>
             <p className="form-help">
               {mode === "reopen"
-                ? "保留此前的方案、审批和退款账本，重新进入待处理队列。已退款金额仍受订单额度约束。"
+                ? "保留此前的方案、审批和退款账本。已退款的工单可重开复核，同一订单需要再次退款时请另建工单。"
                 : "记录人工处理结果并结束工单。此操作不会发送消息或执行退款。"}
             </p>
             <label>

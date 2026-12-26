@@ -53,6 +53,13 @@ export type Run = {
   }[];
   toolCalls?: ToolCall[];
   terminationReason?: string;
+  responseSource?: "server_refund_summary";
+  refundRequest?: { mode: string; requestedCents: number | null };
+  recovery?: {
+    trigger: "restart" | "write_retry";
+    recoveredAt: string;
+    guardId: string;
+  };
   metrics?: {
     providerCalls: number;
     usageReportedCalls?: number;

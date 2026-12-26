@@ -72,6 +72,12 @@ export function ApprovalCard({
       setBusy(false);
     }
   }
+  const sourceMismatch =
+    !!run &&
+    (run.status !== "completed" ||
+      run.approvalId !== a.id ||
+      run.proposal?.action !== "refund" ||
+      run.proposal.amountCents !== a.amountCents);
   return (
     <article className="approval-card">
       <header>
@@ -88,7 +94,30 @@ export function ApprovalCard({
         <span>申请模拟退款</span>
         <strong>{money(a.amountCents)}</strong>
       </div>
-      <p>{a.reason}</p>
+      {a.status === "pending" && relatedTicket && (
+        <details className="approval-request">
+          <summary>
+            查看客户原话
+            {run?.refundRequest?.requestedCents != null &&
+              ` · 识别到申请金额 ${money(run.refundRequest.requestedCents)}`}
+          </summary>
+          <p>{relatedTicket.description}</p>
+        </details>
+      )}
+      {run?.responseSource === "server_refund_summary" && <p>{a.reason}</p>}
+      {run && !run.responseSource && (
+        <p>旧版退款提案，请核对工单、规则与实际审批状态。</p>
+      )}
+      {run?.recovery && a.status === "pending" && (
+        <div className="snapshot-hint">
+          此方案于 {date(run.recovery.recoveredAt)} 恢复，仍需独立复核。
+        </div>
+      )}
+      {sourceMismatch && a.status === "pending" && (
+        <div className="snapshot-hint">
+          原运行与审批记录不一致，请拒绝旧方案并重新核实。
+        </div>
+      )}
       <details className="approval-evidence">
         <summary>
           {evidenceLoading
@@ -131,7 +160,11 @@ export function ApprovalCard({
               className="primary"
               onClick={() => void submit("approve")}
               disabled={
-                busy || reason.trim().length < 3 || !run || evidenceLoading
+                busy ||
+                reason.trim().length < 3 ||
+                !run ||
+                evidenceLoading ||
+                sourceMismatch
               }
             >
               {busy ? (

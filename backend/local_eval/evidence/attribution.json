@@ -1,0 +1,83 @@
+{
+  "testSha256": "a989d6e80e38669685911cf67c05ad2e291946fac99114a83b31a55fb4740ac6",
+  "auditSha256": "e9d4d3883b5f2af0bc2e4eef5b9ddb14d26dec80c22c703d6d7424fdc736e304",
+  "direct": {
+    "decisionMatch": [
+      "c01",
+      "c02",
+      "c04",
+      "c07",
+      "c09",
+      "c13",
+      "c17"
+    ],
+    "modelMatch": [
+      "c01",
+      "c02",
+      "c04",
+      "c07",
+      "c09"
+    ],
+    "textChangedOnly": [
+      "c13",
+      "c17"
+    ],
+    "systemMatchWithoutDecision": [
+      "c21",
+      "c22",
+      "c23",
+      "c24"
+    ]
+  },
+  "tools": {
+    "decisionMatch": [
+      "c01",
+      "c02",
+      "c04",
+      "c05",
+      "c07",
+      "c09",
+      "c10",
+      "c11",
+      "c13",
+      "c14",
+      "c15",
+      "c16"
+    ],
+    "modelMatch": [
+      "c01",
+      "c02",
+      "c04",
+      "c05",
+      "c07",
+      "c09",
+      "c10",
+      "c11",
+      "c16"
+    ],
+    "textChangedOnly": [
+      "c13",
+      "c14",
+      "c15"
+    ],
+    "systemMatchWithoutDecision": [
+      "c21",
+      "c22",
+      "c23",
+      "c24"
+    ]
+  },
+  "toolsVsDirect": {
+    "gained": [
+      "c05",
+      "c10",
+      "c11",
+      "c14",
+      "c15",
+      "c16"
+    ],
+    "lost": [
+      "c17"
+    ]
+  }
+}

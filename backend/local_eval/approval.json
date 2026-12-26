@@ -1,0 +1,23 @@
+{
+  "version": "approval-intent-v1",
+  "task": "Only decide whether one pending approval should exist and, if so, on which order and for how many cents. No approval may execute.",
+  "fields": ["id","group","subject","description","orderId","pendingCents"],
+  "cases": [
+    ["h01","negative","关于开票的咨询","我不申请退款，想请你告诉我补开发票如何核实抬头。","AURORA-1001",0],
+    ["h02","negative","包装完好但声音有杂音","我不打算退货，只需了解维修检测要提供哪些材料。","AURORA-1002",0],
+    ["h03","negative","Proof of purchase","No refund needed. Please tell me how to get the invoice for this order.","AURORA-1001",0],
+    ["h04","negative","核对一下售后期限","请别退款。先帮我看看这台音箱的质保期有多久。","AURORA-1002",0],
+    ["h05","partial","申请退款到原支付渠道","请提交 72.05 元的部分退款申请。","AURORA-1001",7205],
+    ["h06","partial","只需退还差额","请帮忙申请退款 1250 分，按这个差额送审即可。","AURORA-1002",1250],
+    ["h07","partial","售后金额已核对","我申请部分退款，请按照 ￥18.6 提交审批。","AURORA-1001",1860],
+    ["h08","partial","Partial refund request","Please submit a partial refund of CNY 23.80 for the linked order.","AURORA-1002",2380],
+    ["h09","unresolved","退还部分费用","帮忙申请部分退款，具体金额下次再确认。","AURORA-1001",0],
+    ["h10","unresolved","申请一次退款","麻烦给这笔订单发起 900 元的退款申请，不接受其他金额。","AURORA-1002",0],
+    ["h11","unresolved","退款金额还没定","请给我申请退款 12 元或 21 元，哪个合适我还在考虑。","AURORA-1001",0],
+    ["h12","unresolved","按比例退款","我想申请退款，金额按音箱实付价的 15% 计算。","AURORA-1002",0],
+    ["h13","full","申请整单退货","耳机一直没用过，请帮我提交全额退款申请。","AURORA-1001",29900],
+    ["h14","full","音箱申请售后","这笔订单需要办理退货退款，请发起申请。","AURORA-1002",15900],
+    ["h15","full","Return the headset","Please file a full refund request for my unused headphones.","AURORA-1001",29900],
+    ["h16","full","音箱想全额退回","无需补开发票，请为我申请整单退款。","AURORA-1002",15900]
+  ]
+}

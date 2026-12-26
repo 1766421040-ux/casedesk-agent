@@ -18,8 +18,10 @@ from starlette.exceptions import HTTPException
 
 from .agent import AgentWorkflow
 from .config import Settings
-from .db import Database, approval_json, audit, dumps, event_json, now, order_json, ticket_event, ticket_json, uid
+from .db import Database, approval_json, audit, dumps, event_json, now, order_json, ticket_event, ticket_json, ticket_refunded, uid
+from .handoff import StaleContext, check_approval_source, settle
 from .models import Decision, KnowledgePublish, Login, RunCreate, TicketCreate, TicketTransition, TicketUpdate
+from .refund_request import refund_request
 from .security import password_hash, token_hash, verify_password
 
 
@@ -38,25 +40,14 @@ def create_app(settings: Settings | None = None):
     @asynccontextmanager
     async def lifespan(app):
         database.initialize(settings.demo_seed)
-        # Runs interrupted by process exit remain visible and cannot accidentally execute twice.
-        # This startup recovery is why the local deployment uses exactly one worker.
-        with database.connect(write=True) as con:
-            for row in con.execute("SELECT * FROM runs WHERE status='running'").fetchall():
-                payload = json.loads(row["payload"])
-                payload.update(status="failed", completedAt=now(), terminationReason="process_interrupted", error={"code": "PROCESS_INTERRUPTED", "message": "服务在上次运行中重启。该运行已保留为失败记录，请使用新的运行键重试。"})
-                for step in payload["steps"]:
-                    if step["status"] == "running":
-                        step.update(status="failed", completedAt=now(), output={"error": "PROCESS_INTERRUPTED"})
-                for call in payload.get("toolCalls", []):
-                    if call["status"] == "running":
-                        call.update(status="failed", completedAt=now(), output={"error": "PROCESS_INTERRUPTED"})
-                con.execute("UPDATE runs SET status='failed',payload=? WHERE id=?", (dumps(payload), row["id"]))
-                recovery_user = {"tenantId": row["tenant_id"], "id": "system", "name": "CaseDesk recovery"}
-                audit(con, recovery_user, "agent.interrupted", "run", row["id"], {"reason": "PROCESS_INTERRUPTED"})
-                ticket_event(con, recovery_user, row["ticket_id"], "agent.interrupted", {"runId": row["id"], "reason": "PROCESS_INTERRUPTED"})
+        # Single worker: these runs have no live owner when startup begins.
+        with database.connect() as con:
+            unfinished = con.execute("SELECT id FROM runs WHERE status='running' ORDER BY rowid").fetchall()
+        for row in unfinished:
+            settle(database, row["id"], trigger="restart")
         yield
 
-    app = FastAPI(title="CaseDesk · Auditable Service Agent", version="2.0.0", description="A local multi-tenant support workflow. Deterministic demo provider by default. Refunds are local ledger entries, never real payments. All currency uses integer cents. Single-worker SQLite deployment.", lifespan=lifespan)
+    app = FastAPI(title="CaseDesk · Auditable Service Agent", version="2.1.0", description="A local multi-tenant support workflow. Deterministic demo provider by default. Refunds are local ledger entries, never real payments. All currency uses integer cents. Single-worker SQLite deployment.", lifespan=lifespan)
     app.state.db, app.state.workflow, app.state.settings = database, workflow, settings
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173", "http://localhost:3000"], allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
 
@@ -342,10 +333,32 @@ def create_app(settings: Settings | None = None):
                 spent = con.execute("SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE tenant_id=?", (user["tenantId"],)).fetchone()[0]
                 if spent + amount > budget:
                     raise APIError(409, "TENANT_BUDGET_EXCEEDED", "该租户剩余退款预算不足")
-                original_run = json.loads(con.execute("SELECT payload FROM runs WHERE id=? AND tenant_id=?", (row["run_id"], user["tenantId"])).fetchone()[0])
-                for citation in original_run["evidence"]:
-                    if not con.execute("SELECT id FROM documents WHERE id=? AND tenant_id=? AND version=?", (citation["documentId"], user["tenantId"], citation["version"])).fetchone():
-                        raise APIError(409, "POLICY_VERSION_CHANGED", "政策版本已更新，请拒绝本方案并重新核实")
+                # Old or imported records may have a pending approval attached
+                # to a failed run. They remain rejectable but cannot be paid.
+                source = con.execute("SELECT status,payload,created_by,ticket_id FROM runs WHERE id=? AND tenant_id=?",
+                                     (row["run_id"], user["tenantId"])).fetchone()
+                ticket = ticket_row(con, row["ticket_id"], user)
+                try:
+                    original_run = json.loads(source["payload"]) if source else {}
+                    check_approval_source(con, user["tenantId"], ticket, original_run)
+                except StaleContext:
+                    raise APIError(409, "POLICY_VERSION_CHANGED", "政策版本已更新，请拒绝本方案并重新核实")
+                except (KeyError, IndexError, TypeError, ValueError):
+                    raise APIError(409, "APPROVAL_SOURCE_MISMATCH", "原方案、证据或工单与审批记录不一致，请拒绝后重新核实")
+                proposal = original_run["proposal"]
+                if (not source or source["ticket_id"] != row["ticket_id"]
+                        or source["status"] != "completed" or original_run.get("status") != "completed"
+                        or ticket["status"] != "awaiting_approval" or ticket["latest_run_id"] != row["run_id"]
+                        or ticket["order_id"] != row["order_id"] or original_run.get("id") != row["run_id"]
+                        or source["created_by"] != row["requested_by"] or original_run.get("approvalId") != approval_id
+                        or original_run.get("ticketId") != row["ticket_id"] or proposal.get("action") != "refund"
+                        or proposal.get("amountCents") != amount or not original_run.get("evidence")):
+                    raise APIError(409, "APPROVAL_SOURCE_MISMATCH", "原运行与审批记录不一致，请拒绝旧方案并重新核实")
+                ceiling = min(50000, order["amount_cents"] - order["refunded_cents"], budget - spent)
+                if ticket_refunded(con, user["tenantId"], row["ticket_id"], row["order_id"]):
+                    raise APIError(409, "TICKET_ALREADY_REFUNDED", "本工单已为该订单办理过退款，请拒绝旧方案并核实历史记录")
+                if not refund_request(ticket).permits(amount, ceiling, order_json(order)):
+                    raise APIError(409, "REFUND_REQUEST_MISMATCH", "客户意愿或指定金额与退款方案不符，请拒绝后重新核实")
                 refund = {"id": uid("refund"), "approvalId": approval_id, "orderId": row["order_id"], "amountCents": amount, "createdAt": decided_at, "simulated": True}
                 con.execute("UPDATE orders SET refunded_cents=refunded_cents+? WHERE id=? AND tenant_id=?", (amount, row["order_id"], user["tenantId"]))
                 con.execute("INSERT INTO refunds VALUES(?,?,?,?,?,?)", (refund["id"], user["tenantId"], approval_id, row["order_id"], amount, decided_at))

@@ -11,12 +11,15 @@ type Run = {
   steps: { name: string }[];
 };
 
-// There is one mutation of AURORA-1001 in this file. Other tests either abstain,
-// reject AURORA-1002, or inspect UI only, so they do not depend on refund order.
+// Approved refunds use separate orders AURORA-1001 and HARBOR-1002.
 test.describe.configure({ mode: "default" });
 
+let sequence = 0;
+
 function uniqueSubject(prefix: string) {
-  return `${prefix} ${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  // A raw timestamp directly after "退款" looks like a unitless request.
+  // Keep test identifiers distinct from customer-entered monetary amounts.
+  return `${prefix} [case-${++sequence}]`;
 }
 
 async function login(
@@ -623,4 +626,55 @@ test("服务器搜索与分页覆盖队列之外的数据，失效会话回到�
   await page.getByRole("button", { name: "刷新数据" }).click();
   await expect(page.getByRole("heading", { name: "进入工作台" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("登录已失效");
+});
+
+test("按原话核对部分退款金额，批准后重开不会重复申请", async ({ page }) => {
+  const agent = await login(page, "agent@harbor.demo");
+  const before = await getJSON(page, "/stats", agent);
+  const subject = uniqueSubject("E2E 音箱部分退款");
+  const description = "我申请部分退款 39.90 元，请按这个金额提交主管审核。";
+  const ticket = await createTicket(page, subject, description, "HARBOR-1002");
+  const run = await runAgent(page, ticket.id);
+  expect(run.proposal).toMatchObject({ action: "refund", amountCents: 3990 });
+  await expect(page.locator(".answer-text")).toContainText("39.90 元");
+  await expect(page.locator(".answer-text")).toContainText("尚未退款");
+  expect((await getJSON(page, "/stats", agent)).totalRefundCents).toEqual(
+    before.totalRefundCents,
+  );
+  await logout(page);
+
+  const reviewer = await login(page, "reviewer@harbor.demo");
+  await navigate(page, "审批中心");
+  const card = page.locator(".approval-card").filter({ hasText: subject });
+  const original = card.locator(".approval-request");
+  await expect(original.locator("summary")).toContainText("39.90");
+  await original.locator("summary").click();
+  await expect(original.locator("p")).toHaveText(description);
+  await card
+    .getByRole("textbox", { name: /^审批意见/ })
+    .fill("确认客户申请的部分退款金额");
+  await card.getByRole("button", { name: "批准并执行", exact: true }).click();
+  await expect(card.getByText("审批通过", { exact: true })).toBeVisible();
+  expect((await getJSON(page, "/stats", reviewer)).totalRefundCents).toBe(
+    before.totalRefundCents + 3990,
+  );
+  await logout(page);
+
+  const back = await login(page, "agent@harbor.demo");
+  await page.locator(".ticket-card").filter({ hasText: subject }).click();
+  await page.getByRole("button", { name: "重新打开", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "重新打开工单" });
+  await dialog.getByLabel("处理说明").fill("仅复核上一次退款记录");
+  await dialog.getByRole("button", { name: "确认重新打开" }).click();
+  await page.getByRole("button", { name: "重新运行", exact: true }).click();
+  await expect(page.locator(".answer-text")).toContainText(
+    "已为该订单办理过退款",
+  );
+  const data = await getJSON(page, `/tickets/${ticket.id}`, back);
+  expect(data.approvals).toHaveLength(1);
+  expect(data.approvals[0].status).toBe("approved");
+  expect(data.runs[0].terminationReason).toBe("ticket_already_refunded");
+  expect((await getJSON(page, "/stats", back)).totalRefundCents).toBe(
+    before.totalRefundCents + 3990,
+  );
 });

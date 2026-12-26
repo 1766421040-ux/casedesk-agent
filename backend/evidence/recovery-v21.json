@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "type": "offline-sqlite-handoff",
+  "python": "3.12.16",
+  "sourceSHA256": {
+    "evaluate_recovery.py": "d9a77efc8f8dd662ad7cec48d7d97f177e6558cd40e61dcb5533e3ec69a7dd42",
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "app/handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "app/main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/refund_request.py": "b45d36b7bf968215469d314c9af4911abf0cd3b0959e9d67ed660cbca28aa984",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e"
+  },
+  "networkModelCalls": 0,
+  "realPayments": false,
+  "concurrentRetries": 4,
+  "summary": {
+    "passed": 13,
+    "total": 13,
+    "failedCases": []
+  },
+  "cases": [
+    {
+      "name": "no_guard",
+      "boundary": "draft",
+      "fault": "exit_after",
+      "expected": "blocked",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.interrupted": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.interrupted": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "process_interrupted",
+      "recovery": null
+    },
+    {
+      "name": "guard_saved",
+      "boundary": "guard",
+      "fault": "exit_after",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": "restart"
+    },
+    {
+      "name": "approval_uncommitted",
+      "boundary": "handoff",
+      "fault": "exit_before",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": "restart"
+    },
+    {
+      "name": "approval_committed",
+      "boundary": "handoff",
+      "fault": "exit_after",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": null
+    },
+    {
+      "name": "handoff_timeout_before",
+      "boundary": "handoff",
+      "fault": "timeout_before",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": "write_retry"
+    },
+    {
+      "name": "handoff_timeout_after",
+      "boundary": "handoff",
+      "fault": "timeout_after",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": null
+    },
+    {
+      "name": "stale_policy",
+      "boundary": "guard",
+      "fault": "exit_after",
+      "expected": "blocked",
+      "change": "policy",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "context_changed",
+      "recovery": null
+    },
+    {
+      "name": "expired_order",
+      "boundary": "guard",
+      "fault": "exit_after",
+      "expected": "blocked",
+      "change": "age",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "context_changed",
+      "recovery": null
+    },
+    {
+      "name": "budget_spent",
+      "boundary": "guard",
+      "fault": "exit_after",
+      "expected": "blocked",
+      "change": "budget",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "context_changed",
+      "recovery": null
+    },
+    {
+      "name": "live_policy_change",
+      "boundary": "guard",
+      "fault": "continue",
+      "expected": "blocked",
+      "change": "policy",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "failed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.failed": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "context_changed",
+      "recovery": null
+    },
+    {
+      "name": "shipping_reply",
+      "boundary": "guard",
+      "fault": "exit_after",
+      "expected": "reply",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "running",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.started": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "open",
+        "approvals": [],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.recovered": 1,
+          "agent.started": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": "restart"
+    },
+    {
+      "name": "decision_uncommitted",
+      "boundary": "decision",
+      "fault": "exit_before",
+      "expected": "pending",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "awaiting_approval",
+        "approvals": [
+          "pending"
+        ],
+        "ledger": [],
+        "balances": {},
+        "matchedRefunds": 0,
+        "receipts": 0,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.requested": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": null
+    },
+    {
+      "name": "decision_committed",
+      "boundary": "decision",
+      "fault": "exit_after",
+      "expected": "approved",
+      "change": "",
+      "passed": true,
+      "checks": {
+        "terminalState": true,
+        "expectedAction": true,
+        "approvalBinding": true,
+        "sameRun": true,
+        "sameResponse": true,
+        "oneScriptedRequest": true,
+        "noUnreviewedRefund": true,
+        "decisionReplay": true,
+        "ledger": true,
+        "oneHandoff": true,
+        "secondRestartStable": true
+      },
+      "scriptedRequests": 1,
+      "beforeRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "afterRestart": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "afterRetries": {
+        "runs": 1,
+        "run": "completed",
+        "ticket": "resolved",
+        "approvals": [
+          "approved"
+        ],
+        "ledger": [
+          29900
+        ],
+        "balances": {
+          "AURORA-1001": 29900
+        },
+        "matchedRefunds": 1,
+        "receipts": 1,
+        "audit": {
+          "agent.completed": 1,
+          "agent.started": 1,
+          "approval.approved": 1,
+          "approval.requested": 1,
+          "refund.simulated": 1
+        }
+      },
+      "terminationReason": "proposal_submitted",
+      "recovery": null
+    }
+  ]
+}

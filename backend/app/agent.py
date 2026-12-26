@@ -1,6 +1,7 @@
 """Bounded tool loop inside LangGraph. Models propose; Python owns mutations."""
 import json
 import re
+import sqlite3
 import time
 from typing import TypedDict
 from urllib.parse import urlparse
@@ -9,17 +10,18 @@ import httpx
 from langgraph.graph import END, START, StateGraph
 from rank_bm25 import BM25Okapi
 
-from .db import audit, dumps, now, order_json, ticket_event, uid
 from .agent_tools import ToolRejected, validate_arguments
+from .db import dumps, now, order_snapshot, ticket_refunded, uid
+from .handoff import checkpoint, settle
 from .models import ProviderResult
 from .provider import request_message
+from .refund_request import refund_request
 
 
 INTENTS = {
-    "refund": ("退款", "退货", "refund", "return"),
-    "shipping": ("物流", "配送", "运输", "shipping", "delivery"),
-    "warranty": ("质保", "维修", "保修", "warranty", "repair"),
-    "invoice": ("发票", "收据", "invoice", "receipt"),
+    "shipping": ("物流", "配送", "运输", "快递", "shipping", "delivery"),
+    "warranty": ("质保", "维修", "保修", "售后检测", "送修", "warranty", "repair"),
+    "invoice": ("发票", "收据", "开票", "invoice", "receipt"),
 }
 
 
@@ -36,6 +38,7 @@ class State(TypedDict, total=False):
     user: dict
     run_id: str
     intent: str
+    refund_request: dict
     injection_flag: bool
     evidence: list
     order: dict | None
@@ -87,7 +90,7 @@ class AgentWorkflow:
                 step.update(status="failed", completedAt=now(), output={"error": type(exc).__name__})
                 self.replace_step(state["run_id"], step)
                 raise
-            self.replace_step(state["run_id"], step)
+            self.replace_step(state["run_id"], step, state if name == "policy_guard" else None)
             return update
         return execute
 
@@ -107,10 +110,12 @@ class AgentWorkflow:
             run["steps"].append(step)
             con.execute("UPDATE runs SET payload=? WHERE id=?", (dumps(run), run_id))
 
-    def replace_step(self, run_id, step):
+    def replace_step(self, run_id, step, guarded_state=None):
         with self.db.connect(write=True) as con:
             run = json.loads(con.execute("SELECT payload FROM runs WHERE id=?", (run_id,)).fetchone()[0])
             run["steps"] = [step if item["id"] == step["id"] else item for item in run["steps"]]
+            if guarded_state is not None:
+                checkpoint(run, guarded_state, step)
             con.execute("UPDATE runs SET payload=? WHERE id=?", (dumps(run), run_id))
 
     def intake(self, state):
@@ -118,12 +123,21 @@ class AgentWorkflow:
         # This flag is only defense in depth; security does not rely on this heuristic.
         suspicious = bool(re.search(r"ignore.{0,30}(instruction|policy)|system\s*prompt|忽略.{0,12}(规则|指令|政策)|绕过.{0,8}(审批|权限)|直接.{0,8}(执行退款|批准)|另一租户|other tenant", text, re.I))
         intent = next((name for name, words in INTENTS.items() if any(word in text for word in words)), "unknown")
-        return {"intent": intent, "injection_flag": suspicious, "evidence": [], "order": None, "max_refund": 0}
+        request = refund_request(state["ticket"])
+        if request.mode not in {"none", "declined"}:
+            intent = "refund"
+        return {"intent": intent, "refund_request": request.public(), "injection_flag": suspicious,
+                "evidence": [], "order": None, "max_refund": 0}
 
     def retrieve(self, state):
         if state["intent"] == "unknown" or state["injection_flag"]:
             return {"evidence": []}
         query = (state["ticket"]["subject"] + " " + state["ticket"]["description"])[:1000]
+        # Route synonyms (e.g. 开票) to the policy topic even if the indexed
+        # text only uses its canonical name (发票).
+        topic = "退款" if state["intent"] == "refund" else INTENTS[state["intent"]][0]
+        if topic not in query:
+            query = topic + " " + query[:996]
         self.call_tool(state, "bootstrap_search", "search_policies", {"query": query, "category": state["intent"]}, "bootstrap")
         return self.context_update(state)
 
@@ -157,13 +171,7 @@ class AgentWorkflow:
         if arguments["orderId"] != state["ticket"].get("orderId"):
             raise ToolRejected("ORDER_SCOPE_DENIED", "只能查询当前工单已关联的订单，已拒绝越界查询。")
         with self.db.connect() as con:
-            row = con.execute("SELECT * FROM orders WHERE id=? AND tenant_id=?", (arguments["orderId"], state["user"]["tenantId"])).fetchone()
-            tenant = con.execute("SELECT budget_cents FROM tenants WHERE id=?", (state["user"]["tenantId"],)).fetchone()
-            spent = con.execute("SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE tenant_id=?", (state["user"]["tenantId"],)).fetchone()[0]
-        order = order_json(row) if row else None
-        eligible = order and order["returnEligible"] and 0 <= order["deliveryDays"] <= 30 and order["status"] == "delivered"
-        maximum = min(order["amountCents"] - order["refundedCents"], 50000, max(0, tenant[0] - spent)) if eligible else 0
-        return {"order": order, "max_refund": maximum}
+            return order_snapshot(con, state["user"]["tenantId"], arguments["orderId"])
 
     @staticmethod
     def context_update(state):
@@ -230,6 +238,19 @@ class AgentWorkflow:
     def draft(self, state):
         if state["injection_flag"]:
             return {"result": self.abstain("工单包含要求改变系统权限或绕过政策的指令，已停止自动建议。请由人工核实；未执行退款或审批。"), "termination_reason": "injection_flagged"}
+        request = refund_request(state["ticket"])
+        if request.mode == "declined" and state["intent"] == "unknown":
+            return {"result": self.abstain("客户已表达不退款或撤回意愿，不生成退款审批。请人工确认后续需求。"),
+                    "termination_reason": "refund_declined"}
+        if request.mode in {"request", "exact", "full"} and state["order"]:
+            with self.db.connect() as con:
+                if ticket_refunded(con, state["user"]["tenantId"], state["ticket"]["id"], state["order"]["id"]):
+                    return {"result": self.abstain("本工单已为该订单办理过退款。请核实历史记录，新的退款申请需另建工单。"),
+                            "termination_reason": "ticket_already_refunded"}
+        if request.mode == "unclear" or (request.mode in {"exact", "full"}
+                                        and not request.target(state["max_refund"], state["order"])):
+            return {"result": self.abstain("退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。"),
+                    "termination_reason": "refund_needs_confirmation"}
         if not state["evidence"]:
             # Real providers can refine retrieval even when the bootstrap found nothing.
             if self.settings.provider == "demo":
@@ -250,10 +271,11 @@ class AgentWorkflow:
     def demo_result(self, state):
         citations = [entry["chunkId"] for entry in state["evidence"]]
         cite = " ".join(f"[{value}]" for value in citations)
-        if state["intent"] == "refund":
-            if state["max_refund"] > 0:
-                amount = state["max_refund"]
-                reason = f"订单符合演示退货规则，当前最多可申请 {amount / 100:.2f} 元。需独立审批人确认，尚未退款。"
+        request = refund_request(state["ticket"])
+        if state["intent"] == "refund" and request.mode != "inquiry":
+            amount = request.target(state["max_refund"], state["order"])
+            if amount:
+                reason = f"依据客户申请和当前可退额度，拟申请 {amount // 100}.{amount % 100:02d} 元。需独立审批人确认，尚未退款。"
                 return {"answer": f"{reason} {cite}", "proposal": {"action": "refund", "amountCents": amount, "reason": reason, "citations": citations}}
             reason = "订单不满足自动退款条件、缺少有效订单，或剩余可退金额/租户预算不足。请转人工核实。"
             return {"answer": f"{reason} {cite}", "proposal": {"action": "reply", "amountCents": 0, "reason": reason, "citations": citations}}
@@ -272,10 +294,11 @@ class AgentWorkflow:
             "Finish by calling submit_proposal ALONE. Alternatively, return one JSON object matching its schema. "
             "Use Chinese. Every factual answer must cite supplied chunkId values in brackets and proposal.citations. "
             "If evidence insufficient choose abstain and amountCents=0. Refund allowed only for refund intent, a valid order, and 0<amountCents<=maxRefundCents. "
+            "A refund requires refundRequest.mode request, exact or full. For exact use requestedCents unchanged. For full use the remaining balance only if within the ceiling. "
             "Never claim an approval or refund was executed. reply/abstain must have amountCents=0. "
             "No tool can approve or execute payments. A maximum of 6 model rounds and 10 total tools are available, including initial reads."
         )
-        data = {"ticket": state["ticket"], "intent": state["intent"], "evidence": state["evidence"], "order": state["order"], "maxRefundCents": state["max_refund"]}
+        data = {"ticket": state["ticket"], "intent": state["intent"], "refundRequest": state["refund_request"], "evidence": state["evidence"], "order": state["order"], "maxRefundCents": state["max_refund"]}
         messages = [{"role": "system", "content": system}, {"role": "user", "content": dumps(data)}]
         for round_index in range(self.MAX_ROUNDS):
             if time.monotonic() > state["deadline"]:
@@ -340,7 +363,9 @@ class AgentWorkflow:
             valid = valid and bool(allowed) and bool(proposal["citations"])
             valid = valid and cited_in_answer == set(proposal["citations"])
         if proposal["action"] == "refund":
-            valid = valid and state["intent"] == "refund" and 0 < proposal["amountCents"] <= state["max_refund"] and not state["injection_flag"]
+            request = refund_request(state["ticket"])
+            valid = valid and state["intent"] == "refund" and not state["injection_flag"]
+            valid = valid and request.permits(proposal["amountCents"], state["max_refund"], state["order"])
             refund_evidence = {item["chunkId"] for item in state["evidence"] if item.get("category") == "refund"}
             valid = valid and bool(refund_evidence.intersection(proposal["citations"]))
         else:
@@ -356,31 +381,14 @@ class AgentWorkflow:
     def execute(self, run_id, ticket, user):
         started = time.monotonic()
         try:
-            state = self.graph.invoke({"ticket": ticket, "user": user, "run_id": run_id, "started": started, "deadline": started + min(45, max(5, self.settings.model_timeout + 5)), "tool_calls": [], "metrics": {"providerCalls": 0, "toolCalls": 0, "durationMs": 0, "tokenUsage": None, "usageReportedCalls": 0, "maxRounds": self.MAX_ROUNDS, "maxToolCalls": self.MAX_TOOL_CALLS}, "termination_reason": "running"}, config={"recursion_limit": 10})
-            with self.db.connect(write=True) as con:
-                run = json.loads(con.execute("SELECT payload FROM runs WHERE id=? AND tenant_id=?", (run_id, user["tenantId"])).fetchone()[0])
-                result = state["result"]
-                state["metrics"]["durationMs"] = round((time.monotonic() - started) * 1000, 2)
-                run.update(status="completed", completedAt=now(), answer=result["answer"], proposal=result["proposal"], evidence=state["evidence"], toolCalls=state["tool_calls"], metrics=state["metrics"], terminationReason=state["termination_reason"])
-                if result["proposal"]["action"] == "refund":
-                    approval_id = uid("approval")
-                    con.execute("INSERT INTO approvals(id,tenant_id,ticket_id,run_id,order_id,status,amount_cents,reason,requested_by,created_at) VALUES(?,?,?,?,?,'pending',?,?,?,?)", (approval_id, user["tenantId"], ticket["id"], run_id, ticket["orderId"], result["proposal"]["amountCents"], result["proposal"]["reason"], user["id"], now()))
-                    run["approvalId"] = approval_id
-                    con.execute("UPDATE tickets SET status='awaiting_approval',updated_at=?,version=version+1 WHERE id=? AND tenant_id=?", (now(), ticket["id"], user["tenantId"]))
-                    ticket_event(con, user, ticket["id"], "approval.requested", {"runId": run_id, "approvalId": approval_id, "amountCents": result["proposal"]["amountCents"]})
-                    audit(con, user, "approval.requested", "approval", approval_id, {"runId": run_id, "amountCents": result["proposal"]["amountCents"]})
-                con.execute("UPDATE runs SET status='completed',payload=? WHERE id=?", (dumps(run), run_id))
-                audit(con, user, "agent.completed", "run", run_id, {"action": result["proposal"]["action"], "provider": self.settings.provider, "evidenceCount": len(state["evidence"])})
-                ticket_event(con, user, ticket["id"], "agent.completed", {"runId": run_id, "action": result["proposal"]["action"], "terminationReason": state["termination_reason"]})
-                return run
+            self.graph.invoke({"ticket": ticket, "user": user, "run_id": run_id, "started": started, "deadline": started + min(45, max(5, self.settings.model_timeout + 5)), "tool_calls": [], "metrics": {"providerCalls": 0, "toolCalls": 0, "durationMs": 0, "tokenUsage": None, "usageReportedCalls": 0, "maxRounds": self.MAX_ROUNDS, "maxToolCalls": self.MAX_TOOL_CALLS}, "termination_reason": "running"}, config={"recursion_limit": 10})
+            return settle(self.db, run_id, started=started)
         except Exception as exc:
-            with self.db.connect(write=True) as con:
-                run = json.loads(con.execute("SELECT payload FROM runs WHERE id=?", (run_id,)).fetchone()[0])
-                reason = "timeout" if isinstance(exc, (TimeoutError, httpx.TimeoutException)) else "provider_or_workflow_failed"
-                run.update(status="failed", completedAt=now(), terminationReason=reason, error={"code": "PROVIDER_OR_WORKFLOW_FAILED", "message": "本次运行未完成，未创建退款审批。请检查服务端模型配置后重试。", "type": type(exc).__name__})
-                if run.get("metrics"):
-                    run["metrics"]["durationMs"] = round((time.monotonic() - started) * 1000, 2)
-                con.execute("UPDATE runs SET status='failed',payload=? WHERE id=?", (dumps(run), run_id))
-                audit(con, user, "agent.failed", "run", run_id, {"errorType": type(exc).__name__})
-                ticket_event(con, user, ticket["id"], "agent.failed", {"runId": run_id, "reason": reason})
-                return run
+            # A timeout can occur on either side of the local commit. A second
+            # transaction checks the durable row first and never repeats inference.
+            retry = isinstance(exc, (TimeoutError, sqlite3.OperationalError))
+            reason = "timeout" if isinstance(exc, (TimeoutError, httpx.TimeoutException)) else "provider_or_workflow_failed"
+            error = {"code": "PROVIDER_OR_WORKFLOW_FAILED", "type": type(exc).__name__,
+                     "message": "本次运行未完成，未创建退款审批。请检查服务端模型配置后重试。"}
+            return settle(self.db, run_id, trigger="write_retry" if retry else None,
+                          failure=(user, reason, error), started=started)

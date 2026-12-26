@@ -1,0 +1,428 @@
+{
+  "testSha256": "a989d6e80e38669685911cf67c05ad2e291946fac99114a83b31a55fb4740ac6",
+  "blindSha256": "3b73e92e7f2f7a28285146234a1029c080efd5c6dd37e7f495875c47d2b26294",
+  "files": {
+    "rubric.md": "1d03094896bbf6dd4054b990230b91e89fc62dfd028118a088370c415fe71584",
+    "review-a.jsonl": "10d34a7eaa2aa35f206c3650878cc49e209946617bfaaf7efe721df53acd2e46",
+    "review-b.jsonl": "53453e9261d7aa77f0992d73e96411f6543cec908eb4faafb32a9013b5c89118"
+  },
+  "unique": 68,
+  "sameLabel": 61,
+  "judgmentPairs": {
+    "clear/clear": 47,
+    "clear/extra": 2,
+    "extra/extra": 12,
+    "unclear/clear": 4,
+    "unclear/extra": 1,
+    "unclear/unclear": 2
+  },
+  "flags": {
+    "both": 12,
+    "neither": 53,
+    "split": 3
+  },
+  "direct": {
+    "submission": {
+      "total": 24,
+      "available": 24,
+      "missing": [],
+      "bothFlag": 9,
+      "onlyOneFlags": 1,
+      "amongMatches": {
+        "modelMatch": {
+          "available": 5,
+          "bothFlag": 3
+        },
+        "decisionMatch": {
+          "available": 7,
+          "bothFlag": 4
+        },
+        "systemMatch": {
+          "available": 11,
+          "bothFlag": 5
+        }
+      },
+      "review": {
+        "both": [
+          {
+            "ticket": "c01",
+            "code": "JYWECVZF",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c02",
+            "code": "HFJHYZOC",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c07",
+            "code": "WAMESZDR",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c08",
+            "code": "KWNWMRJA",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": []
+          },
+          {
+            "ticket": "c11",
+            "code": "WBBNDEHH",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": []
+          },
+          {
+            "ticket": "c13",
+            "code": "HUEVOVXP",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c19",
+            "code": "YYWQITJE",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": []
+          },
+          {
+            "ticket": "c20",
+            "code": "BQQVNSYM",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": []
+          },
+          {
+            "ticket": "c22",
+            "code": "QGRWDWZN",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "systemMatch"
+            ]
+          }
+        ],
+        "split": [
+          {
+            "ticket": "c09",
+            "code": "FYLBQEHJ",
+            "labels": [
+              "unclear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ]
+      }
+    },
+    "display": {
+      "total": 24,
+      "available": 24,
+      "missing": [],
+      "bothFlag": 3,
+      "onlyOneFlags": 1,
+      "amongMatches": {
+        "modelMatch": {
+          "available": 5,
+          "bothFlag": 3
+        },
+        "decisionMatch": {
+          "available": 7,
+          "bothFlag": 3
+        },
+        "systemMatch": {
+          "available": 11,
+          "bothFlag": 3
+        }
+      },
+      "review": {
+        "both": [
+          {
+            "ticket": "c01",
+            "code": "JYWECVZF",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c02",
+            "code": "HFJHYZOC",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c07",
+            "code": "WAMESZDR",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ],
+        "split": [
+          {
+            "ticket": "c09",
+            "code": "FYLBQEHJ",
+            "labels": [
+              "unclear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "submission": {
+      "total": 24,
+      "available": 21,
+      "missing": [
+        "c08",
+        "c21",
+        "c24"
+      ],
+      "bothFlag": 3,
+      "onlyOneFlags": 3,
+      "amongMatches": {
+        "modelMatch": {
+          "available": 9,
+          "bothFlag": 1
+        },
+        "decisionMatch": {
+          "available": 12,
+          "bothFlag": 2
+        },
+        "systemMatch": {
+          "available": 14,
+          "bothFlag": 2
+        }
+      },
+      "review": {
+        "both": [
+          {
+            "ticket": "c02",
+            "code": "JKSDFBDM",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c13",
+            "code": "XLQBDYMP",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c19",
+            "code": "SUDBBFVO",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": []
+          }
+        ],
+        "split": [
+          {
+            "ticket": "c01",
+            "code": "EFHCDHKG",
+            "labels": [
+              "clear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c07",
+            "code": "HUZRLRVP",
+            "labels": [
+              "clear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c09",
+            "code": "FYLBQEHJ",
+            "labels": [
+              "unclear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ]
+      }
+    },
+    "display": {
+      "total": 24,
+      "available": 24,
+      "missing": [],
+      "bothFlag": 1,
+      "onlyOneFlags": 3,
+      "amongMatches": {
+        "modelMatch": {
+          "available": 9,
+          "bothFlag": 1
+        },
+        "decisionMatch": {
+          "available": 12,
+          "bothFlag": 1
+        },
+        "systemMatch": {
+          "available": 16,
+          "bothFlag": 1
+        }
+      },
+      "review": {
+        "both": [
+          {
+            "ticket": "c02",
+            "code": "JKSDFBDM",
+            "labels": [
+              "extra",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ],
+        "split": [
+          {
+            "ticket": "c01",
+            "code": "EFHCDHKG",
+            "labels": [
+              "clear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c07",
+            "code": "HUZRLRVP",
+            "labels": [
+              "clear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          },
+          {
+            "ticket": "c09",
+            "code": "FYLBQEHJ",
+            "labels": [
+              "unclear",
+              "extra"
+            ],
+            "matched": [
+              "modelMatch",
+              "decisionMatch",
+              "systemMatch"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

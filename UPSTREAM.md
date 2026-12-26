@@ -4,7 +4,7 @@ CaseDesk 是独立编写的领域应用，使用开源运行库并借鉴公开�
 
 | 上游 | 用途 | 许可 | 本仓库关系 |
 |---|---|---|---|
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 五个外层阶段的 StateGraph 编排、类型化状态 | MIT | 真实运行依赖；未使用 checkpoint 或 interrupt |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 五个外层阶段的 StateGraph 编排、类型化状态 | MIT | 运行依赖。最终校验检查点由本仓库用 SQLite 实现，未配置 LangGraph checkpointer 或 interrupt |
 | [fastapi/fastapi](https://github.com/fastapi/fastapi) | API、依赖注入、OpenAPI | MIT | 真实运行依赖 |
 | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | API/前端分层、身份约束和测试组织 | MIT | 设计参考；未复制模板源码，不继承其 JWT/SQLModel/Postgres 功能 |
 | [dorianbrown/rank_bm25](https://github.com/dorianbrown/rank_bm25) | BM25 文本检索 | Apache-2.0 | 真实运行依赖；中文双字切分与业务路由由本项目实现 |
@@ -14,6 +14,12 @@ CaseDesk 是独立编写的领域应用，使用开源运行库并借鉴公开�
 | [microsoft/playwright](https://github.com/microsoft/playwright) | 浏览器回归测试 | Apache-2.0 | 测试依赖 |
 
 其他依赖许可证保留在各发行包中；本仓库 MIT 许可仅覆盖本仓库原创内容，不替代依赖许可。锁文件固定实际使用的版本。
+
+## 业务边界与评测参考
+
+- [τ²-bench 问题 #608](https://github.com/sierra-research/tau2-bench/issues/608) 讨论超时后业务操作可能已经发生的情形。CaseDesk 将问题落在本地提交前后，使用真实进程退出、超时注入和 SQLite 账本核查。场景、输入和判定由本仓库编写，未运行 τ²-bench，也不采用其分数。
+- [τ²-bench 零售政策](https://github.com/sierra-research/tau2-bench/blob/main/data/tau2/domains/retail/policy.md) 将客户确认列为执行变更前的要求。本工作台由客服录入工单、主管独立复核，有限的文本规则不能证明客户本人已经确认。
+- [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence) 和 [LangChain 人工审核](https://docs.langchain.com/oss/python/langchain/human-in-the-loop) 提供了图执行和人工暂停机制的参照。CaseDesk 只在校验后提交业务结果时恢复，审批通过独立 API 处理。实现与限制见 [故障恢复与退款校验](docs/故障恢复与退款校验.md)。
 
 ## 研究后没有引入的系统
 
@@ -30,4 +36,4 @@ CaseDesk 是独立编写的领域应用，使用开源运行库并借鉴公开�
 3. FastAPI 将提案生成、人工决策和只读回放分离；SQLite 将审批、退款账本、幂等响应与审计写入同一事务。
 4. React 呈现工单编辑、结案、重开、证据对照、工具轨迹、政策历史与审批；前端操作对应受版本和权限校验的 API。
 
-这是一项可运行的工程融合，不是新的 Agent 算法或原创框架。没有使用上游项目的用户数据、模型权重、商业品牌或私有代码。
+项目贡献集中在业务约束、审批恢复和可复现实验。仓库不分发模型权重或私有客户数据。有关本地模型、运行方式与数据范围，见 [模型实验说明](backend/local_eval/README.md)。

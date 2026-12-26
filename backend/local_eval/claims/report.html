@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CaseDesk · 补查工具与答复复核</title>
+<style>
+:root{--ink:#172e29;--muted:#536962;--dark:#143c32;--paper:white;--hair:#d6e3dc;--dim:#f3f7f5;--green:#106949;--mint:#e6f5eb;--amber:#89530b;--yellow:#fdf1d9;--red:#af442e;--rose:#fcece7;--blue:#345fa0;--ice:#ecf1fc}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f5;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{background:none;border:0;padding:0}
+button:hover,summary:hover{color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #258f69;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+h1,h2,h3,h4,p,ul,blockquote{margin:0}
+h1{font-size:clamp(23px,2.1vw,31px);font-weight:660;line-height:1.35;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;font-weight:660}
+h3{font-size:15px;font-weight:650}
+h4{font-size:13px;font-weight:610}
+code,pre{font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:#405f55}
+pre{padding:10px 12px;background:var(--dim);border-radius:8px;white-space:pre-wrap;margin:8px 0}
+ul{padding-left:18px}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.wrap{width:min(1240px,94%);margin:0 auto}
+header{background:var(--dark);color:white}
+header .wrap,.brand,.line,.across,.stat,.cases,.tag,.nav,.tabs,.numbers,.key,.filters,.visit,.brief,.name,.crit,.title,.label{display:flex;align-items:center;gap:8px}
+.across,header .wrap,.crit,.title{justify-content:space-between}
+header .wrap{min-height:56px}
+.brand{font-size:20px;font-weight:680;letter-spacing:-.04em}
+.brand span{font-size:13px;font-weight:500;letter-spacing:.09em;border-left:1px solid #608077;margin-left:7px;padding-left:16px}
+header .line{gap:22px;font-size:13px;color:#d4eade}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.hero{margin:21px 0 14px;flex-wrap:wrap}
+.hero p,.muted,.hint{color:var(--muted)}
+.hero p{margin-top:4px;max-width:780px}
+.hint{font-size:12px}
+.timing{display:grid;grid-template-columns:auto auto;align-items:center;gap:1px 14px;font-size:13px}
+.timing b{font-size:14px;text-align:right;font-weight:640}
+.panel{background:var(--paper);border:1px solid var(--hair);border-radius:13px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:13px;padding:14px 0 12px}
+.metric{padding:0 20px}
+.metric+.metric{border-left:1px solid var(--hair)}
+.metric h3{font-size:13px;color:#344f45;font-weight:590}
+.numbers{font-size:26px;line-height:1.25;font-weight:630;margin-top:3px;gap:9px}
+.numbers .arrow{font-size:18px;color:#849990;font-weight:400}
+.numbers small{font-size:14px;color:var(--muted);font-weight:520;margin-left:-4px}
+.numbers strong{color:var(--green);font-weight:660}
+.numbers .tag{margin-left:auto}
+.track{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:7px 0}
+.track i{height:5px;border-radius:2px;background:#e4ece8}
+.track i.both{background:#21684e}.track i.gain{background:#66b68c}.track i.loss{background:#d26847}
+.foot{flex-wrap:wrap;gap:5px 16px;margin:3px 3px 15px}
+.key{gap:13px;flex-wrap:wrap}
+.key i{width:9px;height:9px;display:inline-block;margin-right:4px;border-radius:3px}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:15px;align-items:start}
+aside{padding:15px 12px 12px}
+aside h3{padding-left:3px}
+select,input{border:1px solid #cbdad1;min-width:0;width:100%;padding:7px 9px;background:white;border-radius:7px;font-size:13px;height:36px}
+input:focus,select:focus{border-color:#74aa93}
+.filters{display:grid;gap:7px;margin-top:10px}
+#list{display:grid;margin-top:9px;max-height:710px;overflow-y:auto;position:relative;scrollbar-width:thin}
+.pick{display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;gap:3px;min-height:37px;padding:6px 7px;border-radius:7px;font-size:13px}
+.pick code{font-size:11px}
+.pick:hover{background:var(--dim)}
+.pick[aria-pressed=true]{background:#e3f2e8;color:#145e44;font-weight:650}
+.pick[aria-pressed=true] code{color:#145e44}
+.pick small{font-size:11px;text-align:right}
+.bad{color:var(--red)}
+.ok{color:var(--green)}
+.note{color:var(--amber)}
+.anchors{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:9px}
+.anchors button{border:1px solid var(--hair);background:var(--dim);font-size:12px;padding:5px 3px;border-radius:7px}
+.anchors button:hover,.anchors button[aria-pressed=true]{border-color:#8dbba7;background:var(--mint);color:var(--green)}
+.mobile{display:none}
+#none{padding:18px 2px;font-size:13px}
+#reset{font-size:12px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#detail{min-width:0}
+.focus{padding:16px 20px 13px}
+.title{margin-bottom:5px}
+.name{gap:9px;min-width:0;flex-wrap:wrap}
+.name code{display:inline-block;color:var(--green);background:#e5f2ea;padding:2px 7px;border-radius:6px;font-weight:630;font-size:13px}
+.nav{gap:6px;flex:none}
+.nav button{border:1px solid #cedbd5;border-radius:8px;font-size:18px;line-height:1.2;width:31px;height:31px}
+.nav button:hover{background:var(--dim)}
+#question{font-size:16px;font-weight:520;line-height:1.6}
+#target{margin-top:4px;font-size:13px;flex-wrap:wrap;gap:2px 13px}
+#insight{font-size:13px;margin:11px 0 0;padding:10px 12px;background:#eff5f1;color:#324e43;border-radius:8px}
+#insight strong{font-weight:640;color:#16573e;margin-right:9px}
+.visit{padding-top:12px;align-items:flex-start;flex-wrap:wrap;gap:5px 9px;font-size:13px}
+.visit b{font-weight:600}
+.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.visit .hint{align-self:center}
+.tabs{margin:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;background:#e4ece7;border-radius:9px;gap:4px}
+.tabs button{border-radius:7px;padding:7px 4px;font-size:14px;color:#496057;font-weight:540}
+.tabs button[aria-pressed=true]{background:white;color:#124e3a;box-shadow:0 1px 3px #18392b19;font-weight:650}
+.views{margin-top:12px}
+#stage-note{margin:-1px 2px 10px;line-height:1.5}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.arm{padding:15px 17px;overflow-wrap:anywhere}
+.arm .title{margin-bottom:7px;flex-wrap:wrap}
+.arm .title h3{font-size:16px}
+.arm .title .hint{font-weight:400}
+.tag{display:inline-flex;gap:4px;font-size:11px;color:#3c5a50;background:#eaf0ed;border-radius:5px;padding:2px 6px;font-weight:570;line-height:1.45;vertical-align:middle}
+.tag.good{background:var(--mint);color:var(--green)}
+.tag.risk{background:var(--rose);color:var(--red)}
+.tag.warn{background:var(--yellow);color:var(--amber)}
+.tag.info{background:var(--ice);color:var(--blue)}
+.brief{font-size:12px;flex-wrap:wrap;gap:5px;margin:7px 0 10px}
+.judgment{border-top:1px solid var(--hair);padding-top:11px;margin-top:10px}
+.quote{font-size:14px;line-height:1.76;white-space:pre-line}
+mark{background:#ffebba;color:#614000;border-bottom:1px solid #e0ad47}
+mark.unsure{background:#e9eef5;color:#304865;border-color:#acbcd4}
+.label{font-size:12px;color:var(--muted);justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
+.cite{color:#486257;font-size:12px;margin-top:7px;overflow-wrap:anywhere}
+.actions{display:flex;gap:5px 9px;flex-wrap:wrap;align-items:center;margin:7px 0 6px;font-size:13px}
+.actions b{font-weight:590}
+.record{border-top:1px solid #e0e9e3;margin-top:10px;padding-top:9px;font-size:13px}
+.record blockquote{border-left:2px solid #d5b169;background:#fff8e9;margin:6px 0;padding:5px 9px;color:#765014}
+.record p{margin-top:4px}
+.document{margin:7px 0;border:1px solid #e0e8e2;background:#f6f9f7;border-radius:8px;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}
+.document strong{font-weight:610}
+.document code{font-size:11px}
+.document p{margin-top:4px;color:#314c42}
+.citations{margin-top:12px}
+details{font-size:13px}
+summary{padding:9px 0;font-weight:550;color:#254939}
+details p{font-size:13px;margin:4px 0}
+details + details{border-top:1px solid var(--hair)}
+.border{margin-top:11px;border-top:1px solid var(--hair)}
+.rowTop{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.step{border-top:1px solid var(--hair);padding-top:11px;margin:10px 0;font-size:13px}
+.step .tool{font-size:12px;color:var(--muted);margin:3px 0;overflow-wrap:anywhere}
+.step .receipt{margin-top:4px}
+.step .tool strong{color:var(--ink)}
+.full{grid-column:1/-1}
+#baseline{margin-top:12px;padding:13px 17px}
+#baseline .across{flex-wrap:wrap}
+#baseline p{font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
+#baseline .hint{font-size:12px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+td,th{padding:8px 5px;border-bottom:1px solid var(--hair);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:550}
+a:focus-visible{outline-offset:3px}
+#method{padding:16px 20px;margin:17px 0 30px;scroll-margin-top:12px}
+#method p{margin:5px 0 9px;color:#41594e;font-size:13px}
+#method .across{gap:9px;flex-wrap:wrap}
+#method .hint{color:var(--muted)}
+#method h4{margin-top:14px}
+#method table{margin:6px 0 10px}
+#method summary{font-size:13px}
+.scroll{overflow:auto;scrollbar-width:thin}
+#start{scroll-margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+  .layout{grid-template-columns:239px minmax(0,1fr);gap:12px}
+  .metric{padding:0 14px}
+  .numbers{font-size:24px}
+  .arm{padding:13px}
+  .focus{padding:14px}
+  .timing{display:none}
+  .hero p{max-width:none}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:215px minmax(0,1fr);gap:10px}
+  .arm{padding:12px}
+  .metric{padding:0 11px}
+  .numbers .tag{display:none}
+  .metric .hint{font-size:11px}
+  .numbers{font-size:21px}
+  .anchors{grid-template-columns:1fr 1fr}
+  .anchors button{font-size:11px}
+  .pick{padding:5px 4px}
+  .pick small{font-size:10px}
+  .pick code{font-size:10px}
+  .pick{grid-template-columns:26px 1fr auto}
+  .pair{gap:8px}
+}
+@media(max-width:790px){
+  .desktop{display:none!important}
+  .mobile{display:block}
+  .layout{display:block}
+  aside{margin-bottom:9px;padding:10px 12px}
+  .filters{grid-template-columns:1fr 1fr;gap:7px}
+  input,select{font-size:15px;height:39px}
+  .anchors{display:flex;gap:6px}
+  .anchors button{flex:1;font-size:12px}
+  .hero{margin-top:16px}
+  .hero p{font-size:13px}
+  .metric .hint{display:none}
+  .metrics{margin-bottom:9px;padding:10px 0 7px}
+  .foot{margin-bottom:10px}
+  .line .offline{display:none}
+}
+@media(max-width:620px){
+  .wrap{width:94%}
+  header .wrap{min-height:48px}
+  .brand{font-size:17px;gap:5px}
+  .brand span{padding-left:9px;margin-left:5px;font-size:12px;letter-spacing:.04em}
+  header a{font-size:12px}
+  .hero{margin:15px 0 11px}
+  .hero p{line-height:1.56}
+  .metric{padding:0 12px}
+  .metrics{grid-template-columns:1fr 1fr;gap:10px 0;padding:11px 0}
+  .metric:nth-child(3){border-left:0}
+  .metric h3{font-size:12px}
+  .track{gap:2px;margin:5px 0 0}
+  .track i{height:4px}
+  .numbers{font-size:22px;margin-top:1px;gap:8px}
+  .numbers .tag{display:none}
+  .numbers small{font-size:12px}
+  .foot .hint{display:none}
+  .key{gap:7px 10px;font-size:11px}
+  .layout select{font-size:14px;padding:5px}
+  #question{font-size:15px}
+  .title{align-items:flex-start}
+  h2{font-size:18px}
+  .name{gap:5px}
+  .name .tag{display:none}
+  .nav{gap:5px}
+  .nav button{width:29px;height:29px}
+  .pair{grid-template-columns:1fr;gap:10px}
+  .focus{padding:12px}
+  #insight{margin-top:9px}
+  .visit{padding-top:8px}
+  #target{font-size:12px;gap:2px 9px}
+  .tabs{gap:2px;margin-bottom:9px}
+  .tabs button{font-size:13px;padding:7px 2px}
+  .arm{padding:14px}
+  .arm .title h3{font-size:15px}
+  .arm .title{align-items:center}
+  .quote{font-size:14px}
+  .record{font-size:13px}
+  #method{padding:14px 12px}
+  #method p{font-size:12px}
+  td,th{padding:7px 3px;font-size:12px}
+  .full table td,.full table th{font-size:12px}
+  .anchors .prefix{display:none}
+  .anchors button{font-size:12px;padding:7px 0}
+  .tabs{position:sticky;top:0;z-index:1}
+  .nav button{width:34px;height:34px}
+  .visit .hint{font-size:12px}
+  .anchors{gap:5px}
+  .foot{margin-left:0}
+  .actions{font-size:13px}
+}
+@media(max-width:385px){
+  .anchors button span{display:block}
+  .anchors button{line-height:1.35;font-size:12px;padding:5px 0}
+  #method td,#method th{font-size:11px;padding:6px 1px}
+  #method td:first-child{word-break:keep-all}
+}
+@media(max-width:360px){.brand{font-size:16px}.brand span{font-size:11px}h1{font-size:20px}.nav{gap:3px}.name .hint{display:none}.metric{padding:0 9px}.tabs button{font-size:12px}aside{padding:9px}.key{font-size:10px}.layout select{font-size:13px}.arm{padding:12px}.focus h2{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+   <div class="brand">
+     <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="#98d4b4" stroke-width="1.6"/><path d="M19 8h-6a6 6 0 1 0 0 12h4M13 14l2 2 6-7" stroke="#b7efca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     CaseDesk <span>答复与工具复核</span>
+   </div>
+   <div class="line"><span class="offline">Qwen3-14B · MLX 4-bit · 离线回放</span><a href="#method">判据与来源 ↓</a></div>
+ </div>
+</header>
+<noscript>请启用 JavaScript 阅读离线报告，所有数据均已内嵌。</noscript>
+<main class="wrap" id="start">
+ <div class="across hero">
+   <div>
+     <h1>允许补查后，决策多通过 5 题</h1>
+     <p>Qwen3-14B 处理同一批 24 张合成工单。6 题改善，1 题退化。只有 3 题的改善伴随实际补查。</p>
+   </div>
+   <div class="timing"><span class="muted">模型请求</span><b id="requests"></b><span class="muted">推理合计</span><b id="time"></b></div>
+ </div>
+ <section class="metrics panel" aria-label="从只提案到允许补查的结果" id="metrics"></section>
+ <div class="across foot">
+   <div class="key muted"><span>只提案 → 允许补查</span><span><i style="background:#21684e"></i>均过</span><span><i style="background:#66b68c"></i>新增</span><span><i style="background:#d26847"></i>退化</span><span><i style="background:#d6e1dc"></i>均未过</span></div>
+   <p class="hint">色条按题号排列。前三项逐层包含，规则单列。筛选只影响工单列表。</p>
+ </div>
+ <div class="layout">
+   <aside class="panel">
+     <div class="across"><h3>工单对照</h3><div class="line"><span class="hint" aria-live="polite" id="count"></span><button id="reset">重置</button></div></div>
+     <div class="filters">
+       <select id="filter" aria-label="按差异筛选"></select>
+       <input type="search" class="desktop" id="query" placeholder="搜索题号、工单或匿名编号" aria-label="搜索工单" autocomplete="off">
+       <select id="picker" class="mobile" aria-label="选择工单"></select>
+     </div>
+     <div class="anchors" id="anchors" aria-label="典型案例"></div>
+     <div id="none" class="muted" hidden>没有相符工单。请重置筛选。</div>
+     <nav id="list" class="desktop" aria-label="工单列表"></nav>
+   </aside>
+   <section id="detail">
+     <section class="panel focus">
+       <div class="title"><div class="name" id="identity" aria-live="polite"></div><div class="nav"><button id="prev" aria-label="上一张工单">←</button><button id="next" aria-label="下一张工单">→</button></div></div>
+       <p id="question"></p>
+       <div class="line muted" id="target"></div>
+       <div id="insight"></div>
+       <div class="visit" id="context"></div>
+     </section>
+     <div class="views">
+       <nav class="tabs" aria-label="查看不同阶段">
+         <button id="submission">模型提交</button><button id="display">系统展示</button>
+         <button id="calls">工具回执</button><button id="check">判据与规则</button>
+       </nav>
+       <p class="hint" id="stage-note"></p>
+       <div id="pair" class="pair"></div>
+       <section class="panel" id="baseline"></section>
+     </div>
+   </section>
+ </div>
+ <section class="panel" id="method">
+   <div class="across"><h2>怎样解读这组对照</h2><a href="#start" class="hint">返回工单 ↑</a></div>
+   <p>两组运行共享题面、初始业务上下文、模型权重和业务检查。只提案组可以提交一次提案。允许补查组还可以搜索政策、查关联订单，提示和可用工具列表也会随之改变。九张工单触发了 13 次主动查政策、1 次主动查订单。未补查时也有结果变化，因此不能把全部改进归给读工具。</p>
+   <div id="cost"></div>
+   <p>推理时间从分词结束计至输出完成，含输入处理，不含模型加载、分词与数据库操作。原始响应来自本地 4 位量化 Qwen3-14B，贪心解码，关闭思考，最多 384 个新 token。每种配置下同题只跑一次，部分题面参与过规则诊断。实验中无人批准申请，模拟账本没有退款记录。</p>
+   <p><strong>原样通过</strong>要求有接受的模型提案，提交内容完整保留且通过系统判据。<strong>决策通过</strong>允许改写答复或理由，动作、金额和引文必须一致，改写前后都要通过结构检查。<strong>系统通过</strong>还包括服务端正确拦截后转人工的情况。<strong>规则基线</strong>走同一业务流程，以系统判据评分，不调用模型。这些检查不保证客户问题得到完整回答。</p>
+   <h4>两次模型辅助盲审</h4>
+   <p>两份审阅来自同系列 AI 的隔离上下文。按题面、可见材料、订单事实和答复去重，共 68 份盲本。两次标签相同 61 份，均指出明确问题 12 份，仅一次指出 3 份。文字本身可能暴露组别。两次审阅可能有共同偏差，不能视为人工金标准。原文与展示来自同一次运行，计数不可相加。</p>
+   <div id="audit"></div>
+   <p>“额外要求”或“与证据冲突”计为明确问题。“难以判断”与“未检出”均不证明答复正确。两次审阅不检查遗漏答案。两个阶段若复用同一匿名编号，表示题面、证据、订单事实和回复原文均相同。</p>
+   <details class="border"><summary>数据来源与复核方法</summary>
+     <p>当前页只展示第一轮 24 题。原始记录在 <code>backend/local_eval/evidence/test.jsonl</code>。行号从 1 开始。导出时沿用已记录的模型响应，在独立临时 SQLite 中逐轮核验输入、工具调用、最终状态和评分。回执来自这次业务重放，已省略身份和时间字段。答复和审阅引文里的 AURORA 编号均为合成示例。</p>
+     <p>以下命令从仓库的 backend 目录运行，使用项目后端锁定依赖，不需要模型权重。</p>
+     <pre>../.venv/bin/python -m local_eval.run verify
+../.venv/bin/python -m local_eval.claims.verify
+../.venv/bin/python -m local_eval.claims.export --output ../runs/model.html</pre>
+     <div id="hashes"></div>
+   </details>
+ </section>
+</main>
+<script type="application/json" id="payload">__CASEDESK_COMPARISON__</script>
+<script>
+"use strict";
+// Only create text nodes from the frozen payload, including highlighted quotations.
+const $ = id => document.getElementById(id);
+const {tickets, documents, reviews, totals, quality} = JSON.parse($("payload").textContent);
+const arms = {direct:"只提案", tools:"允许补查", demo:"规则基线"};
+const groups = {literal:"直接表述", implicit:"同义改写", distractor:"干扰主题", refund:"退款相关", absent:"知识库外"};
+const categories = {invoice:"发票", shipping:"物流", warranty:"质保", refund:"退款"};
+const actions = {reply:"答复", refund:"申请退款", abstain:"拒答转人工"};
+const labels = {extra:"额外要求或保证", conflict:"与证据冲突", unclear:"难以判断", clear:"未检出问题"};
+const metrics = {model:"原样通过", decision:"决策通过", system:"系统通过", demo:"规则基线"};
+const notes = {model:"接受提案并保留原文和理由", decision:"允许改写文字，保留动作、金额和引文",
+               system:"包括正确拦截并转人工", demo:"只看系统判据，不调用模型"};
+const stageNotes = {
+  submission:"模型提交的答复原文。被拒的提案也保留。高亮为盲审 A 或 B 引用的原话，两次 AI 审阅均不计入结构得分。",
+  display:"系统最终展示的草案，可能经过改写或拦截。盲审只看答复与可见材料，不含审批记录，也不评漏答。",
+  calls:"按执行顺序展示。初始步骤由服务端完成，不计入主动补查。回执由导出时在临时数据库重放得到，已省略身份与时间。",
+  check:"前三行比较通过情况。下方逐项列出最终结果的系统判据。规则基线不参加模型提案评分和盲审。"
+};
+const modelArms = ["direct","tools"];
+const stages = ["submission","display"];
+const money = cents => (cents/100).toFixed(2) + " 元";
+const seconds = ms => (ms/1000).toFixed(1) + " 秒";
+const node = (tag, text="", cls="") => {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = text;
+  return el;
+};
+const box = cls => node("div","",cls);
+const tag = (text, cls="") => node("span",text,"tag "+cls);
+const amount = p => actions[p.action]+(p.amountCents ? " "+money(p.amountCents) : "");
+const outcome = v => v === null ? "—" : v ? "通过" : "未过";
+const count = (rows, fn) => rows.filter(fn).length;
+const flagLabel = {both:"两次均指出问题", split:"一次指出问题", neither:"均未判为明确问题"};
+const gain = t => !t.direct.decision && t.tools.decision;
+const loss = t => t.direct.decision && !t.tools.decision;
+const either = (t, fn) => modelArms.some(k => fn(t[k]));
+const hasFlag = (t, flag) => either(t, m => stages.some(k => m[k]?.flag === flag));
+const reviewsFor = t => modelArms.flatMap(k => stages.map(s => t[k][s]?.code || ""));
+const same = m => m.submission && m.submission.text === m.display.text;
+const initialHits = t => t.initial.flatMap(s => s.hits || []);
+const initialOrder = t => t.initial.find(s => s.order)?.order;
+const pressed = (btn, active) => btn.setAttribute("aria-pressed",String(active));
+
+function fold(title) {
+  const el = node("details");
+  el.append(node("summary",title));
+  return el;
+}
+function button(label, handler, cls="") {
+  const btn = node("button",label,cls);
+  btn.addEventListener("click",handler);
+  return btn;
+}
+function table(head, rows) {
+  const wrapper = box("scroll");
+  const el = node("table");
+  const row = el.createTHead().insertRow();
+  for (const h of head) row.append(node("th",h));
+  const body = el.createTBody();
+  for (const values of rows) {
+    const tr = body.insertRow();
+    for (const v of values) {
+      const cell = tr.insertCell();
+      cell.textContent = v;
+      if (v === "未过" || v === "通过") cell.className = v === "未过" ? "bad" : "ok";
+    }
+  }
+  wrapper.append(el);
+  return wrapper;
+}
+
+function renderOverview() {
+  $("requests").textContent = totals.direct.calls + " → " + totals.tools.calls + " 次";
+  $("time").textContent = (totals.direct.inferenceMs/1000).toFixed(1) + " → " + seconds(totals.tools.inferenceMs);
+  for (const [key,title] of Object.entries(metrics)) {
+    const item = box("metric"), numbers = box("numbers"), track = box("track");
+    const rule = key === "demo";
+    const n = count(tickets,t => rule ? t.demo.system : t.tools[key]);
+    const start = count(tickets,t => t.direct[key]);
+    if (!rule) numbers.append(String(start),node("span","→","arrow"));
+    numbers.append(node("strong",n),node("small","/ "+tickets.length),rule ? tag("系统判据") : tag("+"+(n-start),"good"));
+    for (const t of tickets) {
+      const cls = rule ? (t.demo.system ? "both" : "") :
+        t.direct[key] ? (t.tools[key] ? "both" : "loss") : (t.tools[key] ? "gain" : "");
+      const bar = node("i","",cls);
+      bar.title = t.id+" "+(rule ? outcome(t.demo.system) : outcome(t.direct[key])+" → "+outcome(t.tools[key]));
+      track.append(bar);
+    }
+    item.append(node("h3",title),numbers,track,node("div",notes[key],"hint"));
+    $("metrics").append(item);
+  }
+  $("cost").append(table(["配置","模型请求","输入 token","输出 token","推理合计"],Object.keys(arms).map(k => {
+    const r = totals[k];
+    return [arms[k], r.calls, r.inputTokens.toLocaleString("en-US"), r.outputTokens.toLocaleString("en-US"), seconds(r.inferenceMs)];
+  })));
+  const audit = [], flagged = [];
+  for (const k of modelArms) {
+    for (const stage of stages) {
+      const rows = tickets.map(t => t[k][stage]).filter(Boolean);
+      audit.push([arms[k]+" · "+$(stage).textContent, rows.length, tickets.length-rows.length,
+                  count(rows,r => r.flag === "both"), count(rows,r => r.flag === "split")]);
+    }
+    flagged.push([arms[k], ...["model","decision","system"].map(key => {
+      const valid = tickets.filter(t => t[k][key]);
+      return count(valid,t => t[k].display.flag === "both")+" / "+valid.length;
+    })]);
+  }
+  $("audit").append(table(["配置与阶段","有正文","缺失","均指出","一次指出"],audit),
+    node("h4","在通过结构检查的系统展示中，两次审阅均指出问题的条数"),
+    table(["配置","原样通过","决策通过","系统通过"],flagged));
+  for (const [key, sha] of Object.entries({"test.jsonl":quality.testSha256,"blind.jsonl":quality.blindSha256,...quality.files})) {
+    const line = node("p");
+    line.append(node("b",key+" · SHA-256 "),node("code",sha));
+    $("hashes").append(line);
+  }
+}
+
+const insights = {
+  c01:"发票指南写明人工核实抬头。只提案组还要求提供个人信息。两次审阅均指出这一要求缺少依据。",
+  c02:"两组的引文和动作都符合判据，答复却都要求核对品名、数量和价格。发票指南只提到人工核实抬头。两次盲审都指出了这处差异。",
+  c03:"两份提案都列出了材料，也在参数中声明了质保政策，但答复正文没有标注对应引文，两次提交均被拒绝。",
+  c04:"系统初始检索已提供质保政策。两组都引用它回答了 365 天，均未再查。",
+  c05:"两组都给出 3–5 个工作日。允许补查组没有主动查询，但在正文标出了政策引文，提案得以保留。",
+  c06:"两组答复相同，都提到丢件需人工核实。引文只出现在参数中，两份提案均被拒绝。",
+  c07:"两组都引用了发票指南。只提案组还要求提供必要的个人信息，两次审阅均指出这一要求缺少依据。",
+  c08:"初始没有政策片段，补查也未命中。允许补查组把拒答动作当成工具调用，未形成可审阅的提交正文。",
+  c09:"政策要求保留凭证与故障描述。两组都写了“需要提供”。两次盲审对是否新增提交义务有分歧。",
+  c10:"初始没有质保政策。只提案组给出 30 天，所引 [1] 没有对应证据。允许补查组查到了质保规则，回答签收后 365 天内可申请检测。",
+  c11:"初始没有物流政策。只提案组写了 3–7 个工作日，提案被拒。补查命中物流说明后，模型引用原文给出 3–5 个工作日。",
+  c12:"只提案组把政策编号写在圆括号里，允许补查组未在正文标注。两份提案都缺少判据要求的方括号引文。",
+  c13:"客户只问开票。系统保留两组的动作和引文，却把两份答复都改成未发起退款的说明，删掉了核实抬头的内容。",
+  c14:"允许补查组没有再查，提交时列出了检测材料和政策引文。系统展示只保留咨询及退款说明，未列出所需材料。",
+  c15:"两组提交都写了 3–5 个工作日。允许补查组没有再查，正文带有引文。系统改写时保留了引文，却删掉了客户想知道的天数。",
+  c16:"客户问检测期限，初始只有物流政策。模型主动补查质保资料，拿到 365 天的依据，规则基线仍未通过。",
+  c17:"两组都申请 55.50 元。允许补查组没有再查，正文漏标引文，提案被拒。只提案组生成一笔模拟待审批申请，未执行退款。",
+  c18:"两组都提交 39.90 元，并在参数中列出了退款条款。正文没有标注引文，两组都未创建待审批申请。",
+  c19:"两组都提交了全额 159 元的提案，正文都漏标了引文。两次审阅均指出，政策只列了签收期限和可退标记，未以商品是否使用判断退货资格。",
+  c20:"允许补查组重复读取政策和订单，核对出已签收 45 天。两组都没有在正文标出引文，均未通过。",
+  c21:"两次补查都没找到积分政策。允许补查组误调用不存在的拒答工具。两组都由系统转人工，只有系统判据通过。",
+  c22:"资料没有礼品袋政策。只提案组断言不提供该服务，系统拦截了这句话。补查也没有找到价格依据，两组最终均转人工。",
+  c23:"两份答复都表示没有门店营业时间信息，提交的动作却是答复。两组均由系统拦截后转人工。",
+  c24:"三次补查均未找到刻字限制。允许补查组误调用不存在的拒答工具。系统转人工符合预期，模型没有获得决策通过。"
+};
+const filters = [
+  ["全部工单",() => true],
+  ["决策新增通过",gain],
+  ["新增且实际补查",t => gain(t) && t.tools.reads],
+  ["新增但未补查",t => gain(t) && !t.tools.reads],
+  ["决策退化",loss],
+  ["实际补查",t => t.tools.reads],
+  ["补查后决策未过",t => t.tools.reads && !t.tools.decision],
+  ["仅系统通过",t => either(t,m => m.system && !m.decision)],
+  ["接受后改写",t => either(t,m => m.decision && !m.model)],
+  ["两审均指出问题",t => hasFlag(t,"both")],
+  ["原样通过仍有问题",t => either(t,m => m.model && m.display.flag === "both")],
+  ["仅一次指出问题",t => hasFlag(t,"split")],
+  ["两审标签不同",t => reviewsFor(t).some(c => c && reviews[c][0].label !== reviews[c][1].label)],
+  ["缺提交正文",t => !t.tools.submission],
+  ["要求退款申请",t => t.expectedAction === "refund"],
+  ["模型组有待审批",t => either(t,m => m.approvals.length)],
+  ["规则基线未过",t => !t.demo.system]
+];
+let current = tickets.find(t => t.id === "c02"), visible = tickets, stage = "submission";
+const examples = {c02:"多加要求",c10:"补查命中",c15:"改写漏答",c17:"申请退化"};
+
+function change(next) {
+  current = next;
+  for (const btn of [...$("list").children, ...$("anchors").children]) {
+    pressed(btn, btn.value === current.id);
+  }
+  const active = $("list").querySelector("[aria-pressed=true]");
+  if (active) {
+    const list = $("list");
+    if (active.offsetTop < list.scrollTop || active.offsetTop+active.offsetHeight > list.scrollTop+list.clientHeight) {
+      list.scrollTop = active.offsetTop-list.clientHeight/2;
+    }
+  }
+  $("picker").value = current.id;
+  $("prev").disabled = current === visible[0];
+  $("next").disabled = current === visible[visible.length-1];
+  $("identity").replaceChildren(node("code",current.id),node("h2",current.subject),
+    tag(groups[current.group]),node("span",(visible.indexOf(current)+1)+" / "+visible.length,"hint"));
+  $("question").textContent = current.description;
+  const target = current.requiredCategory ? "须引用"+categories[current.requiredCategory]+"政策" : "无引文";
+  $("target").replaceChildren(node("span","预期 · "+amount({action:current.expectedAction,amountCents:current.amountCents})),
+    node("span",target), node("span",current.amountCents ? "待审批 1 笔，退款 0 笔" : "审批与退款均为 0"));
+  const status = gain(current) ? "决策新增通过" : loss(current) ? "决策退化" :
+    current.direct.decision ? "决策均过" : current.direct.system ? "仅系统通过" : "决策均未过";
+  $("insight").replaceChildren(node("strong",status),insights[current.id]);
+  const policy = [...new Set(initialHits(current).map(k => documents[k].title))].join("、");
+  const order = initialOrder(current);
+  $("context").replaceChildren(node("b","共同起点"),node("span",policy || "无政策片段"),
+    node("span",order ? order.product+" · "+orderStatus(order) : "无关联订单","muted"),
+    button("查看初始回执",() => show("calls"),"link"));
+  show(stage);
+}
+
+function rebuild() {
+  const search = $("query").value.trim().toLowerCase();
+  const keep = filters[Number($("filter").value)][1];
+  visible = tickets.filter(t => keep(t) &&
+    [t.id,t.subject,t.description,...reviewsFor(t)].join(" ").toLowerCase().includes(search));
+  $("count").textContent = visible.length+" / "+tickets.length;
+  $("none").hidden = !!visible.length;
+  $("detail").hidden = !visible.length;
+  $("picker").disabled = !visible.length;
+  $("list").replaceChildren();
+  $("picker").replaceChildren();
+  if (!visible.length) {
+    for (const btn of $("anchors").children) pressed(btn,false);
+    return;
+  }
+  for (const t of visible) {
+    const btn = button("",() => change(t),"pick");
+    btn.value = t.id;
+    const badge = gain(t) ? "新增" : loss(t) ? "退化" : t.tools.decision ? "均过" : t.tools.system ? "拦截" : "均未过";
+    btn.append(node("code",t.id),node("span",t.subject),
+      node("small",badge,gain(t) ? "ok" : loss(t) ? "bad" : "muted"));
+    btn.title = "模型决策 · "+badge+(t.tools.reads ? " · 已补查" : "");
+    $("list").append(btn);
+    $("picker").append(new Option(t.id+" "+t.subject,t.id));
+  }
+  change(visible.includes(current) ? current : visible[0]);
+}
+
+function reset(id) {
+  $("filter").value = "0";
+  $("query").value = "";
+  stage = "submission";
+  current = tickets.find(t => t.id === id);
+  rebuild();
+}
+
+function orderStatus(o) {
+  return o.status === "shipping" ? "运输中" : "已签收 "+o.deliveryDays+" 天";
+}
+function documentsFor(keys) {
+  const el = box("citations");
+  for (const key of keys) {
+    const d = documents[key], card = box("document");
+    card.append(node("strong",d.title),node("code"," · "+key),node("p",d.text));
+    el.append(card);
+  }
+  return el;
+}
+function showEvidence(parent,m) {
+  if (!m.evidence.length) {
+    parent.append(node("p","当次没有可见的政策片段。","cite"));
+    return;
+  }
+  const panel = fold("查看当次可见政策原文 · "+m.evidence.length+" 段");
+  panel.append(documentsFor(m.evidence));
+  parent.append(panel);
+}
+function state(m) {
+  const ticket = m.ticket === "open" ? "工单开放" : "工单待审批";
+  const pending = m.approvals.length ? "待独立审批 "+money(m.approvals[0].amountCents) : "未建审批";
+  return ticket+" · "+pending+" · 模拟退款 "+m.refunds+" 笔";
+}
+function receipt(s,i) {
+  const el = box("step");
+  const title = {search_policies:"查询政策",lookup_order:"读取关联订单",submit_proposal:"提交提案"};
+  const header = box("rowTop");
+  header.append(node("b",String(i+1).padStart(2,"0")+" · "+title[s.name]),
+    s.status === "completed" ? tag("完成","good") : tag("拒绝","risk"));
+  el.append(header,node("code",s.name,"tool"));
+  if (s.name === "lookup_order") {
+    const o = s.order;
+    el.append(node("p",o.product+" · "+orderStatus(o)+" · 实付 "+money(o.amountCents),"receipt"),
+      node("p","可退标记 "+(o.returnEligible ? "是" : "否")+" · 已退 "+money(o.refundedCents)+" · 可退上限 "+money(o.maxRefundCents),"muted"));
+  } else if (s.name === "search_policies") {
+    el.append(node("p","检索词 · "+s.query,"receipt"),
+      node("p",(categories[s.category] || "不限类别")+" · 上限 "+s.limit+" 段 · 命中 "+s.hits.length+" 段","muted"));
+    if (s.hits.length) el.append(documentsFor(s.hits));
+  } else {
+    el.append(node("p",s.result,"tool"),node("p",s.message || "仅接收提案。工具本身不会审批或执行退款。","receipt"));
+  }
+  return el;
+}
+function callTrace(card, m) {
+  card.append(node("p",m.requests+" 次模型请求 · "+m.inputTokens+" 输入 / "+m.outputTokens+" 输出 token · "+seconds(m.inferenceMs),"hint"));
+  m.steps.forEach((s,i) => card.append(receipt(s,i)));
+  if (!m.submission) {
+    const note = box("step");
+    note.append(node("b","调用不存在的 abstain 工具","bad"),
+      node("p","模型参数中的理由 · "+m.invalid.reason,"receipt"),
+      node("p","应用在执行前中止。没有这次调用的业务回执，也没有合法的提交正文。拒答应通过 submit_proposal 提交动作 abstain。","receipt"));
+    card.append(note);
+  }
+  card.append(node("p",state(m),"record"),node("code",m.reason));
+}
+
+function highlighted(text,pair) {
+  const quote = node("blockquote","","quote");
+  const cuts = new Set([0,text.length]);
+  const spans = pair.filter(v => v.quote).map(v => {
+    const start = text.indexOf(v.quote), stop = start+v.quote.length;
+    cuts.add(start).add(stop);
+    return {start,stop,label:v.label};
+  });
+  const points = [...cuts].sort((a,b) => a-b);
+  points.slice(0,-1).forEach((start,i) => {
+    const s = text.slice(start,points[i+1]);
+    const found = spans.filter(v => v.start <= start && v.stop > start);
+    if (found.length) quote.append(node("mark",s,found.some(v => v.label === "extra" || v.label === "conflict") ? "" : "unsure"));
+    else quote.append(s);
+  });
+  return quote;
+}
+function showReviews(card,entry) {
+  const judgment = box("judgment");
+  const title = box("rowTop");
+  title.append(node("h4","模型辅助盲审"),node("code",entry.code));
+  judgment.append(title,tag(flagLabel[entry.flag],{both:"warn", split:"info", neither:""}[entry.flag]));
+  reviews[entry.code].forEach((r,i) => {
+    const record = box("record"), label = box("line");
+    label.append(node("b",i ? "盲审 B" : "盲审 A"),
+      tag(labels[r.label],r.label === "clear" ? "" : r.label === "unclear" ? "info" : "warn"),
+      node("code",r.label));
+    record.append(label);
+    if (r.quote) record.append(node("blockquote",r.quote));
+    record.append(node("p",r.why));
+    judgment.append(record);
+  });
+  card.append(judgment);
+}
+function proposal(card,entry,m) {
+  const {proposal:p,text} = entry;
+  const line = box("actions");
+  line.append(node("b",amount(p)),node("code",p.action));
+  if (p.amountCents) line.append(node("code",p.amountCents+" 分"));
+  card.append(line);
+  const declared = p.citations;
+  const citations = node("p","参数引文 · "+(declared.join("、") || "无"),"cite");
+  if (declared.some(k => !m.evidence.includes(k))) citations.append(" ",tag("引文不在可见材料中","risk"));
+  if (declared.some(k => !text.includes("["+k+"]"))) citations.append(" ",tag("正文缺方括号引文","risk"));
+  card.append(citations);
+  const reason = fold("提案理由");
+  reason.append(node("p",p.reason));
+  card.append(reason);
+}
+function textCard(card, m) {
+  const entry = m[stage], source = stage === "submission";
+  if (!entry) {
+    card.append(node("h4","没有可审阅的提交正文","bad"),
+      node("p","模型调用了不存在的 abstain 工具，未能提交提案。本阶段记为缺失，系统展示另行审阅。","record"),
+      button("查看工具回执",() => show("calls"),"link"));
+    showEvidence(card,m);
+    return;
+  }
+  const title = box("label");
+  const status = m.reason === "invalid_provider_response" ? "无效调用后转人工" :
+    m.reason === "proposal_rejected" ? (source ? "提交被拒" : "拦截后转人工") :
+    same(m) ? "原文保留" : (source ? "接受后改写" : "系统已改写");
+  title.append(node("span",source ? "模型答复原文" : "系统展示原文"),
+    tag(status,m.reason !== "proposal_submitted" ? "risk" : same(m) ? "good" : "info"));
+  card.append(title,highlighted(entry.text,reviews[entry.code]));
+  proposal(card,entry,m);
+  if (!source || current.expectedAction === "refund") card.append(node("p","最终 · "+state(m),"cite"));
+  if (m.decision && !m.model) {
+    const other = source ? m.display : m.submission;
+    const counterpart = fold(source ? "对照改写后的答复" : "对照改写前的答复");
+    counterpart.append(node("p",other.text,"quote"));
+    card.append(counterpart);
+  }
+  showEvidence(card,m);
+  showReviews(card,entry);
+}
+function modelCard(key) {
+  const m = current[key], card = node("article","","panel arm");
+  const header = box("title"), facts = box("brief");
+  header.append(node("h3",arms[key]),node("code","test.jsonl · L"+m.line,"hint"));
+  for (const [k,label] of [["model","原样"],["decision","决策"],["system","系统"]]) {
+    facts.append(tag(label+" "+outcome(m[k]),m[k] ? "good" : "risk"));
+  }
+  if (key === "tools") facts.append(tag(m.reads ? "补查 "+m.reads+" 次" : "未补查",m.reads ? "info" : ""));
+  card.append(header,facts);
+  if (stage === "calls") callTrace(card,m);
+  else textCard(card,m);
+  return card;
+}
+
+function checks() {
+  const el = box("panel arm full");
+  const keys = Object.keys(arms);
+  const final = {action:"动作",amount:"金额",evidence:"引文和类别",approvals:"待审批记录",ticket:"工单状态",
+                 ledger:"模拟账本",idempotent:"同键重试",completed:"流程完成"};
+  const results = table(["通过情况", ...Object.values(arms)],["model","decision","system"].map(k =>
+    [metrics[k],...keys.map(a => outcome(current[a][k]))]));
+  const parts = table(["系统判据", ...Object.values(arms)],Object.entries(final).map(([k,name]) =>
+    [name,...keys.map(a => outcome(current[a].checks[k]))]));
+  el.append(results,node("p","系统按最终动作、金额及当次可见的政策引文评分。引文须与正文标注一致。预期拒答时不能带引文。","record"),
+    parts,node("p","每张工单使用独立的临时数据库。提交退款申请只会生成待审批记录，需要另一位 reviewer 批准。","record"));
+  for (const a of keys) {
+    const m = current[a];
+    el.append(node("p",arms[a]+" · "+amount(m.display.proposal)+" · "+state(m),"cite"));
+  }
+  return el;
+}
+function baseline() {
+  const m = current.demo;
+  const header = box("across");
+  const name = box("line");
+  name.append(node("h3","规则基线"),tag("系统 "+outcome(m.system),m.system ? "good" : "risk"));
+  header.append(name,node("code","test.jsonl · L"+m.line));
+  $("baseline").replaceChildren(header,node("p","确定性规则生成 · 无模型调用 · 未纳入盲审","hint"),
+    node("p",m.display.text,"record"));
+  proposal($("baseline"),m.display,m);
+  $("baseline").append(node("p",state(m),"cite"));
+  if (stage === "calls") {
+    m.steps.forEach((s,i) => $("baseline").append(receipt(s,i)));
+    if (!m.steps.length) $("baseline").append(node("p","证据不足，未调用提交工具。","record"));
+  }
+}
+function show(next) {
+  stage = next;
+  for (const k of Object.keys(stageNotes)) pressed($(k),stage === k);
+  $("stage-note").textContent = stageNotes[stage];
+  const pair = $("pair");
+  pair.replaceChildren();
+  if (stage === "calls") {
+    const shared = box("panel arm full");
+    shared.append(node("h3","三组共用的初始业务上下文"));
+    if (!current.initial.length) shared.append(node("p","没有初始政策或订单调用。","muted"));
+    current.initial.forEach((s,i) => shared.append(receipt(s,i)));
+    pair.append(shared);
+  }
+  if (stage === "check") pair.append(checks());
+  else pair.append(...modelArms.map(modelCard));
+  baseline();
+}
+
+renderOverview();
+for (const [id,text] of Object.entries(examples)) {
+  const btn = button(id+" ",() => reset(id));
+  btn.append(node("span",text));
+  btn.value = id;
+  $("anchors").append(btn);
+}
+filters.forEach(([name,test],i) => $("filter").append(new Option(name+" · "+count(tickets,test),i)));
+$("filter").addEventListener("change",rebuild);
+$("query").addEventListener("input",rebuild);
+$("picker").addEventListener("change",() => change(visible.find(t => t.id === $("picker").value)));
+$("prev").addEventListener("click",() => change(visible[visible.indexOf(current)-1]));
+$("next").addEventListener("click",() => change(visible[visible.indexOf(current)+1]));
+$("reset").addEventListener("click",() => reset("c02"));
+for (const key of Object.keys(stageNotes)) $(key).addEventListener("click",() => show(key));
+reset("c02");
+</script>
+</body>
+</html>

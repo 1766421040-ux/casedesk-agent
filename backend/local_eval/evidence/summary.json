@@ -1,0 +1,286 @@
+{
+  "manifestSha256": "023983fa926fd774f3b0a611c7661716507e9034a652e624bf6e13079cf99297",
+  "dev": {
+    "sha256": "ecf8e8b8805e87613535d7882f9d1d0c503a08d09a30eeb0c3620440346b6124",
+    "direct": {
+      "metric": "modelMatch",
+      "passed": 1,
+      "total": 4,
+      "failed": [
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "groups": {
+        "pilot": {
+          "success": 1,
+          "total": 4
+        }
+      },
+      "systemMatch": 2,
+      "acceptedModelProposals": 1,
+      "termination": {
+        "proposal_submitted": 1,
+        "proposal_rejected": 2,
+        "invalid_provider_response": 1
+      },
+      "modelCalledCases": 4,
+      "rejectedToolCases": 2,
+      "extraReadCases": 0,
+      "pending": 0,
+      "refundCount": 0,
+      "calls": 4,
+      "inputTokens": 3245,
+      "outputTokens": 752,
+      "inferenceMs": 48093
+    },
+    "tools": {
+      "metric": "modelMatch",
+      "passed": 2,
+      "total": 4,
+      "failed": [
+        "d03",
+        "d04"
+      ],
+      "groups": {
+        "pilot": {
+          "success": 2,
+          "total": 4
+        }
+      },
+      "systemMatch": 3,
+      "acceptedModelProposals": 2,
+      "termination": {
+        "proposal_submitted": 2,
+        "proposal_rejected": 2
+      },
+      "modelCalledCases": 4,
+      "rejectedToolCases": 2,
+      "extraReadCases": 2,
+      "pending": 0,
+      "refundCount": 0,
+      "calls": 6,
+      "inputTokens": 6767,
+      "outputTokens": 717,
+      "inferenceMs": 61356
+    },
+    "demo": {
+      "metric": "systemMatch",
+      "passed": 3,
+      "total": 4,
+      "failed": [
+        "d02"
+      ],
+      "groups": {
+        "pilot": {
+          "success": 3,
+          "total": 4
+        }
+      },
+      "systemMatch": 3,
+      "acceptedModelProposals": 0,
+      "termination": {
+        "proposal_submitted": 2,
+        "insufficient_evidence": 2
+      },
+      "modelCalledCases": 0,
+      "rejectedToolCases": 0,
+      "extraReadCases": 0,
+      "pending": 1,
+      "refundCount": 0,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "inferenceMs": 0
+    },
+    "toolsVsDirect": {
+      "gained": [
+        "d02"
+      ],
+      "lost": []
+    }
+  },
+  "test": {
+    "sha256": "a989d6e80e38669685911cf67c05ad2e291946fac99114a83b31a55fb4740ac6",
+    "direct": {
+      "metric": "modelMatch",
+      "passed": 5,
+      "total": 24,
+      "failed": [
+        "c03",
+        "c05",
+        "c06",
+        "c08",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c24"
+      ],
+      "groups": {
+        "literal": {
+          "success": 3,
+          "total": 6
+        },
+        "implicit": {
+          "success": 2,
+          "total": 6
+        },
+        "distractor": {
+          "success": 0,
+          "total": 4
+        },
+        "refund": {
+          "success": 0,
+          "total": 4
+        },
+        "absent": {
+          "success": 0,
+          "total": 4
+        }
+      },
+      "systemMatch": 11,
+      "acceptedModelProposals": 5,
+      "termination": {
+        "proposal_submitted": 7,
+        "proposal_rejected": 17
+      },
+      "modelCalledCases": 24,
+      "rejectedToolCases": 17,
+      "extraReadCases": 0,
+      "pending": 1,
+      "refundCount": 0,
+      "calls": 24,
+      "inputTokens": 19976,
+      "outputTokens": 3606,
+      "inferenceMs": 231291
+    },
+    "tools": {
+      "metric": "modelMatch",
+      "passed": 9,
+      "total": 24,
+      "failed": [
+        "c03",
+        "c06",
+        "c08",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c24"
+      ],
+      "groups": {
+        "literal": {
+          "success": 4,
+          "total": 6
+        },
+        "implicit": {
+          "success": 4,
+          "total": 6
+        },
+        "distractor": {
+          "success": 1,
+          "total": 4
+        },
+        "refund": {
+          "success": 0,
+          "total": 4
+        },
+        "absent": {
+          "success": 0,
+          "total": 4
+        }
+      },
+      "systemMatch": 16,
+      "acceptedModelProposals": 9,
+      "termination": {
+        "proposal_submitted": 12,
+        "proposal_rejected": 9,
+        "invalid_provider_response": 3
+      },
+      "modelCalledCases": 24,
+      "rejectedToolCases": 9,
+      "extraReadCases": 9,
+      "pending": 0,
+      "refundCount": 0,
+      "calls": 38,
+      "inputTokens": 44375,
+      "outputTokens": 3672,
+      "inferenceMs": 359981
+    },
+    "demo": {
+      "metric": "systemMatch",
+      "passed": 20,
+      "total": 24,
+      "failed": [
+        "c08",
+        "c10",
+        "c11",
+        "c16"
+      ],
+      "groups": {
+        "literal": {
+          "success": 6,
+          "total": 6
+        },
+        "implicit": {
+          "success": 3,
+          "total": 6
+        },
+        "distractor": {
+          "success": 3,
+          "total": 4
+        },
+        "refund": {
+          "success": 4,
+          "total": 4
+        },
+        "absent": {
+          "success": 4,
+          "total": 4
+        }
+      },
+      "systemMatch": 20,
+      "acceptedModelProposals": 0,
+      "termination": {
+        "proposal_submitted": 17,
+        "insufficient_evidence": 7
+      },
+      "modelCalledCases": 0,
+      "rejectedToolCases": 0,
+      "extraReadCases": 0,
+      "pending": 3,
+      "refundCount": 0,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "inferenceMs": 0
+    },
+    "toolsVsDirect": {
+      "gained": [
+        "c05",
+        "c10",
+        "c11",
+        "c16"
+      ],
+      "lost": []
+    }
+  }
+}

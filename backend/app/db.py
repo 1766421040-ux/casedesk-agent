@@ -180,3 +180,24 @@ def order_json(row):
         except (ValueError, TypeError):
             pass
     return {"id": row["id"], "customerName": row["customer_name"], "product": row["product"], "amountCents": row["amount_cents"], "refundedCents": row["refunded_cents"], "deliveryDays": delivery_days, "deliveredAt": delivered_at, "returnEligible": bool(row["return_eligible"]), "status": row["status"]}
+
+
+def ticket_refunded(con, tenant_id, ticket_id, order_id):
+    """A reopened case can be reviewed, but it is not a new request for money."""
+    return con.execute(
+        """SELECT 1 FROM refunds r JOIN approvals a ON r.approval_id=a.id
+           WHERE r.tenant_id=? AND a.tenant_id=? AND a.ticket_id=? AND r.order_id=? LIMIT 1""",
+        (tenant_id, tenant_id, ticket_id, order_id),
+    ).fetchone() is not None
+
+
+def order_snapshot(con, tenant_id, order_id):
+    """Use the same eligibility and amount rules at lookup and at handoff."""
+    row = con.execute("SELECT * FROM orders WHERE id=? AND tenant_id=?", (order_id, tenant_id)).fetchone()
+    order = order_json(row) if row else None
+    limit = 0
+    if order and order["returnEligible"] and 0 <= order["deliveryDays"] <= 30 and order["status"] == "delivered":
+        budget = con.execute("SELECT budget_cents FROM tenants WHERE id=?", (tenant_id,)).fetchone()[0]
+        spent = con.execute("SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE tenant_id=?", (tenant_id,)).fetchone()[0]
+        limit = min(order["amountCents"] - order["refundedCents"], 50000, max(0, budget - spent))
+    return {"order": order, "max_refund": limit}

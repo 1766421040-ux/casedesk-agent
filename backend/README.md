@@ -10,7 +10,7 @@ FastAPI 提供业务 API；LangGraph 编排工单处理；SQLite 保存版本、
 .venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-**只使用一个 Uvicorn worker。** 启动时会将此前遗留的 `running` 标为失败；多个应用进程会误判彼此的运行。开发服务器保持同步执行，不含后台队列或 SSE。
+**只使用一个 Uvicorn worker。** 启动时会检查遗留的 `running` 记录。最后一次校验快照已保存且当前依据仍有效时，服务会在本地完成提交。其余情况标为失败。多个应用进程可能把彼此的运行误当成遗留任务。详见 [故障恢复与退款校验](../docs/故障恢复与退款校验.md)。
 
 Windows PowerShell 可在仓库根目录完成安装：
 
@@ -74,6 +74,8 @@ Authorization: Bearer <login 返回的 token>
 
 客服与 reviewer 都可以创建、编辑和变更工单。角色限制重点在审批和政策发布：客服不能批准退款，reviewer 不能批准自己生成的提案。前端按角色组织常用入口，权限最终由 API 校验。
 
+演示库每个租户只有一位 reviewer，工作台只允许客服发起运行。直接从 API 使用唯一的 reviewer 建立退款申请，会因为缺少另一位独立审批人而无法批准或拒绝。演示退款流程请用客服身份发起。
+
 ### 列表分页
 
 ```http
@@ -107,6 +109,8 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 ```
 
 `open → resolved` 使用 `resolve`；`resolved/rejected → open` 使用 `reopen`。有待审批时需先由独立 reviewer 决策，不能通过编辑、结案或重开跳过。重开不撤销已执行的模拟退款，也不删除历史审批。
+
+已经为该工单和订单办过退款时，即使尚有余额，重开后再次发起退款也会转人工，停止原因为 `ticket_already_refunded`。确有新的申请需另建工单。该约束以租户、工单和订单为范围，不能识别所有跨工单的重复申请。
 
 ### 规则版本发布
 
@@ -149,6 +153,10 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 
 此例必须与实际 run 的证据、订单和余额一致才可能通过。动作只有 `refund / reply / abstain`；金额严格为整数，不能用浮点数、字符串或布尔值。`reply/abstain` 的金额必须为 0。回答中的引用 ID 与 `proposal.citations` 一致，均来自此次证据；退款至少引用退款类别证据。
 
+模型输入中 `refundRequest` 与 `maxRefundCents` 分开提供。`mode=exact` 要求提案等于 `requestedCents`，`full` 要求覆盖完整剩余余额，`request` 允许可退上限内的正整数分。`none / declined / inquiry / unclear` 均不允许退款。无法确认的部分金额及超限申请会在调用模型前转人工，轨迹里的 `providerCalls` 可能为 0。
+
+服务端为新的退款方案和涉及退款的模型回复生成状态摘要。标有 `responseSource=server_refund_summary` 时，`run.answer`、`run.proposal.reason` 和审批说明由业务层生成。模型原文在 `toolCalls` 的 `submit_proposal.arguments` 及已接受的 `policy_guard` 步骤中，供核查误导性话术。查看历史时应以审批结果和模拟账本判断后来是否退款。
+
 外层 `retrieve` 与 `order_lookup` 经同一个工具执行边界获取初始上下文；模型可以补充调用。当前限制为最多 **6 次模型请求、10 次工具执行（含初始调用与最终提交）**，上下文证据最多 8 片。预算不是环境变量；修改常量需同步测试。
 
 非法工具、重复调用 ID、额外参数、重复 JSON 键、非有限数值、越界订单和非法提案会停止自动建议，留下拒绝原因并转人工。最终提交不能与其他工具在同一批调用；每批工具的协议结构先校验后执行。HTTP 错误或超时保存为失败 run，不自动重试。
@@ -161,6 +169,8 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 - `toolCalls`：`id/name/source/round/status/startedAt/completedAt/arguments/output`；`source` 区分 `bootstrap`、`demo`、`model`。
 - `metrics`：`providerCalls/toolCalls/durationMs/tokenUsage/usageReportedCalls/maxRounds/maxToolCalls`。
 - `terminationReason`：如 `proposal_submitted`、`final_response`、`insufficient_evidence` 或具体拒绝原因。
+- `refundRequest` 在最后校验时保存。更早中断可查看 `intake` 步骤。
+- `recovery` 仅在实际补交时出现。`trigger` 取 `restart` 或 `write_retry`，另附 `guardId` 和 `recoveredAt`。已提交的结果被直接读回时不会新增恢复事件。重启恢复时 `durationMs` 记录到保存校验快照为止的耗时。
 
 `tokenUsage` 只汇总供应商实际提供的 `prompt_tokens/completion_tokens/total_tokens`；未报告时为 `null`，若仅部分请求有 usage，则结合 `usageReportedCalls` 解读。不估算费用。demo 的模型调用数为 0，但会记录初始读工具和确定性提案提交。
 
@@ -169,6 +179,8 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 ## 审批与数据一致性
 
 批准在 `BEGIN IMMEDIATE` 内完成：读取当前订单签收时间与资格，检查订单剩余金额、单笔 50000 分上限、租户累计 100000 分预算和方案中的政策版本；之后共同写入订单、模拟退款记录、审批、工单状态、幂等响应及审计。任一步失败会回滚。
+
+批准还会核对审批与原工单、原运行、工具返回和原申请人之间的关联，重新解析客户意愿和指定金额。`APPROVAL_SOURCE_MISMATCH`、`REFUND_REQUEST_MISMATCH`、`TICKET_ALREADY_REFUNDED` 都返回 HTTP 409，原提案可由独立主管拒绝。
 
 运行幂等键绑定租户、工单与申请人；审批幂等键绑定审批对象、决定、理由与执行人。同 key 同请求回放已保存结果，不同请求复用 key 返回 409。同运行 key 在工单修改后仍返回原 run，重新生成需使用新 key。已决定的审批不再修改；需要补充信息时重开工单、生成新的 run 与审批。模型不会拥有审批工具或真实支付能力。
 
@@ -181,6 +193,8 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 ```bash
 (cd backend && ../.venv/bin/python -m pytest -q)
 (cd backend && ../.venv/bin/python evaluate.py)
+.venv/bin/python backend/evaluate_recovery.py --case guard_saved
+.venv/bin/python scripts/compare_handoffs.py --output runs/comparison
 ```
 
 测试和评估使用临时数据库。`evaluate.py` 默认强制 demo；真实模型需显式 `--provider configured --allow-model-network`，见 [评测清单](../docs/真实模型评测清单.md)。

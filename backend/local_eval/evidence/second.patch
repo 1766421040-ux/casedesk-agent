@@ -1,0 +1,71 @@
+diff --git a/app/refund_request.py b/app/refund_request.py
+--- a/app/refund_request.py
++++ b/app/refund_request.py
+@@ -61,13 +61,6 @@
+     r"查询|查一下|查进度|到账|已申请|已经申请|如果|假设|假如|(?:退款|退货).{0,8}(?:流程|条件|规则|资格|政策|进度|状态|时效|吗|\?)"
+     r"|\b(?:how|when|whether|what|status|timeline|eligibility|policy|terms|explain|already requested|if i|can i)\b"
+ )
+-# A subject may be a queue label. An explicit question in the customer's
+-# message needs a separate affirmative clause before we open an approval.
+-_QUESTION = re.compile(
+-    r"\?|请问|想问|询问|咨询|想知道|了解|如何|怎么|能否|是否|多久|何时|什么时候|哪些|多少|什么材料|"
+-    r"进度|状态|查一下|查询|到账|假设|如果|假如|吗(?:$|[,;。!])|"
+-    r"\b(?:who|how|when|where|which|whether|what|why|status|timeline|eligibility|explain|can i|could i)\b"
+-)
+ _REQUEST = re.compile(
+     rf"(?:申请|提交|办理|发起|希望|想要?|要求|需要|帮我|我要|麻烦|请|仅|只|同意|安排|给我|要).{{0,14}}?{_ACTION}"
+     rf"|{_ACTION}(?:申请|请求|处理|办理|手续|金额|[0-9¥])|退货退款|{_FULL}{_ACTION}"
+@@ -77,8 +70,7 @@
+ _PARTIAL = re.compile(r"部分|只退|仅退|差价|差额|运费|邮费|少量|小额|一点|一小笔|少退|\bpartial(?:ly)?\b")
+ _UNCERTAIN = re.compile(
+     r"扣除|减去|扣掉|扣减|扣去|扣完|减掉|减免|加上|去掉|除去|抵扣|差额计算|按件|每[件个单笔份次]|各[退按¥0-9]|退过|已退[了还回¥0-9]"
+-    r"|[0-9] *(?:元|块钱?|分|人民币|rmb|cny|yuan)? *(?:[+*/×÷]|乘以?|除以?|x *(?=[0-9一二三四五六七八九十]))"
+-    r"|[0-9] *, *[0-9]|[0-9] +[0-9]|[0-9] *(?:元|块)? *[-~至到] *[¥0-9]"
++    r"|[0-9] *(?:[+*/×÷]|, *[0-9])|[0-9] +[0-9]|[0-9] *(?:元|块)? *[-~至到] *[¥0-9]"
+     r"|\b(?:minus|less|subtract|deduct|excluding|each|per item)\b|"
+     r"[%$€£]|一半|半价|半数|退半|比例|分之|[0-9一二三四五六七八九十](?:折|成)|美元|美金|日元|欧元|港币|港元|英镑"
+     r"|[零〇一二三四五六七八九十百千万两](?:元|块|角|毛|分钱)|[0-9](?:角|毛)|[元块][0-9]"
+@@ -96,7 +88,7 @@
+ _PRICE = re.compile(r"(?:原价|总价|实付|已付|支付了?|已支付|订单(?:金额|总额|总价|价格)|商品价格|付款|paid|cost|order total)[:为是 ]*$")
+ _AMOUNT_LINK = re.compile(
+     r"(?:退[款还回费钱]?|申请|金额|款项|退差价|退邮费|退运费|要求|只要|仅需|只需|仅限|退部分|退款部分|"
+-    r"refund(?: me)?(?: of| for)?|amount(?: of)?|request(?:ing)?)"
++    r"refund(?: me)?(?: of)?|amount(?: of)?|request(?:ing)?)"
+     r"(?:给我|我|给|为|是|应为|应该是|指定|部分|仅|只|:| ){0,5}$"
+ )
+
+@@ -129,7 +121,7 @@
+         # A voucher, freight charge or historical payment elsewhere in the
+         # ticket is not necessarily the requested sum. Require a local link.
+         if not (amounts or _AMOUNT_LINK.search(before)
+-                or re.match(r"的?(?:部分)?(?:退款|差价|退货|退给我|退回|提交审批|提交审核|办理退款)| *(?:partial )?refund\b", after)):
++                or re.match(r"的?(?:部分)?(?:退款|差价|退货|退给我|退回)| *(?:partial )?refund\b", after)):
+             return None
+         raw = m["number"]
+         if (not re.fullmatch(r"[0-9]{1,8}(?:\.[0-9]{1,2})?", raw)
+@@ -155,9 +147,7 @@
+     text = re.sub(r"\breturn (?:my |the )?(?:receipt|invoice|call|email)\b", "document", text)
+     if not re.search(_ACTION, text):
+         return RefundRequest("none")
+-    # Keep question marks attached to their own clause.
+-    split = r"[,;。!\n]|(?<=\?)|\.(?![0-9])"
+-    clauses = re.split(split, text)
++    clauses = re.split(r"[,;。!?\n]|\.(?![0-9])", text)
+     # "不要全额退款" constrains the amount, unlike "不要退款".
+     clean = [_NEGATED_FULL.sub("", c) for c in clauses]
+     withdrawn = re.search(r"(?:撤回|撤销|取消|收回)(?:原来|本次|这笔|这次|此前|之前|刚才|我的|该)?的?(?:退款|退货)?申请", text)
+@@ -165,12 +155,8 @@
+         return RefundRequest("declined")
+     if _HISTORY.search(text) or re.search(r"只(?:是|想|要)?(?:咨询|问问|询问|了解|确认)|仅(?:限)?咨询|only (?:asking|checking|inquiring)", text):
+         return RefundRequest("inquiry")
+-    body = text.partition("\n")[2]
+-    candidates = ([_NEGATED_FULL.sub("", c) for c in re.split(split, body)]
+-                  if _QUESTION.search(body) else clean)
+-    if not any(_REQUEST.search(c) and not _QUESTION.search(c)
+-               and (not _INQUIRY.search(c) or re.search(r"按.{0,12}政策(?:办理|处理|申请|退款)", c))
+-               for c in candidates):
++    if not any(_REQUEST.search(c) and (not _INQUIRY.search(c) or re.search(r"按.{0,12}政策(?:办理|处理|申请|退款)", c))
++               for c in clean):
+         return RefundRequest("inquiry")
+     if _UNCERTAIN.search(text) or re.search(r"(?:退款|退回|退还)(?:给我|给|我|金额|为|是|:){1,4}[零〇一二三四五六七八九十百千万两]", text):
+         return RefundRequest("unclear")

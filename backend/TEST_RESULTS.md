@@ -1,8 +1,30 @@
-# 后端验证记录 · v2
+# 后端验证记录
+
+## v2.1 · 2026-12-26
+
+在 macOS、Python 3.12.16 和 [后端锁定依赖](requirements-lock.txt) 下，从仓库根目录执行。
+
+```bash
+(cd backend && ../.venv/bin/python -m pytest -q tests)
+.venv/bin/python backend/evaluate.py --output runs/eval-demo.json
+.venv/bin/python scripts/compare_handoffs.py --output runs/comparison
+```
+
+| 检查 | 实际结果 | 判定范围 |
+|---|---:|---|
+| `backend/tests` | **235 passed, 17 subtests passed in 32.04s** | 82 项原有回归、37 项 [交接与审批来源检查](tests/test_handoff.py)、105 项 [退款意向、金额和展示内容检查](tests/test_refund_intent.py)、11 项 [静态回放检查](tests/test_recovery_report.py) |
+| [原有离线场景](evidence/eval-demo.json) | **12/12** | 确定性 demo，不提交主管决定，模拟退款总额 0 |
+| [进程与事务故障对照](../docs/故障恢复与退款校验.md) | **7/13 → 13/13** | 相同驱动执行旧版与当前版，检查真实本地数据库 |
+| [定向开发对照](evidence/refund-contracts.json) | **2/12 → 12/12** | demo 和固定模拟模型分别运行同一组工单，两路结果相同 |
+| 重开与错误话术 | **0/2 → 2/2，0/8 → 8/8** | 重开后重复申请，以及原始回答与业务状态矛盾 |
+
+后面三行的当前版本场景已纳入 `backend/tests`，不重复计数。独立审批复核与真实模型实验另见 [两批各 16 条及本地模型](local_eval/README.md) 和 [48 条审批边界](../scripts/approval_review/README.md)。
+
+## v2 历史记录
 
 验证日期：2026-10-26。Python 3.12.14；依赖精确版本见 [requirements-lock.txt](requirements-lock.txt)。本文件记录本轮已运行的后端结果；全栈、浏览器和容器结果见 [统一验收记录](../docs/验收记录.md)。
 
-## 实际命令与结果
+### 实际命令与结果
 
 从仓库根目录执行：
 
@@ -13,9 +35,9 @@
 
 - pytest：**82 passed in 9.42s**，包括原有 API 行为、v2 工具协议与业务生命周期回归。
 - 固定合成场景：**12 / 12 passed**，`totalRefundCents = 0`，provider 为离线 `demo`。
-- [逐场景报告](evidence/eval-demo.json)：schemaVersion 2，保留动作、引用、节点状态、工具调用、停止原因和运行指标；[输入集](evals/cases.json) 为 12 条中英文合成工单。
+- [v2 逐场景报告](https://github.com/1766421040-ux/casedesk-agent/blob/62e7d438ca96ff635544b1c583a3d4a7cf51e3bf/backend/evidence/eval-demo.json)：schemaVersion 2，保留动作、引用、节点状态、工具调用、停止原因和运行指标；[输入集](evals/cases.json) 为 12 条中英文合成工单。
 
-## 测试范围
+### 测试范围
 
 | 测试文件 | 检查重点 |
 |---|---|

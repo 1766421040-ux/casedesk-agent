@@ -599,6 +599,12 @@ function Workspace({
                     <TicketDetail
                       key={detail.ticket.id}
                       detail={detail}
+                      visibleTicket={
+                        !loading && !detailLoading && !error
+                          ? tickets.find((ticket) => ticket.id === selected)
+                          : undefined
+                      }
+                      knowledge={knowledge}
                       token={token}
                       orders={orders}
                       onChanged={() => afterMutation(detail.ticket.id)}

@@ -2213,3 +2213,94 @@ textarea[readonly] {
     padding-inline: 10px;
   }
 }
+
+.order-facts {
+  container-type: inline-size;
+  margin: 0 0 16px;
+  padding: 14px 16px 10px;
+  border: 1px solid #c9dfd8;
+  border-radius: 8px;
+  color: #46665e;
+  background: #f4faf8;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.order-facts header,
+.order-facts footer,
+.order-facts h4,
+.order-facts-status {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+.order-facts header,
+.order-facts footer {
+  justify-content: space-between;
+}
+.order-facts h4 {
+  gap: 6px;
+  color: #155b4d;
+  font-size: 13px;
+}
+.order-facts-status {
+  margin: 10px 0;
+}
+.order-facts-status strong {
+  color: #143d34;
+  font-size: 14px;
+}
+.order-facts-status span {
+  border-left: 1px solid #bed6cf;
+  padding-left: 10px;
+}
+.order-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+  padding: 12px 0;
+  border-block: 1px solid #d5e6df;
+}
+.order-facts dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: #183f35;
+}
+.order-facts dl div:last-child dd {
+  color: #0f735b;
+}
+.order-facts footer {
+  margin-top: 6px;
+}
+.order-facts button {
+  min-height: 32px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #0f6855;
+  font-weight: 600;
+  gap: 3px;
+}
+.order-facts button:hover {
+  text-decoration: underline;
+}
+.tool-list > details > summary:focus {
+  outline: 2px solid #348574;
+  border-radius: 7px;
+}
+@container (width < 425px) {
+  .order-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .order-facts-status span {
+    border: 0;
+    padding-left: 0;
+  }
+  .order-facts-status strong {
+    flex-basis: 100%;
+  }
+}

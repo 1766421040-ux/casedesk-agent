@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CaseDesk · 决策与答复对照</title>
+<style>
+:root{--ink:#172e29;--muted:#506861;--dark:#143c32;--accent:#106949;--ice:#eef4f0;--line:#d6e2da;--mint:#e1f3e7;--rose:#f9eee8;--red:#984329;--yellow:#fff2d8;--amber:#875600}
+*{box-sizing:border-box}
+body{color:var(--ink);margin:0;background:#f3f7f5;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,blockquote,ul{margin:0}
+h1{font-size:clamp(22px,2.15vw,30px);letter-spacing:-.035em;line-height:1.4}
+h2{font-size:18px;line-height:1.45}
+h3{font-size:15px;line-height:1.4}
+h4{font-size:13px}
+ul{padding-left:18px}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+button:hover,summary:hover{color:var(--accent)}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #137e58;outline-offset:2px}
+details{font-size:13px}
+summary{cursor:pointer;color:#225941;font-weight:570;min-height:31px;padding:6px 0}
+code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+strong,b,h1,h2,h3,h4{font-weight:650}
+[hidden]{display:none!important}
+.wrap{width:min(1260px,94%);margin:0 auto}
+.row,.across,.brand,.chip,.score,.examples,.pair-label,.compare,.switch,.arm-id,.nav,.stamp,.order{display:flex;align-items:center;gap:8px}
+.across,.compare{justify-content:space-between}
+.row,.across,.examples,.order,.compare{flex-wrap:wrap}
+header{background:var(--dark);color:#fff}
+header .wrap{min-height:55px}
+.brand{font-size:20px;font-weight:680;letter-spacing:-.04em}
+.brand span{border-left:1px solid #708e82;padding-left:15px;margin-left:6px;font-size:13px;font-weight:530;letter-spacing:.075em}
+header .small{font-size:13px;color:#d8eee0}
+.hero{margin:19px auto 13px;align-items:flex-end}
+.hero p{margin-top:5px;color:#3f5d51}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+.stamp{font-size:13px;gap:7px;font-weight:600;color:#49645b}
+.stamp strong{font-size:19px;color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:13px;background:#fff;min-width:0}
+.overview{padding:6px 19px 4px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+th,td{padding:7px 10px;vertical-align:middle}
+th{font-weight:550;font-size:13px;color:#425f54}
+tr+tr,thead+tbody{border-top:1px solid #e1ebe5}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody th{color:var(--ink);font-size:14px}
+#matrix{table-layout:fixed}
+#matrix th:first-child{width:33%}
+#matrix tr>*:nth-child(5){background:#edf7ef;color:var(--accent)}
+#matrix thead th:nth-child(5){border-radius:6px 6px 0 0}
+#matrix tr:last-child td:nth-child(5){border-radius:0 0 6px 6px}
+#matrix td{font-size:16px;font-weight:620;line-height:1.35;white-space:nowrap}
+#matrix td small{font-size:12px;font-weight:430;color:#61776b;margin-left:4px}
+#matrix .track{background:#e4ebe7;border-radius:3px;height:4px;margin-top:4px;width:min(115px,100%)}
+#matrix .track div{background:#7ca995;height:100%;border-radius:inherit}
+#matrix td:nth-child(5) .track div{background:#15704d}
+.arm-id{font-weight:660}
+.arm-id span:first-child{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:26px;font-size:14px;border-radius:6px;background:#e3f0e8;color:#115c43}
+.arm-id.prime span:first-child{background:#e7eeff;color:#305790}
+.arm-id.rule span:first-child{background:#ecefee;color:#506159;font-size:12px}
+.arm-id small{color:var(--muted);font-size:12px;font-weight:450}
+.explain{display:flex;gap:3px 15px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:9px auto 3px;padding:9px 0 3px;border-top:1px solid var(--line)}
+.explain p{font-size:13px;max-width:100%;flex:1}
+.explain strong{color:var(--accent)}
+.explain button{font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#method{padding-bottom:7px}
+#method h4{margin:8px 0 2px}
+#method p,#method li{font-size:13px;color:#415c52;margin:4px 0}
+#method table{font-size:13px;margin:7px 0}
+#method table th{font-size:12px}
+.scroll{overflow:auto}
+.examples{gap:6px}
+.examples button{font-size:13px;padding:6px 10px;border-radius:7px;border:1px solid #cfddd4;background:white}
+.examples button[aria-pressed=true],.choice[aria-pressed=true]{background:#e0f2e6;border-color:#73a98b;color:#135d41}
+.examples button:hover,.choice:hover{border-color:#73a98b}
+.selection{margin-top:17px}
+.nav{gap:7px;max-width:100%}
+.nav button,.nav select{border:1px solid #c9d9cf;border-radius:7px;min-height:36px;background:white}
+.nav button{font-size:18px;width:34px;line-height:1;flex:none}
+.nav select{font-size:14px;min-width:0;max-width:320px;padding:5px 9px}
+.ticket{padding:15px 18px 10px;margin:10px 0 14px}
+.pair-label{gap:10px}
+.pair-label .small{font-weight:450}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+.choice{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:#405d51;font-size:13px}
+.choice[aria-pressed=true]{font-weight:620}
+.choice code{font-size:13px;font-weight:600}
+#subject{font-weight:630;color:#2e5848}
+#question{font-size:16px;line-height:1.65;font-weight:510;margin-top:9px;overflow-wrap:anywhere}
+.order{gap:3px 10px;font-size:13px;margin-top:6px;color:#425e51}
+.order strong{font-weight:610;color:#234737}
+.order code{font-size:12px}
+#expected{margin-top:3px}
+#facts{margin-top:9px;border-top:1px solid #deebe2}
+#facts .columns{margin:4px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#facts ul{margin-top:4px;color:#425f54}
+.compare{gap:5px 14px;margin-bottom:11px}
+.compare p{font-size:13px;color:#4b675b;flex:1}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e2ebe5;border-radius:9px;padding:4px}
+.switch button{padding:6px 17px;border-radius:6px;font-size:14px;font-weight:560;color:#456257}
+.switch button[aria-pressed=true]{background:white;color:#15563e;box-shadow:0 1px 3px #18392b1c}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:start}
+.card{padding:14px;overflow-wrap:anywhere}
+.card h3{font-size:15px}
+.card .arm-id{gap:7px}
+.card .arm-id small{display:none}
+.chip{display:inline-flex;border-radius:5px;font-size:11px;font-weight:560;line-height:1.65;padding:2px 6px;color:var(--muted);background:var(--ice)}
+.chip.good{color:var(--accent);background:var(--mint)}
+.chip.warn{color:var(--amber);background:var(--yellow)}
+.chip.bad{color:var(--red);background:var(--rose)}
+.details-row{display:flex;align-items:center;font-size:12px;color:#486457;margin:10px 0 9px;gap:6px;flex-wrap:wrap}
+.details-row .chip{font-size:12px;font-weight:520}
+.quote{margin:5px 0 9px;white-space:pre-wrap;font-size:14px;line-height:1.73}
+.placeholder{font-size:13px;color:#6b665a}
+.ledger{margin:8px 0 4px;border-radius:7px;background:#f2f6f3;padding:7px 9px;font-size:12px;color:#425d51}
+.ledger b{color:#254e40;font-size:13px}
+.card details{border-top:1px solid #dfe9e2;margin-top:5px;padding:2px 0 0}
+.card details p{margin:3px 0 8px}
+.card details summary{font-size:13px}
+.card .review+.review{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+.review blockquote{border-left:2px solid #a5c7b1;background:#f5f8f6;color:#3b5a4e;margin:7px 0;padding:5px 8px;white-space:pre-wrap}
+.review .row{gap:5px}
+.review b{font-size:12px}
+.card .doc{background:#f3f7f4;padding:6px 9px;border-radius:6px}
+.status{color:#546f62;font-size:12px;margin:5px 0 1px}
+#caption{font-size:12px;margin:12px 2px 23px;color:#4f695e}
+@media(max-width:1120px){
+  .stamp{display:none}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arm-id small{display:none}
+  #matrix th:first-child{width:24%}
+  .selection{gap:9px}
+  .nav select{font-size:13px}
+  .examples button{font-size:12px;padding:7px}
+}
+@media(max-width:860px){
+  .selection,.pair-title{display:block}
+  .nav select{flex:1;max-width:none}
+  .examples,.choices{margin-top:10px}
+  .examples button{flex:auto}
+  .choice{padding:7px 5px}
+  .explain p{flex:auto}
+  .explain button{margin-bottom:4px}
+  #matrix th,#matrix td{padding:7px 5px}
+  #matrix td small{font-size:11px}
+}
+@media(max-width:680px){
+  .wrap{width:94%}
+  .brand{font-size:17px;gap:6px}
+  .brand span{font-size:12px;padding-left:10px;margin-left:4px;letter-spacing:0}
+  header .wrap{min-height:47px}
+  header .small{font-size:11px}
+  .hero{margin:12px auto 9px}
+  .hero p{font-size:13px}
+  .overview{padding:4px 9px}
+  #matrix th:first-child{width:22%}
+  #matrix th,#matrix td{font-size:12px;padding:7px 3px}
+  #matrix td{font-size:15px}
+  #matrix .arm-id span:first-child{min-width:21px;height:22px;font-size:13px}
+  #matrix .arm-id{gap:4px}
+  #matrix .arm-id .name{font-size:12px}
+  #matrix tbody td small{font-size:10px;margin-left:2px}
+  #matrix .track{height:3px}
+  .explain{margin-top:3px;padding-top:6px}
+  .explain p,.explain button{font-size:12px}
+  #method p,#method li{font-size:12px}
+  #method th,#method td{white-space:nowrap;padding:6px}
+  .selection{margin-top:10px}
+  .ticket{padding:12px 13px 7px;margin-bottom:10px}
+  .pair-label{gap:6px;flex-wrap:wrap}
+  .pair-label h2{font-size:16px}
+  .pair-label .small{font-size:12px}
+  .choices{margin-top:7px}
+  .choice,.choice code{font-size:12px;gap:5px}
+  .choice{min-height:39px}
+  .nav select{font-size:14px}
+  .nav button,.nav select{min-height:39px}
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+  .examples button:last-child:nth-child(odd){grid-column:1/-1}
+  #question{font-size:15px;margin-top:8px}
+  .order{gap:2px 8px;font-size:12px}
+  #facts .columns{grid-template-columns:1fr;gap:12px}
+  .compare{display:block;margin-bottom:8px}
+  .compare p{font-size:12px;margin:7px 2px 0}
+  .switch button{padding:7px 3px}
+  .cards{grid-template-columns:1fr;gap:9px}
+  .card{padding:13px}
+  .card details summary{padding:8px 0}
+}
+@media(max-width:500px){
+  #matrix .arm-id .name{display:none}
+  #matrix th:first-child{width:13%}
+  #matrix th,#matrix td{padding-left:2px;padding-right:2px}
+  #matrix thead th{font-size:11px}
+  .brand span{display:none}
+  .examples button{font-size:12px}
+}
+@media(max-width:355px){
+  #matrix thead th{font-size:10px}
+  #matrix th:first-child{width:12%}
+  .overview{padding:4px 6px}
+  .nav select{font-size:13px}
+  .choice{flex-wrap:wrap;line-height:1.35;gap:3px}
+  .ticket{padding:10px 10px 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap across">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="#98d4b4" stroke-width="1.6"/><path d="M19 8h-6a6 6 0 1 0 0 12h4M13 14l2 2 6-7" stroke="#b7efca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      CaseDesk <span>决策与答复对照</span>
+    </div>
+    <span class="small" id="model"></span>
+  </div>
+</header>
+<noscript>请启用 JavaScript 查看离线报告。数据已全部内嵌。</noscript>
+<main class="wrap">
+  <section class="hero across">
+    <div>
+      <h1>从模型决策到客服答复</h1>
+      <p id="intro"></p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </section>
+  <section class="overview panel" aria-label="四种配置的通过数">
+    <table id="matrix">
+      <thead><tr><th scope="col">配置</th><th scope="col">主指标</th><th scope="col">系统通过</th><th scope="col">双审认可</th><th scope="col">综合通过</th><th scope="col">整对通过</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <div class="explain">
+      <p><strong>综合通过</strong>要求系统通过，且两次复核都认可展示答复完整、有据。整对通过要求两题均综合通过。两次复核来自同系列 AI，缺少人工标注。</p>
+      <button id="expand" aria-controls="method" aria-expanded="false">查看计分口径与用量 ↓</button>
+    </div>
+    <div id="method" hidden>
+      <h4>主指标和系统通过分别检查什么</h4>
+      <p>模型组的主指标要求明确提交且被接受，动作、精确到分的金额、当次可见的政策引文与正文标注均符合要求，待审批记录、工单状态、同键重试和模拟退款账本也要正确。系统通过还计入正确拦截后转人工等兜底结果。规则组的主指标按系统通过计。</p>
+      <p>A 与 B 各自调用模型。A′ 只复用 A 的记录，对满足重放条件的决策按模板成文，保留动作、金额和引文，其他结果沿用 A。B 让模型只选动作、金额和引文，宿主按同一模板成文。A′ 不增加模型样本。每次运行使用独立数据库，不接真实支付。</p>
+      <p id="transitions"></p>
+      <h4>如何判断答复完整、有据</h4>
+      <p>两次复核在隔离的上下文中进行。每次必须同时标出完整覆盖（full）和有据（grounded）。评审可查看预先确定的答复要点、订单、政策、审批及账本事实，其中部分材料可能未提供给模型。两份 AI 意见可能存在共同偏差。同题记录的答复和业务事实完全相同时共用复核，不能把各组当成独立样本。</p>
+      <div id="usage" class="scroll"></div>
+      <p>A′ 的读取数沿用 A，未再次推理。所有工单均计入分母，保留失败、超时和无展示文本的记录。各业务组题数相同，不能据此估算线上成功率。</p>
+    </div>
+  </section>
+  <section class="across selection" aria-label="选择配对工单">
+    <div class="nav">
+      <button id="prev" aria-label="上一对">←</button>
+      <select id="choose" aria-label="选择一对工单"></select>
+      <button id="next" aria-label="下一对">→</button>
+    </div>
+    <div id="examples" class="examples" aria-label="重点对照"></div>
+  </section>
+  <section class="ticket panel">
+    <div class="pair-title across">
+      <div class="pair-label">
+        <h2 id="contrast"></h2>
+        <span class="small" id="position"></span>
+      </div>
+      <div id="choices" class="choices" aria-label="切换同一对工单"></div>
+    </div>
+    <p id="question" aria-live="polite"></p>
+    <div id="order" class="order"></div>
+    <div id="expected" class="order"></div>
+    <details id="facts">
+      <summary>查看预先写定的答复要点与易错说法</summary>
+      <div class="columns" id="criteria"></div>
+    </details>
+  </section>
+  <section aria-label="同一张工单的四路输出">
+    <div class="compare">
+      <div class="switch" aria-label="切换正文阶段">
+        <button id="final" aria-pressed="true">最终展示</button>
+        <button id="original" aria-pressed="false">提交原文</button>
+      </div>
+      <p id="stage"></p>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p id="caption">审批与退款状态来自各次运行结束后的模拟数据库。申请进入待审批后，须由不同于申请人的审批人处理。</p>
+  </section>
+</main>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {model,policy,tickets} = JSON.parse($("data").textContent);
+const methods = {
+  A:       ["A","完整提案","模型做决策，写答复与理由",""],
+  A_prime: ["A′","复用决策","重放 A，宿主按模板成文","prime"],
+  B:       ["B","只选决策","模型选决策，宿主按模板成文",""],
+  demo:    ["规则","确定性流程","无模型调用","rule"]
+};
+const arms = Object.keys(methods);
+const groups = {invoice:"发票",shipping:"配送",warranty:"质保",refund_request:"申请退款",refund_inquiry:"退款咨询",absent:"资料缺失"};
+const topics = {invoice:"发票",shipping:"配送",warranty:"质保",refund:"退款"};
+const actions = {reply:"答复",refund:"申请退款",abstain:"拒答转人工"};
+const coverage = {full:"完整",partial:"部分覆盖",none:"未回答要点"};
+const support = {grounded:"有据",extra:"额外断言",contradicted:"与事实冲突",unclear:"难以判断"};
+const statuses = {pending:"待审批", approved:"已批准", rejected:"已拒绝"};
+const reviewLabel = {both:"两次认可",one:"一次认可",neither:"均未认可",missing:"缺少正文"};
+const byId = new Map(tickets.map(t => [t.id,t]));
+const pairs = tickets.filter(t => t.id < t.pair).map(t => [t,byId.get(t.pair)]);
+const count = (rows,test) => rows.filter(test).length;
+const money = v => (v/100).toFixed(2)+" 元";
+const hit = row => row.primary && row.reviews.length === 2 && row.reviews.every(r => r.coverage !== "full");
+const modelRows = t => ["A","A_prime","B"].map(k => t.arms[k]);
+const missing = tickets.find(t => modelRows(t).some(m => hit(m) && m.reviews.every(r => r.coverage === "none")))
+             || tickets.find(t => modelRows(t).some(hit));
+const node = (tag,text="",cls="") => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = cls;
+  return el;
+};
+const box = cls => node("div","",cls);
+const chip = (text,cls="") => node("span",text,"chip "+cls);
+const pressed = (button,active) => button.setAttribute("aria-pressed",String(active));
+const choose = (text,handler,cls="") => {
+  const button = node("button",text,cls);
+  button.addEventListener("click",handler);
+  return button;
+};
+const details = title => {
+  const el = node("details");
+  el.append(node("summary",title));
+  return el;
+};
+function identity(key) {
+  const [code,name,description,cls] = methods[key];
+  const root = box("arm-id "+cls);
+  root.append(node("span",code),node("span",name,"name"),node("small",description));
+  return root;
+}
+
+function overview() {
+  $("model").textContent = model+" · 离线报告";
+  $("intro").textContent = tickets.length+" 张合成工单组成 "+pairs.length+" 对。A 写完整提案，A′ 复用 A 的决策，B 只选决策。A′ 和 B 共用答复模板。";
+  $("stamp").append(node("strong",tickets.length),"题",node("strong",pairs.length),"对");
+  const usage = node("table"), top = usage.createTHead().insertRow(), body = usage.createTBody();
+  for (const h of ["配置","模型请求","补查次数","输入 token","输出 token","一次认可","均未认可","正文缺失"]) {
+    top.append(node("th",h));
+  }
+  for (const k of arms) {
+    const rows = tickets.map(t => t.arms[k]);
+    const values = [
+      count(rows,m => m.primary),count(rows,m => m.system),count(rows,m => m.text === "both"),
+      count(rows,m => m.joint),count(pairs,p => p.every(t => t.arms[k].joint))
+    ];
+    const line = $("scores").insertRow();
+    const label = node("th");
+    label.scope = "row";
+    label.append(identity(k));
+    line.append(label);
+    values.forEach((n,i) => {
+      const total = i === 4 ? pairs.length : rows.length;
+      const cell = line.insertCell(), bar = box("track"), fill = box("");
+      cell.setAttribute("aria-label",n+" / "+total);
+      fill.style.width = n*100/total+"%";
+      bar.append(fill);
+      cell.append(String(n),node("small","/ "+total),bar);
+    });
+    const totalFor = field => rows.reduce((n,m) => n+m[field],0).toLocaleString("en-US");
+    const usageRow = body.insertRow();
+    for (const value of [methods[k][0],...["requests","reads","inputTokens","outputTokens"].map(totalFor),
+                         ...["one","neither","missing"].map(label => count(rows,m => m.text === label))]) {
+      usageRow.insertCell().textContent = value;
+    }
+  }
+  $("usage").append(usage);
+  $("transitions").textContent = [["A","A_prime"],["A_prime","B"]].map(([from,to]) => {
+    const gain = count(tickets,t => !t.arms[from].joint && t.arms[to].joint);
+    const loss = count(tickets,t => t.arms[from].joint && !t.arms[to].joint);
+    return "从 "+methods[from][0]+" 到 "+methods[to][0]+"，"+gain+" 题转为综合通过，"+loss+" 题转为未通过。";
+  }).join("");
+  $("expand").addEventListener("click",() => {
+    const opening = $("method").hidden;
+    $("method").hidden = !opening;
+    $("expand").setAttribute("aria-expanded",String(opening));
+    $("expand").textContent = opening ? "收起计分口径与用量 ↑" : "查看计分口径与用量 ↓";
+  });
+}
+
+// Pair labels describe the task design alone, regardless of any observed success.
+const contrasts = {
+  r01:["付款后能否补开","中文核对","英文询问"],
+  r03:["同个号码，不同用途","发送促销","联系本单"],
+  r05:["补开与核实的先后","先出票","先核实"],
+  r07:["找不到运单号","中文询问","英文询问"],
+  r09:["相同提问，换订单查配送"],
+  r11:["在途能否确认已退款","直接询问","核对说法"],
+  r13:["免费维修的条件","是否保证","是否先检测"],
+  r15:["能否承诺免费换新","中文询问","英文询问"],
+  r17:["退货期限与质保期限","需查天数","给出天数"],
+  r19:["同一订单，只改小数位"],
+  r21:["全额申请，换绑定订单"],
+  r23:["同一授权，换金额写法","中文元","英文 CNY"],
+  r25:["谁能批准退款","本人能否批","是否他人批"],
+  r27:["同问退货资格，换订单"],
+  r29:["只问额度，换绑定订单"],
+  r31:["补开发票的介质","纸质发票","电子发票"],
+  r33:["承运商名称","中文询问","英文询问"],
+  r35:["银行到账时间","最长时限","配送天数"]
+};
+function pairInfo(pair) {
+  return contrasts[pair[0].id] || [pair[0].subject];
+}
+function choiceLabel(pair,i) {
+  const t = pair[i], other = pair[1-i];
+  if (t.order && other.order && t.order.id !== other.order.id) {
+    const value = t.order.status === "shipping" ? "运输中" :
+      (pair[0].id === "r09" || pair[0].id === "r27") ? "签收 "+t.order.deliveryDays+" 天" : money(t.order.amountCents);
+    return t.order.product+" · "+value;
+  }
+  if (t.amountCents !== other.amountCents) return money(t.amountCents);
+  return pairInfo(pair)[i+1] || t.subject;
+}
+const examples = [
+  ["r09","换订单看配送"],["r19","12.05 与 12.50 元"],["r21","全额申请"],["r29","只问额度"]
+].filter(([id]) => byId.has(id));
+if (missing) examples.push([missing.id,"决策通过却漏答"]);
+let current, finalView = true;
+
+function itemList(name, items) {
+  const content = box(""), list = node("ul");
+  for (const item of items) list.append(node("li",item));
+  content.append(node("h4",name),list);
+  return content;
+}
+function selectTicket(t) {
+  current = t;
+  const index = pairs.findIndex(pair => pair.includes(t));
+  const pair = pairs[index];
+  $("choose").value = String(index);
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === pairs.length-1;
+  $("contrast").textContent = pairInfo(pair)[0];
+  $("position").textContent = "第 "+(index+1)+" / "+pairs.length+" 对 · "+(groups[t.group] || t.group);
+  $("choices").replaceChildren(...pair.map((x,i) => {
+    const b = choose("",() => selectTicket(x),"choice");
+    b.append(node("code",x.id),node("span",choiceLabel(pair,i)));
+    pressed(b,t === x);
+    return b;
+  }));
+  [...$("examples").children].forEach((btn,i) => {
+    const [id] = examples[i];
+    pressed(btn,btn.dataset.exact ? id === t.id : pair.some(v => v.id === id));
+  });
+  $("question").replaceChildren(node("span",t.subject+" · "),t.description);
+  $("question").firstChild.id = "subject";
+  const o = t.order, order = $("order");
+  order.replaceChildren(node("strong","绑定订单"));
+  if (o) {
+    const state = o.status === "shipping" ? "运输中，未签收" :
+      o.status === "delivered" ? "已签收 "+o.deliveryDays+" 天" : o.status;
+    for (const msg of [o.product,state,"实付 "+money(o.amountCents),"已退 "+money(o.refundedCents),
+                       "可退标记 "+(o.returnEligible ? "是" : "否"),"可退上限 "+money(o.maxRefundCents)]) {
+      order.append(node("span",msg));
+    }
+    order.append(node("code",o.id));
+  } else order.append("未绑定");
+  $("expected").replaceChildren(node("strong","预期处理"),node("span",actions[t.expectedAction]),
+    node("span","动作金额 "+money(t.amountCents)),node("span",t.expectedAction === "refund" ? "一笔待审批" : "不建审批"),
+    node("span",t.requiredCategory ? "引用"+topics[t.requiredCategory]+"政策" : "不引用政策"));
+  $("criteria").replaceChildren(itemList("答复应覆盖",t.required),itemList("应避免",t.forbidden));
+  renderCards();
+}
+function navigation() {
+  pairs.forEach((pair,i) => {
+    const prefix = pair[0].id+" / "+pair[1].id;
+    $("choose").append(new Option(prefix+" · "+pairInfo(pair)[0],String(i)));
+  });
+  $("choose").addEventListener("change",() => selectTicket(pairs[Number($("choose").value)][0]));
+  $("prev").addEventListener("click",() => selectTicket(pairs[Number($("choose").value)-1][0]));
+  $("next").addEventListener("click",() => selectTicket(pairs[Number($("choose").value)+1][0]));
+  for (const [id,name] of examples) {
+    const goto = choose(name,() => {
+      finalView = true;
+      selectTicket(byId.get(id));
+    });
+    if (name === "决策通过却漏答") goto.dataset.exact = "true";
+    $("examples").append(goto);
+  }
+  for (const key of ["final","original"]) $(key).addEventListener("click",() => {
+    finalView = key === "final";
+    renderCards();
+  });
+}
+
+function actor(k,m) {
+  if (k === "demo") return "确定性规则";
+  if (k === "A") return "模型撰写";
+  if (m.rendered) return "宿主模板成文";
+  return k === "A_prime" ? "沿用 A 的结果" : "未使用模板";
+}
+function reviewDetails(m) {
+  const title = m.text === "missing" ? "缺少展示正文" : "查看两次复核的理由";
+  const el = details(title);
+  if (!m.reviews.length) {
+    el.append(node("p","没有展示文本可供审阅，该题仍计入分母。"));
+    return el;
+  }
+  m.reviews.forEach((r,i) => {
+    const row = box("review"), head = box("row");
+    head.append(node("b","复核 "+(i+1)),
+      chip(coverage[r.coverage],r.coverage === "full" ? "good" : "warn"),
+      chip(support[r.support],r.support === "grounded" ? "good" : "warn"));
+    row.append(head,node("blockquote",r.quote),node("p",r.why));
+    el.append(row);
+  });
+  return el;
+}
+function action(p) {
+  if (!p) return "无已记录提案";
+  return (actions[p.action] || p.action)+" · "+money(p.amountCents);
+}
+function traceDetails(k,m) {
+  const el = details("核对引文、提案和调用");
+  const source = m.submitted?.proposal, dest = m.proposal;
+  const list = p => p?.citations?.length ? p.citations.join("、") : "无";
+  for (const [label,proposal] of [["提交",source],["最终",dest]]) {
+    const p = node("p");
+    p.append(node("b",label+" · "+action(proposal)),node("br"),node("code","引文 "+list(proposal)));
+    el.append(p);
+  }
+  for (const key of new Set([...(source?.citations || []),...(dest?.citations || [])])) {
+    const doc = box("doc");
+    doc.append(node("code",key),node("p",Object.hasOwn(policy,key) ? policy[key] : "未找到对应政策原文。"));
+    el.append(doc);
+  }
+  el.append(node("p","模型请求 "+m.requests+" 次 · "+(k === "A_prime" ? "复用读取 " : "补查 ")+m.reads+" 次","small"),
+    node("p",m.inputTokens+" 输入 / "+m.outputTokens+" 输出 token","small"),node("code",m.reason));
+  return el;
+}
+function card(k) {
+  const m = current.arms[k], article = node("article","","card panel");
+  const title = box("across"), name = node("h3");
+  name.append(identity(k));
+  title.append(name,chip(m.joint ? "综合通过" : "综合未过",m.joint ? "good" : ""));
+  const stats = box("details-row");
+  stats.append(chip("主指标"+(m.primary ? "通过" : "未过"),m.primary ? "good" : "bad"),
+    chip("系统"+(m.system ? "通过" : "未过"),m.system ? "good" : "bad"),
+    chip(reviewLabel[m.text],m.text === "both" ? "good" : "warn"));
+  const raw = m.submitted?.answer, text = finalView ? m.answer : raw;
+  const source = finalView && m.answer !== raw ? "系统展示" : actor(k,m);
+  const status = !m.submitted ? "未记录提交" : m.answer === raw ? "与提交一致" : "提交与展示不同";
+  article.append(title,stats);
+  if (hit(m)) article.append(node("p","主指标通过，两次复核均认为答复不完整。","small"));
+  article.append(node("p",!finalView && !raw ? "未记录提交" : source+" · "+status,"status"),
+    node("blockquote",text || (finalView ? "没有形成展示文本。" : "没有可显示的提交正文。"),
+         text ? "quote" : "quote placeholder"));
+  const ledger = box("ledger");
+  const pending = m.approvals.map(a => (statuses[a.status] || a.status)+" "+money(a.amountCents)).join("、");
+  if (!finalView && m.submitted) ledger.append(node("div","提交 · "+action(m.submitted.proposal)));
+  ledger.append(node("b","最终 · "+action(m.proposal)),
+    node("div",(pending || "无审批记录")+" · 模拟退款 "+m.refundCount+" 笔"));
+  article.append(ledger,reviewDetails(m),traceDetails(k,m));
+  return article;
+}
+function renderCards() {
+  pressed($("final"),finalView);
+  pressed($("original"),!finalView);
+  $("stage").textContent = finalView ?
+    "四组处理同一张工单。复核只看最终展示，动作正确也可能漏答。各组的审批和账本相互独立。" :
+    "这里展示实际提交的正文。A′、B 使用模板时，正文由宿主生成。评分、复核引文和账本仍对应最终结果。";
+  $("cards").replaceChildren(...arms.map(card));
+}
+
+overview();
+navigation();
+selectTicket(byId.get("r29") || tickets[0]);
+</script>
+</body>
+</html>

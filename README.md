@@ -11,7 +11,7 @@ A support-agent workbench with bounded tool use, versioned evidence and human-ap
 
 默认离线运行，无需模型 Key。也可接入支持工具调用的 Chat Completions 模型。项目使用合成客户与订单，退款不接真实支付。
 
-[快速启动](#快速启动) · [10 分钟演示](docs/十分钟演示.md) · [故障恢复与退款校验](docs/故障恢复与退款校验.md) · [本地模型与审批对照](backend/local_eval/README.md) · [架构](docs/架构与验收.md) · [验证记录](docs/验收记录.md)
+[快速启动](#快速启动) · [10 分钟演示](docs/十分钟演示.md) · [故障恢复与退款校验](docs/故障恢复与退款校验.md) · [本地模型与审批对照](backend/local_eval/README.md) · [决策与答复](backend/decision_review/README.md) · [架构](docs/架构与验收.md) · [验证记录](docs/验收记录.md)
 
 ## 审批提交后超时，怎样知道发生了什么？
 
@@ -49,6 +49,31 @@ A support-agent workbench with bounded tool use, versioned evidence and human-ap
 ```
 
 用浏览器打开 `runs/model.html`。先看 c02 多加的发票手续，再看 c10 补查到的质保政策，最后检查 c17 两份相同金额的提案为何只有一份进入待审。
+
+## 引文格式对了，客户拿到答案了吗？
+
+一位客户问“实际最多能申请多少？”耳机订单最多 299 元，换成音箱只有 159 元。两次答复都引用了 500 元的单笔政策上限，引用和动作都合规，却都没回答客户这单的金额。两次都只是咨询，不应建立审批。
+
+用同一台机器上的 Qwen3-14B 和另外 36 张合成工单测试。原接口要求模型同时写决定和答复。A′ 保留 A 的全部读取、动作、金额和引文，只让宿主给合格的末次提交生成正文与理由。B 让模型重新推理，只提交动作、金额和引文。三种模型条件的主判据均要求正确决定被系统实际接受。规则只看系统结果。
+
+| 处理方式 | 主动决策通过 | 系统通过，含兜底 | 系统和答复都通过 | 两题均通过的对数 |
+|---|---:|---:|---:|---:|
+| A 原接口 | 11/36 | 15/36 | 5/36 | 1/18 |
+| A′ 原轨迹重放 | 22/36 | 23/36 | 16/36 | 7/18 |
+| B 三字段接口 | 24/36 | 26/36 | 18/36 | 8/18 |
+| 确定性规则 | — | 22/36 | 17/36 | 6/18 |
+
+A 到 B 多通过的 13 张决策中，有 11 张仅靠重写末次文案就可以复现。服务端接受但决策未通过的提案也从 3/14 增至 8/32。B 的 26 次系统通过中，6 次没有把政策落实到本单，2 次只显示协议错误。答复由两次隔离上下文的同系列 AI 盲审，双双认定答全且有据才计入。结果用于诊断，不能替代人工验收。
+
+[查看实验与原始提案](backend/decision_eval/README.md) · [逐题答复和分歧](backend/decision_review/README.md) · [下载完整离线对照页](docs/decisions.html?raw=1)
+
+浏览器打开下载的 HTML 即可切换 18 对工单。B 为独立的离线实验接口，工作台原有线上调用方式没有变。
+
+### 把查单结果放回工作台
+
+下图重放了 r30。客服可以同时看到原答复中的 500 元政策上限和工具返回的 159 元本单上限，点“查看查单记录”定位来源。对原来漏答的六张工单逐条回放，卡片都能显示订单事实。它只供人工核对，切到历史运行或证据失配时隐藏。原实验的答复、提案、审批和分数均未改动。[查看六张工单、展示条件和复现命令](docs/查单事实.md)。
+
+![订单实付159元，本单可申请上限与通用500元限制不同](docs/images/order-facts.png)
 
 ## 一张工单如何被处理
 
@@ -156,15 +181,18 @@ bash scripts/dev.sh
 
 ## 验证与证据
 
-本地已通过 **235 项核心后端测试、14 项浏览器测试、12/12 条原有离线场景**。13 条故障场景和定向退款回归已纳入后端测试，不能重复相加。容器和远程验收以 [对应提交的 CI](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml) 为准。详见 [验收记录](docs/验收记录.md)。
+本地已通过 **291 项后端测试（含 235 项核心测试）、18 项前端流程与选择器测试、12/12 条原有离线场景**。13 条故障场景和定向退款回归已纳入后端测试，不能重复相加。容器和远程验收以 [对应提交的 CI](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml) 为准。详见 [验收记录](docs/验收记录.md)。
 
 完成依赖安装后，从仓库根目录执行：
 
 ```bash
 # 后端契约、权限、工具协议、版本冲突和事务回归
-(cd backend && ../.venv/bin/python -m pytest -q tests)
+(cd backend && ../.venv/bin/python -m pytest -q)
 # 用保存的模型输出重放本地工具循环，核对两份盲审记录与分组计数
 (cd backend && ../.venv/bin/python -m local_eval.run verify && ../.venv/bin/python -m local_eval.claims.verify)
+# 在新工单上重放 144 次业务执行，核验匿名复核结果与离线页
+(cd backend && ../.venv/bin/python -m decision_eval.run verify && ../.venv/bin/python -m decision_review.verify)
+(cd backend && ../.venv/bin/python -m decision_review.export --output ../runs/decisions.html)
 # 观察校验后进程退出，随后运行同一驱动的旧版与当前版对照
 .venv/bin/python backend/evaluate_recovery.py --case guard_saved
 .venv/bin/python scripts/compare_handoffs.py --output runs/comparison
@@ -172,6 +200,8 @@ bash scripts/dev.sh
 (cd backend && ../.venv/bin/python evaluate.py)
 # 前端格式、类型检查与生产构建
 (cd frontend && npm run format:check && npm run build)
+# 把六份原始模型输出经后端重新跑到前端选择器，需 Node 22.18+
+.venv/bin/python frontend/scripts/replay-order-facts.py
 # 浏览器业务闭环，使用单独测试端口和临时数据库
 (cd frontend && npx playwright install chromium && npm run test:e2e)
 ```

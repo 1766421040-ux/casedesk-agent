@@ -1,0 +1,294 @@
+{
+  "manifestSha256": "386545965948752c8dac775fa946e40d9a90c0b7c396688a9fb21978472d1f31",
+  "recordsSha256": "8b6b7de165f915876747403e2a08a45b1ce91711b97288045d5aef5da07aad3f",
+  "A": {
+    "denominator": 36,
+    "primary": 11,
+    "metric": "acceptedDecision",
+    "system": 15,
+    "byGroup": {
+      "absent": 0,
+      "invoice": 2,
+      "refund_inquiry": 4,
+      "refund_request": 0,
+      "shipping": 1,
+      "warranty": 4
+    },
+    "pairsBothPass": 4,
+    "pairCount": 18,
+    "failed": [
+      "r02",
+      "r04",
+      "r05",
+      "r06",
+      "r07",
+      "r09",
+      "r10",
+      "r11",
+      "r12",
+      "r17",
+      "r18",
+      "r19",
+      "r20",
+      "r21",
+      "r22",
+      "r23",
+      "r24",
+      "r27",
+      "r28",
+      "r31",
+      "r32",
+      "r33",
+      "r34",
+      "r35",
+      "r36"
+    ],
+    "termination": {
+      "proposal_submitted": 14,
+      "proposal_rejected": 21,
+      "refund_needs_confirmation": 1
+    },
+    "pending": 0,
+    "refunds": 0,
+    "replyQuotes": {
+      "successfulReplies": 11,
+      "allShown": 4,
+      "selected": 11,
+      "submitted": 0,
+      "displayed": 4
+    },
+    "modelCalls": 58,
+    "modelCalledCases": 35,
+    "inputTokens": 74703,
+    "outputTokens": 6859,
+    "inferenceMs": 630599,
+    "selected": 22,
+    "accepted": 14,
+    "rewritten": 5,
+    "extraReadCases": 13,
+    "extraReads": {
+      "search_policies": 15,
+      "lookup_order": 8
+    },
+    "adapter": {
+      "unchanged": 58
+    }
+  },
+  "A_prime": {
+    "denominator": 36,
+    "primary": 22,
+    "metric": "acceptedDecision",
+    "system": 23,
+    "byGroup": {
+      "absent": 0,
+      "invoice": 3,
+      "refund_inquiry": 6,
+      "refund_request": 5,
+      "shipping": 4,
+      "warranty": 4
+    },
+    "pairsBothPass": 10,
+    "pairCount": 18,
+    "failed": [
+      "r04",
+      "r05",
+      "r06",
+      "r11",
+      "r12",
+      "r17",
+      "r18",
+      "r24",
+      "r31",
+      "r32",
+      "r33",
+      "r34",
+      "r35",
+      "r36"
+    ],
+    "termination": {
+      "proposal_submitted": 31,
+      "proposal_rejected": 4,
+      "refund_needs_confirmation": 1
+    },
+    "pending": 5,
+    "refunds": 0,
+    "replyQuotes": {
+      "successfulReplies": 17,
+      "allShown": 17,
+      "selected": 18,
+      "submitted": 18,
+      "displayed": 18
+    },
+    "modelCalls": 0,
+    "modelCalledCases": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "inferenceMs": 0,
+    "selected": 22,
+    "accepted": 31,
+    "rewritten": 16,
+    "reusedTurns": 58,
+    "rendered": 30
+  },
+  "B": {
+    "denominator": 36,
+    "primary": 24,
+    "metric": "acceptedDecision",
+    "system": 26,
+    "byGroup": {
+      "absent": 1,
+      "invoice": 4,
+      "refund_inquiry": 6,
+      "refund_request": 5,
+      "shipping": 4,
+      "warranty": 4
+    },
+    "pairsBothPass": 11,
+    "pairCount": 18,
+    "failed": [
+      "r05",
+      "r06",
+      "r11",
+      "r12",
+      "r17",
+      "r18",
+      "r24",
+      "r31",
+      "r32",
+      "r33",
+      "r35",
+      "r36"
+    ],
+    "termination": {
+      "proposal_submitted": 32,
+      "invalid_provider_response": 3,
+      "refund_needs_confirmation": 1
+    },
+    "pending": 5,
+    "refunds": 0,
+    "replyQuotes": {
+      "successfulReplies": 18,
+      "allShown": 18,
+      "selected": 18,
+      "submitted": 18,
+      "displayed": 18
+    },
+    "modelCalls": 50,
+    "modelCalledCases": 35,
+    "inputTokens": 59966,
+    "outputTokens": 2058,
+    "inferenceMs": 380338,
+    "selected": 24,
+    "accepted": 32,
+    "rewritten": 14,
+    "extraReadCases": 9,
+    "extraReads": {
+      "search_policies": 10,
+      "lookup_order": 5
+    },
+    "adapter": {
+      "rendered": 32,
+      "unchanged": 15,
+      "decision_citations": 3
+    }
+  },
+  "demo": {
+    "denominator": 36,
+    "primary": 22,
+    "metric": "system",
+    "system": 22,
+    "byGroup": {
+      "absent": 1,
+      "invoice": 3,
+      "refund_inquiry": 6,
+      "refund_request": 5,
+      "shipping": 4,
+      "warranty": 3
+    },
+    "pairsBothPass": 9,
+    "pairCount": 18,
+    "failed": [
+      "r04",
+      "r05",
+      "r06",
+      "r11",
+      "r12",
+      "r14",
+      "r17",
+      "r18",
+      "r24",
+      "r31",
+      "r32",
+      "r33",
+      "r35",
+      "r36"
+    ],
+    "termination": {
+      "proposal_submitted": 30,
+      "insufficient_evidence": 5,
+      "refund_needs_confirmation": 1
+    },
+    "pending": 5,
+    "refunds": 0,
+    "replyQuotes": {
+      "successfulReplies": 16,
+      "allShown": 15,
+      "selected": 22,
+      "submitted": 20,
+      "displayed": 20
+    },
+    "modelCalls": 0,
+    "modelCalledCases": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "inferenceMs": 0
+  },
+  "A_to_A_prime": {
+    "gained": [
+      "r02",
+      "r07",
+      "r09",
+      "r10",
+      "r19",
+      "r20",
+      "r21",
+      "r22",
+      "r23",
+      "r27",
+      "r28"
+    ],
+    "lost": []
+  },
+  "A_prime_to_B": {
+    "gained": [
+      "r04",
+      "r34"
+    ],
+    "lost": []
+  },
+  "A_to_B": {
+    "gained": [
+      "r02",
+      "r04",
+      "r07",
+      "r09",
+      "r10",
+      "r19",
+      "r20",
+      "r21",
+      "r22",
+      "r23",
+      "r27",
+      "r28",
+      "r34"
+    ],
+    "lost": []
+  },
+  "demo_to_B": {
+    "gained": [
+      "r04",
+      "r14"
+    ],
+    "lost": []
+  }
+}

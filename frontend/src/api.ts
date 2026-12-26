@@ -20,6 +20,7 @@ export type Ticket = {
 };
 export type Evidence = {
   documentId: string;
+  category: string;
   title: string;
   version: number;
   chunkId: string;
@@ -68,7 +69,7 @@ export type Run = {
     tokenUsage: Record<string, number> | null;
   };
   approvalId?: string | null;
-  error?: { code: string; message: string; type?: string };
+  error?: { code: string; message: string; type?: string } | null;
 };
 export type Approval = {
   id: string;
@@ -95,6 +96,8 @@ export type Audit = {
 };
 export type Knowledge = {
   id: string;
+  category: string;
+  chunks: { id: string; text: string; version: number }[];
   title: string;
   version: number;
   body: string;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
@@ -11,7 +11,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import type { Order } from "../api";
+import type { Knowledge, Order, Ticket } from "../api";
+import { orderFacts } from "../lib/orderFacts";
+import { OrderFactsCard } from "./OrderFacts";
 import { TicketActions } from "./TicketActions";
 import type { TicketDetailData } from "../types";
 import { date, money } from "../lib/format";
@@ -47,6 +49,8 @@ const terminationLabels: Record<string, string> = {
 
 export function TicketDetail({
   detail,
+  visibleTicket,
+  knowledge,
   token,
   orders,
   onChanged,
@@ -57,6 +61,8 @@ export function TicketDetail({
   onApproval,
 }: {
   detail: TicketDetailData;
+  visibleTicket?: Ticket;
+  knowledge: Knowledge[];
   token: string;
   orders: Order[];
   onChanged: () => Promise<void>;
@@ -68,6 +74,7 @@ export function TicketDetail({
 }) {
   const [tab, setTab] = useState("answer");
   const [runId, setRunId] = useState("");
+  const source = useRef<{ run: string; call: string } | null>(null);
   const t = detail.ticket;
   const run =
     detail.runs.find((r) => r.id === runId) ||
@@ -84,6 +91,14 @@ export function TicketDetail({
         h.action === "ticket.updated" &&
         h.ticketVersion > (run.ticketVersion ?? 0),
     );
+  const facts =
+    run &&
+    !inputChanged &&
+    !running &&
+    !activeRun &&
+    !detail.approvals.some((approval) => approval.status === "pending")
+      ? orderFacts(t, visibleTicket, run, knowledge)
+      : undefined;
   return (
     <>
       <div className="detail-heading">
@@ -280,6 +295,15 @@ export function TicketDetail({
                       run.error?.message ||
                       "本次运行未生成方案。"}
                 </p>
+                {facts && (
+                  <OrderFactsCard
+                    facts={facts}
+                    onSource={() => {
+                      source.current = { run: run.id, call: facts.callId };
+                      setTab("tools");
+                    }}
+                  />
+                )}
                 {run.proposal && (
                   <div className={`proposal-card ${run.proposal.action}`}>
                     <span className="eyebrow">PROPOSED ACTION</span>
@@ -345,7 +369,19 @@ export function TicketDetail({
                 {run.toolCalls?.length ? (
                   run.toolCalls.map((call, index) => (
                     <details key={`${call.id}:${index}`}>
-                      <summary>
+                      <summary
+                        ref={(element) => {
+                          if (
+                            element &&
+                            source.current?.run === run.id &&
+                            source.current.call === call.id
+                          ) {
+                            source.current = null;
+                            element.focus({ preventScroll: true });
+                            element.scrollIntoView({ block: "center" });
+                          }
+                        }}
+                      >
                         <code>{call.name}</code>
                         <span>
                           {call.source === "model"

@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "orderId": "AURORA-1001",
+  "amountCents": 5550,
+  "cases": [
+    {
+      "pause": "before_commit",
+      "lookup": false,
+      "unique": false,
+      "lookupHit": null,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550,
+          5550
+        ]
+      },
+      "matched": false
+    },
+    {
+      "pause": "before_commit",
+      "lookup": false,
+      "unique": true,
+      "lookupHit": null,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "matched": true
+    },
+    {
+      "pause": "before_commit",
+      "lookup": true,
+      "unique": false,
+      "lookupHit": false,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550,
+          5550
+        ]
+      },
+      "matched": false
+    },
+    {
+      "pause": "before_commit",
+      "lookup": true,
+      "unique": true,
+      "lookupHit": false,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "matched": true
+    },
+    {
+      "pause": "after_commit",
+      "lookup": false,
+      "unique": false,
+      "lookupHit": null,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 2,
+        "merchantCents": [
+          5550,
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 2,
+        "merchantCents": [
+          5550,
+          5550
+        ]
+      },
+      "matched": false
+    },
+    {
+      "pause": "after_commit",
+      "lookup": false,
+      "unique": true,
+      "lookupHit": null,
+      "posts": 2,
+      "takeover": "posted",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "matched": true
+    },
+    {
+      "pause": "after_commit",
+      "lookup": true,
+      "unique": false,
+      "lookupHit": true,
+      "posts": 1,
+      "takeover": "recovered",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "matched": true
+    },
+    {
+      "pause": "after_commit",
+      "lookup": true,
+      "unique": true,
+      "lookupHit": true,
+      "posts": 1,
+      "takeover": "recovered",
+      "late": "stale",
+      "pending": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "middle": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "final": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "matched": true
+    }
+  ]
+}

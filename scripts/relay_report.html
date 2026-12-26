@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseDesk · 退款回执丢失的那一刻</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#142f45;--muted:#53697c;--line:#d7e0e8;--blue:#2055a9;--sea:#00725d;--red:#ad421f;--soft:#eef4fb;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--navy);background:#f4f6f9;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;min-width:0}body,p,h1,h2,h3{margin:0;overflow-wrap:anywhere}
+.wrap{max-width:1152px;margin:auto;padding:0 24px}
+.bar{background:white;border-bottom:1px solid var(--line)}.line,.flex,.choose,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.line,.flex{justify-content:space-between}.line{min-height:60px}.logo{display:flex;gap:13px;align-items:center;font-size:17px;font-weight:750;letter-spacing:-.3px}.logo span{font-size:14px;border-left:1px solid var(--line);padding-left:14px;letter-spacing:0;color:var(--muted)}
+small,p,footer,.sub{color:var(--muted)}.sub,small,footer{font-size:13px}
+a{color:var(--blue);text-underline-offset:4px}code{font:13px/1.4 ui-monospace,monospace}
+.intro{padding:25px 0 17px}.tag{font-size:13px;letter-spacing:1.3px;color:var(--blue);font-weight:700}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.45;letter-spacing:-.4px;margin:5px 0 8px}
+h2{font-size:20px;line-height:1.5}h3{font-size:16px}
+section{background:#fff;border-radius:14px;border:1px solid var(--line);padding:20px 23px;margin-bottom:16px}
+button,select{color:var(--navy);border-radius:8px;border:1px solid #aebfcd;padding:8px 12px;background:white;cursor:pointer;min-height:38px;max-width:100%}
+button,select{font-size:14px;line-height:1.4;font-family:inherit;font-weight:580}
+button:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2776da;outline-offset:3px}
+.group{display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);padding:4px;border-radius:10px}
+.group button{background:transparent;border-color:transparent;min-height:31px;padding:4px 12px}
+.group button[aria-pressed=true]{background:white;color:var(--blue);border-color:#c2d4eb;box-shadow:0 2px 3px #1639520a}
+.choose{padding:13px 0 16px}.choose .tabs{flex:1 1 auto}
+label{color:var(--muted);font-size:13px;font-weight:630;display:grid;gap:4px}
+.three,.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{position:relative;border:1px solid var(--line);border-radius:11px;padding:16px;background:#fff}
+.card.winner{background:#f1faf7;border-color:#a4d3c4}
+.total{display:block;letter-spacing:-.7px;font-size:28px;font-weight:740;margin:6px 0 0}
+.caption{display:block;font-size:13px;color:var(--muted)}
+.rule{margin:12px 0 9px;border-top:1px solid var(--line)}
+.fact{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:14px}.fact span{color:var(--muted)}.fact strong{text-align:right;font-weight:650}
+.badge{display:inline-block;border-radius:6px;background:#edf1f6;color:#3f596d;font-size:12px;font-weight:700;padding:3px 8px}
+.good{color:var(--sea)}.bad{color:var(--red)}.badge.good{background:#d9f2e8}.badge.bad{background:#fff0e8}
+.note{background:var(--soft);border-radius:7px;border-left:3px solid var(--blue);margin:14px 0 9px;padding:11px 14px;font-size:14px}
+.intro p{max-width:980px}.ex{padding:7px 0 4px}
+.controls{display:grid;grid-template-columns:minmax(220px,1.6fr) 1fr 1fr;align-items:end;gap:13px;margin:13px 0}
+.controls button{width:100%;text-align:left}.controls b{float:right}
+.flow{gap:12px}.flow .step{padding:13px 16px;border-left:2px solid #acc3df;background:#f3f7fb;border-radius:6px}
+.step b{display:block;font-size:14px}.step strong{font-size:21px;display:block;padding:4px 0 2px}
+table{width:100%;border-spacing:0;font-size:14px;text-align:right;margin:8px 0}
+td,th{padding:8px 7px;border-bottom:1px solid var(--line)}
+th{background:#f1f5fa;font-size:13px;font-weight:640;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr.current{background:#edf6ff}
+td button{color:var(--blue);border:0;font-weight:630;min-height:25px;text-decoration:underline;text-underline-offset:3px;padding:0;background:transparent;text-align:left}
+details{margin-top:14px}summary{font-weight:650;cursor:pointer;color:var(--blue);font-size:14px}details p{padding:8px 0 2px;font-size:14px}
+footer{padding:0 0 24px}.intro small{display:block;padding-top:8px}
+@media(max-width:830px){.wrap{padding:0 16px}section{padding:17px}.three{gap:8px}.card{padding:12px}.card .flex{gap:5px}.line{padding:11px 0}.controls{gap:8px}.fact{font-size:13px}.total{font-size:24px}.flow .step{padding:12px}th,td{padding:7px 5px}}
+@media(max-width:700px){.three,.flow,.controls{grid-template-columns:1fr}.card .total{font-size:24px}.flow{gap:7px}.step strong{font-size:18px}.controls label{gap:3px}.tabs{gap:6px}.tabs button{flex:auto;padding:7px}.logo{font-size:16px;gap:10px}.intro{padding:16px 0}.bar .wrap{gap:2px}.intro p,body{font-size:14px}.rule{margin:9px 0 6px}.caption,.sub{font-size:13px}.fact{padding:1px 0}.line .sub{font-size:12px}h2{font-size:18px}.choose{gap:10px}th,td{font-size:13px;padding:7px 4px}.wrap{padding:0 11px}section{padding:13px}.narrow-hide{display:none}td button{font-size:13px}.group button{flex:1 1 auto}h3{font-size:15px}.note{padding:10px 12px}.line{padding:8px 11px}#all td:not(:first-child){white-space:nowrap}#interrupted table th{font-size:12px}#interrupted table th:not(:first-child){white-space:nowrap}#interrupted table td,#interrupted table th{padding:7px 2px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="line wrap"><div class="logo">CaseDesk <span>审批后的对账</span></div><div class="sub">两套 SQLite　·　合成工单　·　无实际支付</div></div></div>
+<main class="wrap">
+<div class="intro">
+<div class="tag">故障复现　/　18 次退出，8 次并发对照</div>
+<h1>本地有了回执，商家就只记了一笔吗？</h1>
+<p>主管只批准了一次。商家已经记账，发送进程却在回执写入源库前退出。换一种恢复方式，检查重启后两边各有几笔。以下数字来自本机实验记录。</p>
+</div>
+<section id="interrupted">
+<div class="flex"><h2>01　在哪一步中断？</h2><label>合成订单<select id="order" aria-label="选择合成订单"></select></label></div>
+<div class="choose"><div class="tabs" id="points" role="group" aria-label="中断位置">
+<button data-stage="after_approval">审批提交后</button><button data-stage="before_send">投递前</button><button data-stage="after_merchant">商家写入后</button>
+</div>
+<div class="group" id="phase" role="group" aria-label="查看阶段"><button data-stage="before">刚中断</button><button data-stage="after">恢复后</button></div></div>
+<div class="three" id="cards" aria-live="polite"></div>
+<div class="note" id="finding"></div>
+<p class="sub">每张卡都记录了一次独立的子进程退出实验。审批、源账本和持久任务可在同一个源库事务内提交，商家镜像单独提交。没有持久任务的对照只核对实际账本，没有可供恢复的任务状态。</p>
+<details><summary>查看全部 18 次实验</summary><p>表内按恢复后的终态统计。回执列只计本地保存了商家流水号的次数。核对两库时，还要比较租户、退款、审批、订单、金额和笔数。</p>
+<table><thead><tr><th>投递方式</th><th>漏送</th><th>重复</th><th>有回执</th><th>两库一致</th></tr></thead><tbody id="all"></tbody></table></details>
+</section>
+<section id="overlap">
+<h2>02　第一位执行者还在发送，第二位已经接手</h2>
+<p class="ex">两位执行者分别运行在独立进程中。A 进入发送步骤后暂停。逻辑时钟到 30 秒，租约到期，B 接手。B 完成后再让 A 继续。切换两个条件，比较同一次退款留下了几条商家记录。</p>
+<div class="controls">
+<label>A 停在哪一步<select id="pause"><option value="before_commit">商家尚未写入</option><option value="after_commit">商家已写入，回执未返回</option></select></label>
+<label>接手时按退款编号查询<button id="lookup" aria-pressed="true">发送前回查 <b>开</b></button></label>
+<label>同一租户的退款编号只能写一次<button id="unique" aria-pressed="false">商家唯一约束 <b>关</b></button></label>
+</div>
+<div class="flow" id="flow" aria-live="polite"></div>
+<div class="note" id="reason"></div>
+<div class="flex"><h3>同一停顿位置，四组做法</h3><small>点首列切换</small></div>
+<table><thead><tr><th>回查 / 唯一约束</th><th class="narrow-hide">回查结果</th><th>发送次数</th><th>商家笔数</th><th>账本</th></tr></thead><tbody id="grid"></tbody></table>
+<p class="sub">八次并发实验均使用同一张 55.50 元的合成工单配置。B 的回执在源库生效，A 的晚回执均被拒收。回查可以减少重复发送。在商家库的同一事务中按业务键去重，两次并发请求也只留下了一笔。</p>
+<details><summary>如何复现这些结果</summary><p>安装后端依赖后在仓库的 backend 目录分别运行 <code>python -m relay --verify</code> 和 <code>python -m relay_races</code>。实验只创建临时数据库。A 的停顿由进程间事件控制，不依赖恰好发生的调度顺序。时间来自测试时钟。这些结果以模拟商家的接口约定为前提，未覆盖跨地区网络、密钥轮换或真实支付通道。</p></details>
+</section>
+<footer>本页只读取已保存的观察值，切换选项不会发起审批或重新投递。商家记录是第二套模拟数据库中的对账副本。</footer>
+</main>
+<script id="evidence" type="application/json">__RELAY_OBSERVATIONS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const [main,race]=JSON.parse($("evidence").textContent);
+const money=v=>"¥"+(v/100).toFixed(2), yn=v=>v?"开":"关";
+const names={direct:"提交后直接发送",retry:"发件箱重试",reconcile:"发件箱 + 回查去重"};
+const states={none:"未建任务",ready:"等待领取",leased:"已领取",delivered:"已确认",conflict:"待人工复核"};
+const actions={none:"无任务可恢复",posted:"再次派发并确认",recovered:"查到原记录"};
+let point="after_merchant", phase="after", lookup=true, unique=false;
+const elem=(tag,text,cls="")=>{const node=document.createElement(tag);node.textContent=text;node.className=cls;return node};
+function press(box,v){for(const b of $(box).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.stage===v))}
+function fact(node,key,value){
+ const row=elem("div","","fact");row.append(elem("span",key),elem("strong",value));node.append(row)
+}
+function render(){
+ press("points",point);press("phase",phase);
+ $("cards").replaceChildren();
+ for(const [mode,name] of Object.entries(names)){
+   const c=main.cases.find(c=>c.orderId===$("order").value && c.fault===point && c.mode===mode);
+   const snap=c[phase],amounts=snap.merchantCents,n=amounts.length;
+   const card=elem("article","","card"+(mode==="reconcile"&&phase==="after"?" winner":""));
+   const heading=elem("div","","flex");
+   const label=phase==="before"?["进程已退出",""]:n>1?["重复记账","bad"]:!n?["漏送","bad"]:snap.receipt?["已核对","good"]:["无本地回执",""];
+   heading.append(elem("h3",name),elem("span",label[0],"badge "+label[1]));
+   const total=amounts.reduce((a,b)=>a+b,0);
+   card.append(heading,elem("strong",money(total),"total"+(n>1?" bad":"")),elem("span","商家镜像合计 · "+n+" 笔","caption"),elem("div","","rule"));
+   fact(card,"源账本",money(snap.sourceCents[0])+" × 1");
+   fact(card,"商家明细",amounts.map(money).join(" + ")||"尚无记录");
+   fact(card,"持久任务",states[snap.state]+(snap.generation?" · 第 "+snap.generation+" 代":""));
+   fact(card,"本地回执",snap.receipt?"商家流水 #"+snap.receipt:"无");
+   fact(card,"恢复动作",phase==="before"?"尚未恢复":c.recovery==="posted"&&point!=="after_merchant"?"投递并确认":actions[c.recovery]);
+   $("cards").append(card);
+ }
+ $("finding").textContent=phase==="before"?({
+  after_approval:"主管批准和源账本都已经提交。装了发件箱的两个方案同时留下了待办任务。此时还没有发送。",
+  before_send:"发送进程已经拿到任务，却还没把事件交给商家。到期后，另一位执行者可以接手。",
+  after_merchant:"商家已经提交一条记录，本地都没有拿到回执。看不到回执，不能据此判定商家没收到。"
+ }[point]):point==="after_merchant"?"只重试的方案拿到了第 2 号回执，两笔记录却对应同一次审批。先查商家可以找回原来的第 1 号回执。":"审批已经完成。缺少持久任务的方案重启后漏送了这笔记录。两种发件箱方案都找到了待办事项。";
+}
+function hit(c){return c.lookupHit===null?"未回查":c.lookupHit?"已有记录":"查无记录"}
+function step(title,stat,text,bad=false){
+ const block=elem("div","","step");
+ block.append(elem("b",title),elem("strong",stat,bad?"bad":""),elem("small",text));$("flow").append(block)
+}
+function overlap(){
+ const group=race.cases.filter(x=>x.pause===$("pause").value);
+ const c=group.find(x=>x.lookup===lookup && x.unique===unique);
+ for(const [id,v]of [["lookup",lookup],["unique",unique]]){
+   $(id).setAttribute("aria-pressed",String(v));$(id).querySelector("b").textContent=yn(v)
+ }
+ $("flow").replaceChildren();
+ step("A　停在发送过程中","商家 "+c.pending.merchantCents.length+" 笔","第一代租约 · 等待回执");
+ step("B　接手并提交回执","商家 "+c.middle.merchantCents.length+" 笔",hit(c)+" · "+(c.takeover==="recovered"?"取回原回执":"发出请求"));
+ step("A　继续执行","商家 "+c.final.merchantCents.length+" 笔","晚回执作废 · 共发送 "+c.posts+" 次",!c.matched);
+ $("reason").textContent=c.lookupHit?"A 的写入已经生效。B 查到了原记录，省下一次发送。":(c.lookup?"B 查时还没有记录。":"B 没有先查原记录。")+(c.unique?"两次请求的业务键相同，商家只留一笔。":"两个请求都被写入。即使源库拒收了 A 的晚回执，也无法撤销商家的第二笔记录。");
+ $("grid").replaceChildren();
+ for(const row of group){
+   const tr=elem("tr","",row===c?"current":"");
+   const first=elem("td",""), b=elem("button",yn(row.lookup)+" / "+yn(row.unique));
+   b.setAttribute("aria-label","回查"+yn(row.lookup)+"，唯一约束"+yn(row.unique));
+   b.onclick=()=>{lookup=row.lookup;unique=row.unique;overlap();$("grid").querySelector("tr.current button").focus({preventScroll:true})};
+   first.append(b);
+   tr.append(first,elem("td",hit(row),"narrow-hide"),elem("td",row.posts),elem("td",row.final.merchantCents.length),elem("td",row.matched?"一致":"重复",row.matched?"good":"bad"));
+   $("grid").append(tr)
+ }
+}
+for(const mode of Object.keys(names)){
+ const a=main.cases.filter(c=>c.mode===mode),tr=elem("tr","");
+ tr.append(elem("td",names[mode]));
+ for(const ok of [c=>!c.after.merchantCents.length,c=>c.after.merchantCents.length>1,c=>c.after.receipt!==null,c=>c.matched]){
+   tr.append(elem("td",a.filter(ok).length+" / "+a.length))
+ }
+ $("all").append(tr)
+}
+for(const [name,value]of new Map(main.cases.map(c=>[c.orderId,c.amountCents]))){
+ const o=elem("option",name+" · "+money(value));o.value=name;$("order").append(o)
+}
+$("order").onchange=render;
+for(const b of $("points").querySelectorAll("button"))b.onclick=()=>{point=b.dataset.stage;render()};
+for(const b of $("phase").querySelectorAll("button"))b.onclick=()=>{phase=b.dataset.stage;render()};
+$("pause").onchange=overlap;
+$("lookup").onclick=()=>{lookup=!lookup;overlap()};
+$("unique").onclick=()=>{unique=!unique;overlap()};
+render();overlap();
+</script>
+</body>
+</html>

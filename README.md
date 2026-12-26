@@ -28,6 +28,22 @@ A support-agent workbench with bounded tool use, versioned evidence and human-ap
 
 不启动服务也能查看证据。在仓库根目录运行 `python3 scripts/export_recovery.py --output runs/recovery.html`，再用浏览器打开该文件。安装后端依赖后可运行下方的[复现命令](#验证与证据)。
 
+### 主管批准一次，商家为什么记了两笔？
+
+[打开离线回放](docs/relay.html?raw=1) · [进程中断](backend/relay/README.md) · [两个执行者重叠](backend/relay_races/README.md)
+
+商家已登记 55.50 元，源库还没保存回执，派发进程退出。直接重试得到了有效的第 2 号回执。源账本只有 55.50 元，商家却累计了 111 元。用两套独立的临时 SQLite 做对照，分别在审批提交后、发送前和商家写入后让子进程退出。两张合成工单各测一次。
+
+| 恢复方式 | 商家漏记 | 商家重复 | 本地有回执 | 逐笔一致且有回执 |
+|---|---:|---:|---:|---:|
+| 提交后直接发送 | 4 | 0 | 0 | 0 / 6 |
+| 持久任务，接收方每次追加 | 0 | 2 | 6 | 4 / 6 |
+| 持久任务，按退款编号去重并回查 | 0 | 0 | 6 | 6 / 6 |
+
+再让两个执行者处理同一笔退款。如果旧请求还没写入，新执行者回查得到空结果。两边都发出请求时，只有在商家库按租户和退款编号去重，实验里才只留一笔。源库的租约能拒收过期回执，却无法阻止已发出的写入。
+
+这套对账实验复用了提案和审批 API，通过独立命令运行。两个弱化方案用于比较。工作台默认流程不变，商家库只保存对账记录，未接真实支付。
+
 ## 模型补查后，工单处理得更好吗？
 
 在 24 张合成诊断工单上，本地 Qwen3-14B（4 位）只提交提案时，**原样通过 5 条，开放政策和订单补查后通过 9 条**。后者模型请求从 24 次增加至 38 次。按允许服务端改写文字的决策标准，新增 6 条通过、1 条退步，其中只有 3 条新增通过实际补查了资料。工具列表和提示也同时变化。
@@ -181,7 +197,7 @@ bash scripts/dev.sh
 
 ## 验证与证据
 
-本地已通过 **291 项后端测试（含 235 项核心测试）、18 项前端流程与选择器测试、12/12 条原有离线场景**。13 条故障场景和定向退款回归已纳入后端测试，不能重复相加。容器和远程验收以 [对应提交的 CI](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml) 为准。详见 [验收记录](docs/验收记录.md)。
+本地已通过 **316 项后端测试（含 235 项核心测试和 25 项对账测试）、18 项前端流程与选择器测试、12/12 条原有离线场景**。13 条故障场景和定向退款回归已纳入后端测试，不能重复相加。容器和远程验收以 [对应提交的 CI](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml) 为准。详见 [验收记录](docs/验收记录.md)。
 
 完成依赖安装后，从仓库根目录执行：
 
@@ -193,6 +209,9 @@ bash scripts/dev.sh
 # 在新工单上重放 144 次业务执行，核验匿名复核结果与离线页
 (cd backend && ../.venv/bin/python -m decision_eval.run verify && ../.venv/bin/python -m decision_review.verify)
 (cd backend && ../.venv/bin/python -m decision_review.export --output ../runs/decisions.html)
+# 两套临时数据库，重跑中断和并发，核验回放页
+(cd backend && ../.venv/bin/python -m relay --verify && ../.venv/bin/python -m relay_races)
+python3 scripts/export_relay.py --verify
 # 观察校验后进程退出，随后运行同一驱动的旧版与当前版对照
 .venv/bin/python backend/evaluate_recovery.py --case guard_saved
 .venv/bin/python scripts/compare_handoffs.py --output runs/comparison
@@ -237,6 +256,8 @@ backend/
   evidence/         可复核的场景运行报告
   evaluate.py       使用临时数据库的场景评估入口
   evaluate_recovery.py 进程和本地事务故障注入
+  relay/            审批与任务入队、商家对账、中断回放
+  relay_races/      两个进程交错与两租户混合故障
   local_eval/       本地模型实验与逐题记录
 frontend/
   src/              工单、审批、规则、审计与运行轨迹界面

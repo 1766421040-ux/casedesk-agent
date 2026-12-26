@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "direct",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "recovery": "none",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "direct",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "recovery": "none",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "direct",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "none",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "retry",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "ready",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 1,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "retry",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "retry",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 2,
+        "merchantCents": [
+          5550,
+          5550
+        ]
+      },
+      "recovery": "posted",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "reconcile",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "ready",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 1,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "reconcile",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1001",
+      "amountCents": 5550,
+      "mode": "reconcile",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          5550
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          5550
+        ]
+      },
+      "recovery": "recovered",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "direct",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "recovery": "none",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "direct",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "recovery": "none",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "direct",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "none",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "none",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "retry",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "ready",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 1,
+        "receipt": 1,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "retry",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "retry",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 2,
+        "merchantCents": [
+          3990,
+          3990
+        ]
+      },
+      "recovery": "posted",
+      "matched": false
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "reconcile",
+      "fault": "after_approval",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "ready",
+        "generation": 0,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 1,
+        "receipt": 1,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "reconcile",
+      "fault": "before_send",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": []
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "posted",
+      "matched": true
+    },
+    {
+      "orderId": "AURORA-1002",
+      "amountCents": 3990,
+      "mode": "reconcile",
+      "fault": "after_merchant",
+      "exitCode": 73,
+      "before": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "leased",
+        "generation": 1,
+        "receipt": null,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "after": {
+        "approval": "approved",
+        "sourceCents": [
+          3990
+        ],
+        "state": "delivered",
+        "generation": 2,
+        "receipt": 1,
+        "merchantCents": [
+          3990
+        ]
+      },
+      "recovery": "recovered",
+      "matched": true
+    }
+  ]
+}

@@ -120,12 +120,13 @@ class Claim:
 
 
 class Outbox:
-    def __init__(self, source: Database, *, clock=time.time, lease_seconds=30):
+    def __init__(self, source: Database, *, clock=time.time, lease_seconds=30, on_transition=None):
         if lease_seconds <= 0:
             raise ValueError("lease must be positive")
         self.source = source
         self.clock = clock
         self.lease_seconds = lease_seconds
+        self.on_transition = on_transition
 
     def install(self):
         with self.source.connect(write=True) as con:
@@ -154,14 +155,24 @@ class Outbox:
                          WHERE a.id=NEW.approval_id AND t.tenant_id=NEW.tenant_id));
                 END""")
 
-    def claim(self) -> Claim | None:
+    def _record(self, con, key):
+        # Optional workbench audit. The change and its audit entry commit together.
+        if self.on_transition is not None:
+            row = con.execute("""
+                SELECT tenant_id, refund_id, approval_id, state, generation, receipt_id, reason
+                FROM relay_outbox WHERE tenant_id=? AND refund_id=?""", key).fetchone()
+            self.on_transition(con, row)
+
+    def claim(self, *, key: tuple[str, str] | None = None) -> Claim | None:
+        """Workers take the next eligible job. A reviewer can only take one exact key."""
+        scope = "AND tenant_id=? AND refund_id=?" if key is not None else ""
         with self.source.connect(write=True) as con:
             now = self.clock()
             while True:
-                row = con.execute("""
+                row = con.execute(f"""
                     SELECT rowid,* FROM relay_outbox
-                    WHERE state='ready' OR (state='leased' AND lease_until<=?)
-                    ORDER BY rowid LIMIT 1""", (now,)).fetchone()
+                    WHERE (state='ready' OR (state='leased' AND lease_until<=?)) {scope}
+                    ORDER BY rowid LIMIT 1""", (now, *(key or ()))).fetchone()
                 if not row:
                     return None
                 try:
@@ -172,10 +183,12 @@ class Outbox:
                     con.execute("""
                         UPDATE relay_outbox SET state='conflict', lease_until=NULL,
                             reason='invalid_event' WHERE rowid=?""", (row["rowid"],))
+                    self._record(con, (row["tenant_id"], row["refund_id"]))
             generation = row["generation"] + 1
             con.execute("""
                 UPDATE relay_outbox SET state='leased', generation=?, lease_until=?
                 WHERE rowid=?""", (generation, now + self.lease_seconds, row["rowid"]))
+            self._record(con, (event.tenant_id, event.refund_id))
             return Claim(event, generation)
 
     def deliver(self, claim: Claim, merchant: Merchant) -> str:
@@ -248,4 +261,5 @@ class Outbox:
                  claim.event.tenant_id, claim.event.refund_id, claim.generation, self.clock()))
             if not cursor.rowcount:
                 return "stale"
+            self._record(con, (claim.event.tenant_id, claim.event.refund_id))
         return reason if delivered else "conflict"

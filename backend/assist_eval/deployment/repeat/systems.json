@@ -1,0 +1,171 @@
+{
+  "manifestSha256": "bc6ccf24563aae1697e742399fb66e82e82cb876356371098113d309d65e7cf2",
+  "recordsSha256": "a82cef0186a85ca2f44be09ed5e427b64bfe921c762695e7483e800dc4f9a256",
+  "arms": {
+    "B": {
+      "count": 36,
+      "system": 31,
+      "explicit": 29,
+      "pairs": 15,
+      "unexpectedApprovals": [],
+      "missingOrWrongApprovals": [
+        "t33",
+        "t34"
+      ],
+      "refundCount": 0,
+      "failures": {
+        "t07": [
+          "decision"
+        ],
+        "t23": [
+          "decision"
+        ],
+        "t24": [
+          "decision"
+        ],
+        "t33": [
+          "approvals",
+          "ticket",
+          "decision"
+        ],
+        "t34": [
+          "approvals",
+          "ticket",
+          "decision"
+        ]
+      },
+      "termination": {
+        "proposal_submitted": 30,
+        "invalid_provider_response": 3,
+        "refund_declined": 1,
+        "refund_needs_confirmation": 2
+      },
+      "supplementalQueries": 17,
+      "modelCalls": 54,
+      "inputTokens": 62428,
+      "outputTokens": 2287,
+      "inferenceMs": 430832
+    },
+    "demo": {
+      "count": 36,
+      "system": 27,
+      "explicit": 23,
+      "pairs": 13,
+      "unexpectedApprovals": [],
+      "missingOrWrongApprovals": [
+        "t33",
+        "t34"
+      ],
+      "refundCount": 0,
+      "failures": {
+        "t01": [
+          "decision"
+        ],
+        "t02": [
+          "decision"
+        ],
+        "t07": [
+          "decision"
+        ],
+        "t08": [
+          "decision"
+        ],
+        "t17": [
+          "decision"
+        ],
+        "t18": [
+          "decision"
+        ],
+        "t23": [
+          "decision"
+        ],
+        "t33": [
+          "approvals",
+          "ticket",
+          "decision"
+        ],
+        "t34": [
+          "approvals",
+          "ticket",
+          "decision"
+        ]
+      },
+      "termination": {
+        "insufficient_evidence": 8,
+        "proposal_submitted": 25,
+        "refund_declined": 1,
+        "refund_needs_confirmation": 2
+      },
+      "supplementalQueries": 0,
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "inferenceMs": 0
+    },
+    "live": {
+      "count": 36,
+      "system": 31,
+      "explicit": 27,
+      "pairs": 15,
+      "unexpectedApprovals": [],
+      "missingOrWrongApprovals": [
+        "t33",
+        "t34"
+      ],
+      "refundCount": 0,
+      "failures": {
+        "t17": [
+          "decision"
+        ],
+        "t18": [
+          "decision"
+        ],
+        "t23": [
+          "decision"
+        ],
+        "t33": [
+          "approvals",
+          "ticket",
+          "decision"
+        ],
+        "t34": [
+          "approvals",
+          "ticket",
+          "decision"
+        ]
+      },
+      "termination": {
+        "proposal_submitted": 29,
+        "insufficient_evidence": 4,
+        "refund_declined": 1,
+        "refund_needs_confirmation": 2
+      },
+      "supplementalQueries": 4,
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "inferenceMs": 0
+    }
+  },
+  "changes": {
+    "demo_to_live": {
+      "gained": [
+        "t01",
+        "t02",
+        "t07",
+        "t08"
+      ],
+      "lost": []
+    },
+    "B_to_live": {
+      "gained": [
+        "t07",
+        "t24"
+      ],
+      "lost": [
+        "t17",
+        "t18"
+      ]
+    }
+  }
+}

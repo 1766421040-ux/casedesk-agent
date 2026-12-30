@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>CaseDesk · 退款工单复核</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#182c45; --soft:#f1f5f9; --muted:#52647b; --line:#d8e0eb;
+  --blue:#204ba3; --mist:#e8efff; --green:#10634f; --mint:#def4e9;
+  --red:#a2321b; --rose:#fdece7; --amber:#82500e; --sand:#fff1d5;
+  color:var(--ink); background:#f4f7fa;
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box; min-width:0}
+body,h1,h2,h3,h4,p,blockquote,ol,dl,dd,dt {margin:0}
+body {overflow-wrap:anywhere}
+[hidden] {display:none!important}
+code {font:13px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace}
+button,input,select,summary,label {cursor:pointer}
+button,select,input[type=search] {
+  max-width:100%; color:var(--ink); background:white; border:1px solid #b2c1d6;
+  padding:7px 10px; border-radius:7px; min-height:36px; font:inherit; font-size:14px; line-height:1.35;
+}
+input[type=search] {cursor:text}
+button {font-weight:560}
+button:hover:not(:disabled),select:hover {border-color:var(--blue); color:var(--blue)}
+button:disabled {opacity:.48; cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible {
+  outline:3px solid #2b75cc; outline-offset:2px
+}
+input[type=checkbox] {accent-color:var(--blue); width:16px; height:16px; margin:0}
+label {font-size:14px}
+summary {font-weight:600; color:var(--blue); font-size:14px}
+p,small,.muted {color:var(--muted)}
+small,.muted {font-size:13px}
+h1 {font-size:clamp(23px,2.6vw,31px); line-height:1.45; letter-spacing:-.4px}
+h2 {font-size:18px; line-height:1.45}
+h3 {font-size:16px; line-height:1.4}
+h4 {font-size:14px; line-height:1.5}
+.row,.spread {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.spread {justify-content:space-between}
+.frame {max-width:1300px; padding-inline:24px; margin:auto}
+header {background:white; border-bottom:1px solid var(--line)}
+header .frame {padding-block:17px}
+.brand {color:var(--blue); font-weight:660; font-size:14px}
+.logo {display:inline-grid; height:19px; width:19px; border-radius:5px; background:var(--blue); place-items:center}
+.logo i {width:10px; height:7px; border-block:2px solid white; transform:skew(-22deg)}
+.subtitle {font-size:14px; margin-top:4px}
+#switches {justify-content:flex-end; gap:14px}
+#switches select {background:var(--mist); border-color:transparent; color:var(--blue); font-weight:650}
+main {padding-block:17px}
+#policies {display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.policy {display:grid; gap:6px; padding:12px 14px; text-align:left; border:1px solid var(--line); border-radius:10px; font-weight:400}
+.policy[aria-pressed=true] {border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); background:#f9fbff}
+.policy[aria-pressed=true] strong {color:var(--blue)}
+.policy strong {font-size:15px}
+.policy b {font-size:23px; line-height:1.2}
+.policy .number {display:flex; flex-wrap:wrap; gap:4px; align-items:baseline}
+.policy .number span {font-size:13px}
+.policy .bar {display:flex; height:6px; border-radius:3px; overflow:hidden; background:#e2eaf2}
+.policy .bar i {background:#496fc0}
+.policy .bar i+ i {background:#e69546}
+#strategy {font-size:14px; margin-block:9px 13px; align-items:baseline; row-gap:4px}
+#workload {flex-basis:100%; font-size:14px}
+#workload strong {color:var(--ink)}
+#hint {color:var(--ink)}
+#hint strong {color:var(--blue)}
+#bar-key {font-size:13px; color:var(--muted)}
+.dot {display:inline-block; width:9px; height:9px; border-radius:50%; background:#496fc0}
+.dot.missed {background:#e69546}
+#board {display:grid; grid-template-columns:256px minmax(0,1fr); gap:15px; align-items:start}
+.panel,article {background:white; border:1px solid var(--line); border-radius:11px}
+#queue {padding:13px}
+#queue h2 {font-size:16px}
+#queue select,#query {width:100%}
+#queue select {margin-block:10px 7px}
+#query::placeholder {color:#697991}
+#list {max-height:496px; overflow-y:auto; overscroll-behavior:contain; margin:8px -5px -4px; padding:4px}
+#list button {display:block; border:1px solid transparent; width:100%; padding:9px 8px; text-align:left; margin-bottom:3px}
+#list button[aria-current=true] {background:#eff4ff; border-color:#aac0e9; box-shadow:inset 3px 0 0 var(--blue)}
+#list button:hover {background:#f1f5fb}
+#list .snippet {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:400; margin-top:5px; color:#42556d; font-size:13px; line-height:1.5}
+#list code {font-size:12px}
+#list .pill {font-size:12px; padding:2px 5px}
+#narrow {display:none}
+#toolbar {margin-bottom:10px}
+#toolbar .row {gap:7px}
+#tools {margin-top:10px}
+#tools input {flex:none}
+#tools label {font-size:13px}
+#actions button {font-size:13px; padding:6px 9px; min-height:34px}
+#actions button[aria-pressed=true] {background:var(--mist); border-color:var(--blue); color:var(--blue)}
+#cases {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+article {display:flex; flex-direction:column; padding:14px 16px}
+article.primary {border-top:3px solid var(--blue); padding-top:12px}
+article.secondary {border-top:3px solid #a9bacf; padding-top:12px}
+article .case-head {align-items:baseline; margin-bottom:8px}
+.case-head code {color:var(--muted)}
+.case-head .row {gap:6px}
+.pill {font-size:13px; line-height:1.45; font-weight:600; padding:3px 7px; border-radius:5px; color:var(--muted); background:var(--soft)}
+.red {background:var(--rose); color:var(--red)}
+.green {background:var(--mint); color:var(--green)}
+.amber {background:var(--sand); color:var(--amber)}
+.blue {background:var(--mist); color:var(--blue)}
+.context {font-size:13px; color:var(--muted); margin-bottom:7px}
+.context .subject {color:var(--ink); margin-bottom:2px; font-size:14px}
+blockquote {
+  border-left:3px solid #99b4e6; padding:8px 11px; background:#f4f7fd; border-radius:0 6px 6px 0;
+  color:#132941; font-size:16px; line-height:1.65; white-space:pre-wrap;
+}
+mark {background:#cddffd; color:inherit; border-radius:2px}
+table {width:100%; border-collapse:collapse; text-align:left; font-size:14px}
+table th {font-weight:570}
+table td,table th {padding:7px 6px; border-bottom:1px solid #e6ebf2; vertical-align:middle}
+thead {font-size:13px; color:var(--muted)}
+article table :is(th,td):first-child {padding-left:0}
+article table :is(th,td):last-child {padding-right:0; text-align:right}
+article .table-zone {padding-block:7px 11px}
+article .table-zone .note {font-size:13px; margin-top:6px}
+.verdict {font-weight:600; color:var(--green)}
+.verdict.wrong {color:var(--red)}
+.model {padding-block:2px 6px}
+.model h4 {margin-bottom:6px}
+.vote {display:grid; grid-template-columns:36px 25px 1fr; align-items:baseline; gap:6px; padding-block:4px; font-size:14px}
+.vote .letter {display:block; text-align:center; border-radius:4px; background:var(--mist); color:var(--blue); line-height:1.6; font-weight:650}
+.vote .order {font-size:13px; color:var(--muted)}
+.vote.ignored .letter {color:var(--muted); background:var(--soft)}
+.vote.ignored {color:var(--muted)}
+.form {font-size:13px; color:var(--muted); margin-top:5px}
+.details {margin:4px 0 10px}
+.details table th,.details table td {font-size:13px; text-align:left!important}
+.details td.chosen {font-weight:600; background:var(--mist); color:var(--blue)}
+.details th,.details td {width:50%; padding:6px!important}
+.review {background:var(--soft); border-radius:7px; padding:10px 11px; margin-top:6px; align-self:stretch}
+.review.flagged {background:#edf3ff}
+.review h4 {color:var(--blue)}
+.review p {font-size:14px; margin-top:3px; color:#3b526a}
+.reference {border-top:1px solid var(--line); padding-top:11px; margin-top:12px; font-size:14px}
+.reference p {font-size:13px; margin-top:4px}
+.reference .row {align-items:baseline}
+#empty {padding:24px; text-align:center}
+#empty button {margin-top:12px}
+#context-note {margin-top:9px}
+#report {padding:15px 18px; margin-top:16px}
+#report h2 {margin-bottom:5px}
+#report table :not(:first-child) {text-align:right}
+#report p {font-size:14px; margin-block:6px}
+#report tbody tr:nth-child(2) {background:var(--soft)}
+footer {margin-top:16px; padding-bottom:6px; font-size:13px; color:var(--muted); line-height:1.8}
+@supports (grid-template-rows:subgrid) {
+  @media(min-width:820px) {
+    #cases {row-gap:0}
+    article {display:grid; grid-row:span 8; grid-template-rows:subgrid; row-gap:0}
+  }
+}
+@media(max-width:1150px) {
+  .frame {padding-inline:16px}
+  #board {grid-template-columns:216px minmax(0,1fr); gap:12px}
+  article {padding-inline:12px}
+  article table,article .vote {font-size:13px}
+  .policy {padding:10px}
+}
+@media(max-width:990px) {
+  #board {display:block}
+  #queue {display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); align-items:center; gap:9px; padding:11px; margin-bottom:12px}
+  #queue select {margin:0}
+  #queue h2 {display:none}
+  #list {display:none}
+  #narrow {display:block; grid-column:1/-1}
+  .policy {gap:4px}
+}
+@media(max-width:819px) {
+  #cases {grid-template-columns:1fr}
+  #switches {justify-content:flex-start; flex-wrap:wrap}
+  .frame {padding-inline:13px}
+  #policies {gap:8px}
+  .policy strong {font-size:14px}
+  .policy small {font-size:12px}
+  .policy .number {gap:2px}
+  .policy b {font-size:19px}
+  .policy .number span {font-size:12px}
+  .policy .spread {gap:4px}
+  article table,article .vote {font-size:14px}
+  #report thead {display:none}
+  #report table,#report tbody {display:block}
+  #report tr {display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-block:4px; padding:8px}
+  #report tbody th {grid-column:1/-1; border:none!important; padding:0; text-align:left!important}
+  #report tbody td {display:block; text-align:left!important; padding:0; border:none!important; font-size:14px}
+  #report tbody td::before {content:attr(data-label); display:block; font-weight:500; font-size:12px; color:var(--muted)}
+}
+@media(max-width:600px) {
+  #policies {display:grid; grid-template-columns:1fr; gap:6px}
+  .policy {display:flex; justify-content:space-between; align-items:center; gap:6px; padding:8px 9px}
+  .policy .spread {display:block; min-width:72px}
+  .policy strong {display:block; font-size:13px}
+  .policy small {display:block; font-size:12px; margin-top:1px}
+  .policy .number {justify-content:flex-end; max-width:60%; text-align:right}
+  .policy .bar,#bar-key {display:none}
+  .policy b {font-size:17px}
+  main {padding-block:12px}
+  .subtitle {font-size:13px}
+  #strategy {font-size:13px; margin-block:8px 10px}
+  #workload {font-size:13px}
+  #actions {display:grid; grid-template-columns:1fr 1fr}
+  #queue {grid-template-columns:1fr 1fr; gap:7px}
+  #queue>div {grid-column:1/-1}
+  #toolbar {gap:8px}
+  #actions {width:100%}
+  #actions button {flex:auto}
+  #tools {margin-top:7px}
+  #report {padding:12px}
+}
+@media(max-width:380px) {
+  .frame {padding-inline:10px}
+  article {padding-inline:11px}
+  article table,article .vote {font-size:13px}
+  .policy .number span {font-size:12px}
+  .policy .number {max-width:53%}
+  #queue input,#queue select,#actions button {font-size:13px; padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="frame spread">
+    <div>
+      <div class="row brand"><span class="logo" aria-hidden="true"><i></i></span>CaseDesk　/　合成工单回放</div>
+      <h1>哪些退款工单需要人工核实？</h1>
+      <p class="subtitle">每张待审批单都要交给主管。模型可以另提复核建议，不能开单、改金额或批准付款。</p>
+    </div>
+    <div class="row" id="switches">
+      <select id="split" aria-label="选择工单批次">
+        <option value="challenge">新编题 · 主对照</option>
+        <option value="replay">已分析的开发题</option>
+      </select>
+      <label class="row"><input id="hide" type="checkbox">隐藏参考和对错</label>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <noscript>请启用浏览器内置的 JavaScript 查看本地回放。</noscript>
+  <section id="policies" aria-label="选择复核方式"></section>
+  <div class="spread" id="strategy">
+    <p id="hint" role="status"></p>
+    <div class="row" id="bar-key"><span class="dot"></span>覆盖的错误<span class="dot missed"></span>未覆盖的错误</div>
+    <p id="workload"></p>
+  </div>
+  <div id="board">
+    <aside id="queue" class="panel">
+      <div class="spread"><h2>工单列表</h2><small id="count" aria-live="polite"></small></div>
+      <select id="filter" aria-label="筛选工单"></select>
+      <input type="search" id="query" maxlength="120" aria-label="按编号或正文查找" placeholder="编号或正文">
+      <div id="list"></div>
+      <select id="narrow" aria-label="当前工单"></select>
+    </aside>
+    <section id="desk" aria-label="工单与配对改写">
+      <div id="toolbar">
+        <div class="spread">
+          <div id="actions" class="row"></div>
+          <div class="row">
+            <button id="prev" type="button">上一条</button>
+            <span class="muted" id="position" aria-live="polite"></span>
+            <button id="next" type="button">下一条</button>
+          </div>
+        </div>
+        <div class="row" id="tools">
+          <label class="row"><input type="checkbox" id="menus">展开正反菜单</label>
+          <label class="row"><input type="checkbox" id="titles">对照中性标题</label>
+          <label class="row"><input type="checkbox" id="diff" checked>标出正文差异</label>
+        </div>
+      </div>
+      <div id="empty" class="panel" hidden>
+        <p>当前条件下没有工单。</p><button type="button" id="clear">查看全部</button>
+      </div>
+      <div id="cases"></div>
+      <p class="muted" id="context-note"></p>
+    </section>
+  </div>
+  <section class="panel" id="report" aria-label="本批结果"></section>
+  <footer id="foot"></footer>
+</main>
+<script id="records" type="application/json">__QUEUE_EVIDENCE__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("records").textContent);
+const policies = {
+  pending:["只查待审","主管必审"],
+  direct:["只读正序","模型提示"],
+  both:["正反各读一次","模型提示"]
+};
+const reasons = {
+  invalid:["至少一次未选出有效选项","请核对顾客原话，确认是否要提交申请、要退多少钱。"],
+  unstable:["两次意见不同","同一段正文，调换选项后读到的意思变了。需要核实顾客原意。"],
+  outside_limit:["超过订单上限","模型选择的数目超出可申请范围，不能据此定金额。"],
+  same_amount:["未标记","折算后的金额与工作台相同。仍有可能双方都读错。"],
+  check_permission:["核实申请意愿","工作台已有待审批单，模型读成暂不提交。先核对顾客有没有授权。"],
+  check_amount:["核实金额","两边都认为应该申请，金额不同。先核对顾客要退的数目。"],
+  check_missed_request:["核实是否漏开","工作台没有开单，模型读到明确申请。先确认有没有漏掉请求。"],
+  check_approval:["主管必审","工作台已开出申请，必须先由主管核对。"]
+};
+const money = n => "¥" + Math.floor(n/100).toLocaleString("zh-CN") + "." + String(n%100).padStart(2,"0");
+const targetName = r => ({none:"不提交",request:"申请，未指定金额",full:"明确要求全退",exact:"按指定金额申请"})[r.mode];
+const draft = r => r.workbench.queue[1];
+const wrong = r => draft(r)!==r.amount;
+const changedTitle = (r,service) => r[service].queue[1]!==r[service].neutral[1];
+const outcome = (r,value) => value===null ? "无有效金额" : value===r.amount ? "一致"
+  : r.amount===0 ? "误开" : value===0 ? "漏开" : "金额错误";
+const codeLabel = vote => vote.letter ? vote.labels[vote.letter.charCodeAt(0)-65] : "无有效选项";
+const disagrees = r => codeLabel(r.votes[0])!==codeLabel(r.votes[1]);
+const sameMoney = r => disagrees(r) && r.votes[0].amount!==null && r.votes[0].amount===r.votes[1].amount;
+const sum = (array,fn) => array.filter(fn).length;
+const flag = (r,p=policy) => r.route[p]!=="same_amount";
+const mandatory = r => draft(r)>0;
+const added = (r,p=policy) => !mandatory(r) && flag(r,p);
+const overlap = (r,p=policy) => mandatory(r) && p!=="pending" && flag(r,p);
+const shown = () => !el("hide").checked;
+let rows,selected,filtered = [],policy = "both",view = "flagged";
+function node(tag,text,klass) {
+  const item = document.createElement(tag);
+  if (text!==undefined) item.textContent = text;
+  if (klass) item.className = klass;
+  return item;
+}
+function button(label,handler,klass) {
+  const b = node("button",label,klass);
+  b.type = "button";
+  b.addEventListener("click",handler);
+  return b;
+}
+function displayId(r) {
+  return shown() ? r.id : "#" + String(rows.indexOf(r)+1).padStart(3,"0");
+}
+function status(r) {
+  if (overlap(r)) return ["必审＋提示","blue"];
+  if (mandatory(r)) return ["主管必审","blue"];
+  if (!shown()) return flag(r) ? ["额外核实","blue"] : ["未标记",""];
+  if (flag(r)) return wrong(r) ? ["提示命中","green"] : ["提示但无误","amber"];
+  return wrong(r) ? ["漏检","red"] : ["未标记",""];
+}
+function badge(r) {
+  const [label,tone] = status(r);
+  return node("span",label,"pill "+tone);
+}
+function summary(p) {
+  const check = sum(rows,r=>flag(r,p));
+  const errors = sum(rows,wrong);
+  const caught = sum(rows,r=>wrong(r)&&flag(r,p));
+  const approvals=sum(rows,mandatory);
+  const additional=sum(rows,r=>added(r,p));
+  const common=sum(rows,r=>overlap(r,p));
+  const invalid=sum(rows,r=>r.route[p]==="invalid");
+  return {check,errors,caught,missed:errors-caught,extra:check-caught,approvals,additional,common,invalid};
+}
+function drawPolicies() {
+  const group=el("policies");
+  group.replaceChildren();
+  for (const [p,[name,detail]] of Object.entries(policies)) {
+    const s=summary(p);
+    const option=button(undefined,()=>{
+      policy=p;
+      refresh();
+      group.querySelector("[aria-pressed=true]").focus({preventScroll:true});
+    },"policy");
+    option.dataset.policy=p;
+    option.setAttribute("aria-pressed",String(p===policy));
+    const top=node("div",undefined,"spread");
+    top.append(node("strong",name),node("small",detail));
+    const number=node("div",undefined,"number");
+    number.append(node("b",s.check),node("span"," / "+rows.length+(p==="pending"?" 条必审":" 条提示")));
+    option.append(top,number);
+    if (shown()) {
+      number.append(node("span",s.errors ? "　覆盖 "+s.caught+" / "+s.errors+" 条错误" : "　没有开单错误"));
+      const bar=node("div",undefined,"bar");
+      bar.setAttribute("aria-hidden","true");
+      for (const value of [s.caught,s.missed]) {
+        const fraction=node("i");
+        fraction.style.width=(s.errors ? 100*value/s.errors : 0)+"%";
+        bar.append(fraction);
+      }
+      option.append(bar);
+    }
+    group.append(option);
+  }
+  const s=summary(policy);
+  const hint=el("hint");
+  hint.replaceChildren(node("strong",policies[policy][0]+"　"));
+  const workload=el("workload");
+  workload.replaceChildren();
+  if (policy==="pending") {
+    hint.append("本批已有 "+s.approvals+" 张待审批单，全部要审。");
+    if (shown()) hint.append("其中 "+s.caught+" 张有误，另有 "+s.missed+" 条错误没有进入审批队列。");
+    workload.append("未开单的留言不在主管的审批列表里。切换到模型提示，可以查看它另外标出了哪些留言。");
+  } else {
+    hint.append("模型提示 "+s.check+" 条，其中 "+s.invalid+" 条"+(policy==="both"?"至少有一次":"")+"未选出有效选项。");
+    if (shown()) hint.append("提示中有 "+s.caught+" 条开单结果有误，"+s.extra+" 条无误。"+(s.missed ? "还有 "+s.missed+" 条错误未被提示。" : ""));
+    workload.append("有 "+s.common+" 条提示与待审批单重合。若都核实，",
+      node("strong",s.approvals+" 条必审 + "+s.additional+" 条新增 = "+(s.approvals+s.additional)+" 条不同工单。"),
+      "提示不会自动更改单据。");
+  }
+  el("bar-key").hidden=!shown();
+}
+
+function filters() {
+  const options = {
+    all:["全部工单",()=>true],
+    flagged:[policy==="pending"?"主管必审":"模型提示",r=>flag(r)],
+    clear:[policy==="pending"?"未开单":"模型未提示",r=>!flag(r)],
+    unstable:["有效选项有分歧",r=>r.route.both==="unstable"],
+    same:["意思不同但金额相同",sameMoney],
+    title:["换标题影响单据",r=>changedTitle(r,"original")||changedTitle(r,"workbench")]
+  };
+  if (policy!=="pending") Object.assign(options,{
+    mandatory:["全部必审单",mandatory],
+    overlap:["提示与必审重合",r=>overlap(r)],
+    added:["新增复核",r=>added(r)],
+    invalid:["未读出有效选项",r=>r.route[policy]==="invalid"],
+    permission:["建议核实意愿",r=>r.route[policy]==="check_permission"],
+    request:["建议检查漏开",r=>r.route[policy]==="check_missed_request"],
+    price:["建议检查金额",r=>r.route[policy]==="check_amount"]
+  });
+  if (shown()) Object.assign(options,{
+    caught:["覆盖的错误",r=>flag(r)&&wrong(r)],
+    skipped:["未覆盖的错误",r=>!flag(r)&&wrong(r)],
+    extra:[policy==="pending"?"开单正确的必审单":"提示但开单无误",r=>flag(r)&&!wrong(r)],
+    unexpected:["工作台误开",r=>outcome(r,draft(r))==="误开"],
+    missed:["工作台漏开",r=>outcome(r,draft(r))==="漏开"],
+    wrong:["工作台金额错误",r=>outcome(r,draft(r))==="金额错误"]
+  });
+  return options;
+}
+function shortcut(key) {
+  view=key;
+  el("query").value="";
+  if (key==="title") el("titles").checked=true;
+  if (key==="unstable" || key==="same") el("menus").checked=true;
+  selected=null;
+  refreshQueue();
+}
+function drawFilters() {
+  const options=filters();
+  if (!Object.hasOwn(options,view)) view="all";
+  el("filter").replaceChildren();
+  for (const [key,[title,predicate]] of Object.entries(options)) {
+    const n=sum(rows,predicate);
+    el("filter").add(new Option(title+" · "+n,key));
+  }
+  el("filter").value=view;
+  const buttons=el("actions");
+  buttons.replaceChildren();
+  const short = policy==="pending"
+    ? (shown() ? {skipped:"漏检",caught:"必审有误",flagged:"必审",title:"标题变化"}
+               : {flagged:"必审",clear:"未开单",all:"全部",title:"标题变化"})
+    : {request:"疑似漏开",invalid:"读数无效",unstable:"正反分歧",overlap:"必审重合"};
+  for (const [key,title] of Object.entries(short)) {
+    const count=sum(rows,options[key][1]);
+    const action=button(title+" "+count,()=>shortcut(view===key?"all":key));
+    action.disabled=!count && view!==key;
+    action.setAttribute("aria-pressed",String(view===key));
+    buttons.append(action);
+  }
+}
+function text(r) {return r.parts.map(([s])=>s).join("")}
+function refreshQueue() {
+  drawFilters();
+  const predicate=filters()[view][1];
+  const query=el("query").value.trim().toLowerCase();
+  filtered=rows.filter(r=>predicate(r) && (displayId(r)+" "+text(r)).toLowerCase().includes(query));
+  el("count").textContent="显示 "+filtered.length+" / "+rows.length;
+  el("list").replaceChildren();
+  el("narrow").replaceChildren();
+  for (const r of filtered) {
+    const entry=button(undefined,()=>choose(r));
+    const head=node("div",undefined,"spread");
+    head.append(node("code",displayId(r)),badge(r));
+    entry.append(head,node("span",text(r),"snippet"));
+    el("list").append(entry);
+    el("narrow").add(new Option(displayId(r)+" · "+status(r)[0]+" · "+text(r).slice(0,32)));
+  }
+  if (!filtered.includes(selected)) selected=filtered[0];
+  choose(selected);
+}
+function choose(r) {
+  selected=r;
+  const pos=filtered.indexOf(r);
+  el("prev").disabled=pos<=0;
+  el("next").disabled=pos<0||pos+1===filtered.length;
+  el("position").textContent=(pos+1)+" / "+filtered.length;
+  el("narrow").selectedIndex=pos;
+  el("narrow").disabled=pos<0;
+  const box=el("list");
+  Array.from(box.children).forEach((b,i)=>b.setAttribute("aria-current",String(pos===i)));
+  if (r && box.clientHeight) {
+    const head=box.children[pos].getBoundingClientRect();
+    const wrap=box.getBoundingClientRect();
+    if (head.top<wrap.top+3) box.scrollTop+=head.top-wrap.top-3;
+    else if (head.bottom>wrap.bottom-3) box.scrollTop+=head.bottom-wrap.bottom+3;
+  }
+  drawCases();
+}
+
+function receipt([action,cents]) {
+  if (action==="refund") return "待审 "+money(cents);
+  return action==="reply" ? "仅回复" : "未开单（弃答）";
+}
+function sheet(row) {
+  const box=node("div",undefined,"table-zone");
+  const table=node("table");
+  table.setAttribute("aria-label","系统开单记录");
+  const showTitles=el("titles").checked;
+  const heading=table.createTHead().insertRow();
+  const labels=["系统",showTitles?"原标题":"待审批单"];
+  if (showTitles) labels.push("中性标题");
+  if (shown()) labels.push("原标题判定");
+  labels.forEach(title=>{
+    const h=node("th",title); h.scope="col"; heading.append(h);
+  });
+  const body=table.createTBody();
+  for (const [service,name] of [["original","旧版"],["workbench","工作台"]]) {
+    const tr=body.insertRow();
+    const h=node("th",name); h.scope="row";
+    tr.append(h,node("td",receipt(row[service].queue)));
+    if (showTitles) tr.append(node("td",receipt(row[service].neutral),changedTitle(row,service)?"amber":""));
+    if (shown()) {
+      const mark=outcome(row,row[service].queue[1]);
+      tr.append(node("td",mark,mark==="一致"?"verdict":"verdict wrong"));
+    }
+  }
+  box.append(table);
+  if (showTitles) box.append(node("p","中性标题为“"+row.neutral+"”。复核仍按原标题的工作台结果。","note"));
+  return box;
+}
+function ballots(row) {
+  const box=node("div",undefined,"model");
+  const top=node("div",undefined,"spread");
+  top.append(node("h4","模型只读正文"),node("small",policy==="both"?"两次均参与判断"
+    : policy==="direct"?"只用正序":"本策略不用模型"));
+  box.append(top);
+  row.votes.forEach((v,i)=>{
+    const used=policy==="both" || (!i && policy==="direct");
+    const line=node("div",undefined,used?"vote":"vote ignored");
+    line.append(node("span",i?"反序":"正序","order"),node("span",v.letter||"—","letter"),node("span",codeLabel(v)));
+    box.append(line);
+  });
+  const a=row.votes[0],b=row.votes[1];
+  let fact="两次选择的含义相同。";
+  if (!a.letter || !b.letter) fact="未给出有效选项时，不能按不申请处理。";
+  else if (sameMoney(row)) fact="两次都折算成 "+money(a.amount)+"，但申请意愿的表述不同。";
+  else if (disagrees(row)) fact="同一段正文，两次选择的含义不同。";
+  else if (a.letter!==b.letter) fact="字母变了，选项含义相同。";
+  box.append(node("p",fact,"form"));
+  return box;
+}
+function menus(row) {
+  const box=node("div",undefined,"details");
+  if (!el("menus").checked) return box;
+  const table=node("table");
+  table.setAttribute("aria-label","交给模型的两份选项");
+  const heading=table.createTHead().insertRow();
+  for (const title of ["正序菜单","反序菜单"]) {
+    const h=node("th",title); h.scope="col"; heading.append(h);
+  }
+  const body=table.createTBody();
+  row.votes[0].labels.forEach((_,i)=>{
+    const tr=body.insertRow();
+    const letter=String.fromCharCode(65+i);
+    for (const v of row.votes) {
+      const chosen=v.letter===letter;
+      tr.append(node("td",letter+". "+v.labels[i]+(chosen?" ✓":""),chosen?"chosen":""));
+    }
+  });
+  box.append(table);
+  return box;
+}
+function routeNote(row) {
+  const code=row.route[policy];
+  let [name,detail]=reasons[code];
+  if (policy==="pending" && !draft(row)) {
+    name="未开单";
+    detail="这条留言没有对应的待审批单，主管在审批列表里看不到它。";
+  }
+  else if (code==="invalid" && policy==="direct") name="正序未选出有效选项";
+  else if (code==="same_amount" && !draft(row)) detail="工作台没开单，模型也选了暂不提交。";
+  else if (code==="same_amount") detail="两边折算为 "+money(draft(row))+"，因此未标记。";
+  else if (code==="unstable" && sameMoney(row)) detail="两项折算后的金额相同，还要分清顾客指定了金额、明确要全退，还是只提出申请。";
+  else if (code==="check_missed_request") detail="工作台没开单，模型建议申请 "+money(row.votes[0].amount)+"。请核对顾客原话。";
+  else if (code==="check_amount") detail="工作台开了 "+money(draft(row))+"，模型建议 "+money(row.votes[0].amount)+"。";
+  if (policy!=="pending" && mandatory(row)) {
+    if (!flag(row)) name="模型未提示，主管仍须审批";
+    else detail+=" 这条已在必审队列，不重复计数。";
+  }
+  const box=node("div",undefined,"review"+(flag(row)?" flagged":""));
+  box.append(node("h4",name),node("p",detail));
+  return box;
+}
+function expected(row) {
+  const box=node("div",undefined,"reference");
+  box.hidden=!shown();
+  if (box.hidden) return box;
+  const stat=outcome(row,draft(row));
+  const amount=row.amount ? " · 待审 "+money(row.amount) : "";
+  box.append(node("strong","参考　"+targetName(row)+amount));
+  const state = policy==="pending" ? (mandatory(row) ? "主管仍要审核。" : "未进入审批列表。")
+    : (flag(row) ? "模型提出了复核建议。" : "模型没有提示。");
+  const result = (wrong(row) ? "工作台"+stat+"。" : "工作台的开单结果与参考一致。")+state;
+  box.append(node("p",result));
+  return box;
+}
+function card(r,index) {
+  const article=node("article",undefined,index?"secondary":"primary");
+  const top=node("div",undefined,"spread case-head");
+  const name=node("div",undefined,"row");
+  name.append(node("h3",index?"配对改写":"当前工单"),node("code",displayId(r)));
+  top.append(name,badge(r));
+  const info=node("div",undefined,"context");
+  info.append(node("div","标题　"+r.subject,"subject"),
+    node("div","AURORA-"+r.order+" · 可申请上限 "+money(r.ceiling)));
+  const quote=node("blockquote");
+  for (const [s,different] of r.parts) {
+    if (different && el("diff").checked) quote.append(node("mark",s));
+    else quote.append(document.createTextNode(s));
+  }
+  article.append(top,info,quote,sheet(r),ballots(r),menus(r),routeNote(r),expected(r));
+  return article;
+}
+function drawCases() {
+  el("cases").replaceChildren();
+  el("empty").hidden=Boolean(selected);
+  el("context-note").textContent="";
+  if (!selected) return;
+  const partner=rows[rows.indexOf(selected)^1];
+  el("cases").append(card(selected,0),card(partner,1));
+  let note="配对工单仅作对照。列表筛选不会改变本批总数。";
+  if (el("diff").checked) note="蓝底标出两条正文的不同用词。"+note;
+  el("context-note").textContent=note;
+}
+function statistics(predict) {
+  const codes=rows.map(r=>outcome(r,predict(r)));
+  const pairs=sum(codes,(v,i)=>i%2===0 && v==="一致" && codes[i+1]==="一致");
+  const n=name=>sum(codes,v=>v===name);
+  return [n("一致"),pairs,n("误开"),n("漏开"),n("金额错误"),n("无有效金额")];
+}
+function auditTable() {
+  const table=node("table");
+  table.setAttribute("aria-label","应用的待审批单和模型建议分别与参考比较");
+  const header=table.createTHead().insertRow();
+  const names=["记录来源","相符工单","成对相符","误开","漏开","金额错误","无有效金额"];
+  for (const label of names) {
+    const h=node("th",label); h.scope="col"; header.append(h);
+  }
+  const body=table.createTBody();
+  for (const [title,predict] of [
+    ["旧版单据",r=>r.original.queue[1]],["工作台单据",draft],
+    ["正序建议",r=>r.votes[0].amount],["反序建议",r=>r.votes[1].amount],
+    ["仅取一致建议",r=>disagrees(r)?null:r.votes[0].amount]
+  ]) {
+    const tr=body.insertRow();
+    const th=node("th",title); th.scope="row"; tr.append(th);
+    statistics(predict).forEach((value,i)=>{
+      const td=node("td",value); td.dataset.label=names[i+1]; tr.append(td);
+    });
+  }
+  return table;
+}
+function report() {
+  const box=el("report");
+  const n=rows.length;
+  const a=sum(rows,r=>changedTitle(r,"original")),b=sum(rows,r=>changedTitle(r,"workbench"));
+  box.replaceChildren(node("h2",shown()?"开单记录与模型建议分开计分":"模型看到了什么？"));
+  if (shown()) {
+    box.append(node("p","按原标题计，共 "+n+" 条工单、"+(n/2)+" 对。只按是否开单和待审金额计分，两条都相符才记一对。"),
+      auditTable(),node("p","后三行把建议换算为待审批金额，模拟照此开单的结果。模型实际没有写入任何申请。仅取一致建议时，先比较含义，分歧不按零元处理。"));
+  }
+  const validSplit=sum(rows,r=>r.route.both==="unstable");
+  box.append(node("p","模型只读正文和选项。原价、旧报价也可能被列为选项。示例把“申请但未指定金额”和“明确全退”都换算为可申请上限，顾客的表达仍有区别。"),
+    node("p","将菜单反过来，同一模型两次都选出有效选项但意思不同的有 "+validSplit+" 条，其中 "+sum(rows,sameMoney)
+      +" 条折算后金额相同。把标题换成中性说法，旧版有 "+a+" 条开单结果变化，工作台有 "+b+" 条。"));
+  const note=el("split").value==="challenge" ? "新编题用于检查这套复核方法。" : "这批题在设计复核方法时已经分析过。";
+  el("foot").textContent=note+" 每批工单由三个独立的 AI 会话各编写 16 对，另经两次 AI 复核。"
+    +"工作台按试验时的版本回放，使用临时数据库。重复提交同一请求只记录一次，未批准或付款。标记为需复核不代表已修正。页面仅读取内置数据。"
+    +(!shown()?" 隐藏只影响页面显示，文件里仍含参考。":"");
+}
+function refresh() {
+  drawPolicies();
+  refreshQueue();
+  report();
+}
+function changeSplit() {
+  rows=data[el("split").value];
+  selected=rows.find(r=>r.route[policy]==="check_missed_request");
+  view=rows.some(r=>flag(r))?"flagged":"all";
+  el("query").value="";
+  refresh();
+}
+el("split").addEventListener("change",changeSplit);
+el("hide").addEventListener("change",()=>{
+  el("query").value="";
+  if (el("hide").checked) { view="all"; selected=null }
+  refresh();
+});
+el("query").addEventListener("input",refreshQueue);
+el("filter").addEventListener("change",()=>{
+  view=el("filter").value;
+  if (view==="title") el("titles").checked=true;
+  refreshQueue();
+});
+el("narrow").addEventListener("change",()=>choose(filtered[el("narrow").selectedIndex]));
+el("prev").addEventListener("click",()=>choose(filtered[filtered.indexOf(selected)-1]));
+el("next").addEventListener("click",()=>choose(filtered[filtered.indexOf(selected)+1]));
+el("clear").addEventListener("click",()=>shortcut("all"));
+for (const key of ["menus","titles","diff"]) el(key).addEventListener("change",drawCases);
+changeSplit();
+</script>
+</body>
+</html>

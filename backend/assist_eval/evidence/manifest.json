@@ -1,0 +1,50 @@
+{
+  "started": "2026-12-29T08:51:12.862818+00:00",
+  "frozenSha256": "1478a6d0bdb2abed643429d59c1d1eb217b99466fabb7fbf643c7c58ccfdd2ef",
+  "inputs": {
+    "development": "aae5c0ab0c297395660a22caacd52826039e01f4e193f54916a6f8220972a986",
+    "fresh": "8a72bf7abdd3ab35b166d81003ff51c1d3ddf45832dd94c05ea84a9dc0ee63a1",
+    "developmentResponses": "8b6b7de165f915876747403e2a08a45b1ce91711b97288045d5aef5da07aad3f",
+    "developmentFacts": "9fcaaf301c75d84e958caafeab084ba175aa64fd38177cc226ed9c5e042a3afc",
+    "freshFacts": "1ca080066e0ea446037fbda0b0ea955f5585b616e37ed5f6d72463a069286ed2"
+  },
+  "weightsAndTokenizer": {
+    "config.json": "535f410c7cfbf2a1102fee373b21233b3e4b7ef596b8a878c426f04a70de5803",
+    "tokenizer_config.json": "ee8f6d44bf2353e6d3686c3adaf70e1ccfe9e6ed6822d0ab2f28cafdd7754792",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model-00001-of-00008.safetensors": "05214abc503ed35caabf7263b5c71d1bfe48ec238254fab14ba1bcd3927becef",
+    "model-00002-of-00008.safetensors": "49ac05c9778a4c1b5b9c2e23f4cd5f028ae80266337f5ba4edec92362388e3ce",
+    "model-00003-of-00008.safetensors": "aa7ef22ccaff662343d9ccd5891781580e923f0ebb4b119b34553c3f6d946f6f",
+    "model-00004-of-00008.safetensors": "8517f13e275f588cb97ed7c17b4fbb90fe932717117c245d1ca81b803849f4d2",
+    "model-00005-of-00008.safetensors": "099e3536b7e95ee806b9dd6d105d6c5a8270528fcb572e0ae9a8d8c1849d8699",
+    "model-00006-of-00008.safetensors": "f011a92d6414d8c06c2ad5672325406041bf2e5a8b5719d0aac569af1df45870",
+    "model-00007-of-00008.safetensors": "8d96871850af95a609c7d7df482d05b54254237abaf46e30be0db885998b30cc",
+    "model-00008-of-00008.safetensors": "4db91ee9f2795bc464cb33450db999d28a4f19eaf4de030bf16ee46334a5cf24"
+  },
+  "service": {
+    "workbench/__init__.py": "40412ba21c389c358321637f8b099326e605fffd91241e2f94ca7b4f0638d73d",
+    "workbench/db.py": "64fb1fd86a2ea91dbfd562362b8e9a38eb676438f81548534e4e42a95374cad8",
+    "workbench/reconcile.py": "2aa3d088367645c2b6a3a472617c0947ceb7f21d24cae4748497792feadd0053",
+    "workbench/refund_request.py": "691e13ab7d712ae2762fe4d5afc290687eb8720abd605889515253e6942545bb",
+    "workbench/reviews.py": "3383f492634e310aaac82e4594902c793f87667df3baee530dde955d4410ad4d",
+    "workbench/routes.py": "e3bde0f3b02c528b1d8220976796f6f52f91079113dc2653b7c5777de72f707d",
+    "relay/core.py": "3dad2fe171c6bc507ae94d1e45dc4fba8017abc4e60eaa57c9f945faedabaf4b"
+  },
+  "python": "3.12.16",
+  "backend": {
+    "fastapi": "0.162.0",
+    "langgraph": "1.2.17",
+    "rank-bm25": "0.2.2",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.1"
+  },
+  "inference": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.21.0",
+    "tokenizers": "0.23.3",
+    "jinja2": "3.1.6"
+  }
+}

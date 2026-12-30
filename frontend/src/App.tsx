@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import {
   api,
-  type Approval,
+  ApiError,
   type Audit,
   type Knowledge,
   type Order,
@@ -34,14 +34,37 @@ import {
 import type { Session, TicketDetailData } from "./types";
 import { Login } from "./components/Login";
 import { TicketDetail } from "./components/TicketDetail";
-import { ApprovalCard } from "./components/ApprovalCard";
+import { ReviewQueue } from "./components/ReviewQueue";
 import { KnowledgePanel } from "./components/KnowledgePanel";
 import { Pagination } from "./components/Pagination";
 import { CreateTicket } from "./components/CreateTicket";
 import { Badge, Empty, Json, Stat } from "./components/ui";
 import { date, money } from "./lib/format";
+import { auditActions } from "./lib/labels";
 
 type Page = "tickets" | "approvals" | "knowledge" | "audit";
+
+type RunAttempt = {
+  key: string;
+  inputVersion: number;
+  runId?: string;
+};
+
+function retryableRun(data: TicketDetailData, attempt?: RunAttempt) {
+  const { ticket, runs } = data;
+  if (!attempt || ticket.status !== "open") return;
+  if (ticket.version === attempt.inputVersion) return attempt;
+  // Starting a run advances the version once, even if its HTTP reply is
+  // lost. An edit, a later run or reopening the ticket starts a new request.
+  const latest = runs.find((r) => r.id === ticket.latestRunId);
+  if (
+    ticket.version === attempt.inputVersion + 1 &&
+    latest?.ticketVersion === attempt.inputVersion &&
+    (!attempt.runId ||
+      (latest.id === attempt.runId && latest.status === "running"))
+  )
+    return attempt;
+}
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -101,7 +124,7 @@ function Workspace({
   } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [detail, setDetail] = useState<TicketDetailData | null>(null);
-  const [approvals, setApprovals] = useState<Approval[]>([]);
+  const [approvalFocus, setApprovalFocus] = useState("");
   const [knowledge, setKnowledge] = useState<Knowledge[]>([]);
   const [audit, setAudit] = useState<Audit[]>([]);
   const [query, setQuery] = useState("");
@@ -122,8 +145,7 @@ function Workspace({
   const listSequence = useRef(0);
   const selectedRef = useRef<string | null>(null);
   selectedRef.current = selected;
-  const runKeys = useRef<Record<string, string>>({});
-  const knownRuns = useRef<Record<string, string>>({});
+  const runAttempts = useRef<Record<string, RunAttempt>>({});
   const PAGE_SIZE = 20;
   const [showCreate, setShowCreate] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -146,7 +168,11 @@ function Workspace({
   }, [query]);
   useEffect(() => {
     const timer = setTimeout(() => {
-      setAuditSearch(auditQuery.trim());
+      const term = auditQuery.trim();
+      const action = Object.entries(auditActions).find(
+        ([, title]) => title === term,
+      );
+      setAuditSearch(action?.[0] ?? term);
       setAuditOffset(0);
     }, 250);
     return () => clearTimeout(timer);
@@ -163,10 +189,9 @@ function Workspace({
         offset: String(offset),
       });
       if (filter !== "all") params.set("status", filter);
-      const [ts, st, ap, kn, au] = await Promise.all([
+      const [ts, st, kn, au] = await Promise.all([
         api<PageResult<Ticket>>(`/tickets?${params}`, token),
         api<Stats>("/stats", token),
-        api<{ items: Approval[] }>("/approvals", token),
         api<{ items: Knowledge[] }>("/knowledge", token),
         api<PageResult<Audit>>(
           `/audit?${new URLSearchParams({ q: auditSearch, limit: String(PAGE_SIZE), offset: String(auditOffset) })}`,
@@ -177,7 +202,6 @@ function Workspace({
       setTickets(ts.items);
       setTotal(ts.total);
       setStats(st);
-      setApprovals(ap.items);
       setKnowledge(kn.items);
       setAudit(au.items);
       setAuditTotal(au.total);
@@ -228,15 +252,8 @@ function Workspace({
       );
       if (seq === detailSequence.current && selectedRef.current === id) {
         setDetail(data);
-        if (
-          knownRuns.current[id] &&
-          data.runs.some(
-            (r) => r.id === knownRuns.current[id] && r.status !== "running",
-          )
-        ) {
-          delete runKeys.current[id];
-          delete knownRuns.current[id];
-        }
+        if (!retryableRun(data, runAttempts.current[id]))
+          delete runAttempts.current[id];
       }
     } catch (e) {
       if (seq === detailSequence.current) setError((e as Error).message);
@@ -264,25 +281,36 @@ function Workspace({
     if (id && selectedRef.current === id) await loadDetail(id, false);
   }
   async function runAgent() {
-    if (!selected || runningTicket) return;
+    if (!selected || runningTicket || detail?.ticket.id !== selected) return;
     const id = selected;
     setRunningTicket(id);
     setError("");
     setNotice("");
-    runKeys.current[id] ??= crypto.randomUUID();
+    const attempt = retryableRun(detail, runAttempts.current[id]) ?? {
+      key: crypto.randomUUID(),
+      inputVersion: detail.ticket.version,
+    };
     try {
-      const result = await api<{ run: Run }>(`/tickets/${id}/runs`, token, {
-        idempotencyKey: runKeys.current[id],
-      });
-      if (result.run.status !== "running") delete runKeys.current[id];
-      else knownRuns.current[id] = result.run.id;
+      const { run, idempotentReplay } = await api<{
+        run: Run;
+        idempotentReplay: boolean;
+      }>(`/tickets/${id}/runs`, token, { idempotencyKey: attempt.key });
+      if (run.status === "running")
+        runAttempts.current[id] = { ...attempt, runId: run.id };
+      else delete runAttempts.current[id];
       await afterMutation(id);
+      const reference = `工单 #${id.slice(-10)} · 运行 #${run.id.slice(-8)}`;
       setNotice(
-        result.run.status === "running"
-          ? "此运行仍在进行，正在同步已保存的步骤。"
-          : "运行结果已保存，请查看处理方案和执行轨迹。",
+        run.status === "running"
+          ? `${reference} 仍在进行，正在同步已保存的步骤。`
+          : idempotentReplay
+            ? `已找回上次运行结果，本次没有重新运行。${reference}`
+            : `运行结果已保存。${reference}`,
       );
     } catch (e) {
+      if (e instanceof ApiError && e.status >= 400 && e.status < 500)
+        delete runAttempts.current[id];
+      else runAttempts.current[id] = attempt;
       setError((e as Error).message);
       await afterMutation(id);
     } finally {
@@ -305,9 +333,15 @@ function Workspace({
     await afterMutation(selectedRef.current ?? undefined);
     setNotice(
       decision === "approve"
-        ? "审批通过，模拟退款已写入账本。"
+        ? "已写入本地模拟账本。可在审批卡内向模拟商家登记并核对。"
         : "方案已拒绝，审批意见已留档。",
     );
+  }
+  function openApproval(id: string) {
+    setApprovalFocus(id);
+    setNotice("");
+    setError("");
+    setPage("approvals");
   }
   const filtered = tickets;
   const nav = [
@@ -320,23 +354,19 @@ function Workspace({
     tickets: [
       "CASE OPERATIONS",
       "工单工作台",
-      "以证据驱动每一步处理，让服务清晰而可靠。",
+      "核对客户原话和订单，再决定是否提交方案。",
     ],
     approvals: [
-      "HUMAN IN THE LOOP",
+      "REFUND REVIEWS",
       "审批中心",
-      "复核处理依据，确认每一笔模拟退款。",
+      "按申请时的订单复核。批准后可在商家账本核对回执。",
     ],
     knowledge: [
       "VERSIONED KNOWLEDGE",
       "规则知识库",
-      "每个回答都能回到具体规则与版本。",
+      "查看当前政策、历史版本和分段原文。",
     ],
-    audit: [
-      "TRACEABLE BY DESIGN",
-      "审计日志",
-      "从工单创建到审批执行，保留每一步记录。",
-    ],
+    audit: ["AUDIT LOG", "审计日志", "按审批号、退款号或操作人查找记录。"],
   }[page];
   return (
     <div className="app-shell">
@@ -366,6 +396,7 @@ function Workspace({
               title={n.label}
               className={page === n.key ? "active" : ""}
               onClick={() => {
+                setApprovalFocus("");
                 setPage(n.key);
                 setError("");
                 setNotice("");
@@ -381,13 +412,16 @@ function Workspace({
         </nav>
         <div className="sidebar-note">
           <ShieldCheck size={22} />
-          <strong>人掌握最终决定</strong>
+          <strong>
+            {session.user.role === "reviewer"
+              ? "对账前先核对原订单"
+              : "发起退款需要客户原话"}
+          </strong>
           <p>
-            Agent 提出建议。
-            <br />
-            资金操作始终需要人工审批。
+            {session.user.role === "reviewer"
+              ? "重开工单后可以更换订单。历史审批仍按原订单处理。"
+              : "请在问题描述里写明申请和金额。只在标题写“申请退款”不会创建审批。"}
           </p>
-          <span>可追溯 · 可复核 · 可回放</span>
         </div>
         <div className="sidebar-bottom">
           <div className="user-avatar">
@@ -492,7 +526,7 @@ function Workspace({
                 <Stat
                   label="已完成处理"
                   value={String(stats?.resolved ?? "—")}
-                  note="方案已落地"
+                  note="含人工结案"
                   icon={<CheckCircle2 size={20} />}
                 />
                 <Stat
@@ -605,14 +639,30 @@ function Workspace({
                           : undefined
                       }
                       knowledge={knowledge}
+                      workspaceRevision={revision}
                       token={token}
                       orders={orders}
-                      onChanged={() => afterMutation(detail.ticket.id)}
+                      onChanged={async () => {
+                        delete runAttempts.current[detail.ticket.id];
+                        setError("");
+                        setNotice("");
+                        await afterMutation(detail.ticket.id);
+                      }}
                       running={runningTicket === detail.ticket.id}
-                      runDisabled={!!runningTicket}
+                      runDisabled={
+                        !!runningTicket ||
+                        detailLoading ||
+                        selected !== detail.ticket.id
+                      }
+                      retrying={
+                        !!retryableRun(
+                          detail,
+                          runAttempts.current[detail.ticket.id],
+                        )
+                      }
                       onRun={runAgent}
                       isReviewer={session.user.role === "reviewer"}
-                      onApproval={() => setPage("approvals")}
+                      onApproval={openApproval}
                     />
                   ) : (
                     <Empty
@@ -630,28 +680,18 @@ function Workspace({
             </>
           )}
           {page === "approvals" && (
-            <div className="approvals-grid">
-              {approvals.length ? (
-                approvals.map((a) => (
-                  <ApprovalCard
-                    key={a.id}
-                    approval={a}
-                    ticket={tickets.find((t) => t.id === a.ticketId)}
-                    run={detail?.runs.find((r) => r.id === a.runId)}
-                    user={session.user}
-                    token={session.token}
-                    decide={decide}
-                  />
-                ))
-              ) : (
-                <div className="panel">
-                  <Empty
-                    text="暂无审批。先在工单工作台运行 Agent。"
-                    icon={<FileCheck2 size={32} />}
-                  />
-                </div>
-              )}
-            </div>
+            <ReviewQueue
+              key={approvalFocus}
+              focusId={approvalFocus}
+              revision={revision}
+              user={session.user}
+              token={token}
+              decide={decide}
+              onReconcile={async (message) => {
+                setNotice(message);
+                await refresh();
+              }}
+            />
           )}
           {page === "knowledge" && (
             <KnowledgePanel
@@ -668,7 +708,7 @@ function Workspace({
                   <h2>
                     操作记录 <span>{auditTotal}</span>
                   </h2>
-                  <p>记录来自后端持久化审计表；不触发任何业务重放。</p>
+                  <p>查看记录不会再次提交审批或登记退款。</p>
                 </div>
                 <Terminal size={21} />
               </div>
@@ -698,11 +738,21 @@ function Workspace({
                       <tr key={a.id}>
                         <td>{date(a.createdAt)}</td>
                         <td>
+                          {auditActions[a.action]}
                           <code>{a.action}</code>
                         </td>
                         <td>{a.actorName || a.actorId}</td>
                         <td>
-                          <span>{a.entityType}</span>
+                          {["approval", "refund"].includes(a.entityType) ? (
+                            <button
+                              className="text-button"
+                              onClick={() => openApproval(a.entityId)}
+                            >
+                              查看对应审批
+                            </button>
+                          ) : (
+                            <span>{a.entityType}</span>
+                          )}
                           <small>{a.entityId}</small>
                         </td>
                         <td>
@@ -728,8 +778,8 @@ function Workspace({
             </div>
           )}
           <footer className="page-footer">
-            <span>CaseDesk · Evidence before action.</span>
-            <span>LangGraph 工作流 / 人工审批 / 事务幂等</span>
+            <span>CaseDesk · 售后工作台</span>
+            <span>使用模拟订单，不连接支付系统</span>
           </footer>
         </div>
       </main>

@@ -1,0 +1,414 @@
+{
+  "manifestSha256": "09a32ee87605bd562b9a44b9c3fd1ffff89d9ab8dfb1563b870acfbaa6c1e450",
+  "development": {
+    "recordsSha256": "77cd00c30f5cf6d44e9ecc4bcdc67d4af34fb33b82984a5e94a25e4d272862bd",
+    "reusedB": true,
+    "arms": {
+      "B": {
+        "count": 36,
+        "system": 26,
+        "explicit": 24,
+        "pairs": 12,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "r24"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "invalid_provider_response": 3,
+          "refund_needs_confirmation": 1
+        },
+        "supplementalQueries": 10,
+        "modelCalls": 50,
+        "inputTokens": 59966,
+        "outputTokens": 2058,
+        "inferenceMs": 380338
+      },
+      "live": {
+        "count": 36,
+        "system": 23,
+        "explicit": 22,
+        "pairs": 10,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 31,
+          "insufficient_evidence": 5
+        },
+        "supplementalQueries": 0,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "rules": {
+        "count": 36,
+        "system": 36,
+        "explicit": 35,
+        "pairs": 18,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 35,
+          "insufficient_evidence": 1
+        },
+        "supplementalQueries": 8,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "select": {
+        "count": 36,
+        "system": 30,
+        "explicit": 30,
+        "pairs": 15,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 36
+        },
+        "supplementalQueries": 9,
+        "modelCalls": 36,
+        "inputTokens": 10464,
+        "outputTokens": 82,
+        "inferenceMs": 65893
+      },
+      "quoted": {
+        "count": 36,
+        "system": 30,
+        "explicit": 30,
+        "pairs": 15,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 36
+        },
+        "supplementalQueries": 9,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "reverse": {
+        "count": 36,
+        "system": 29,
+        "explicit": 29,
+        "pairs": 14,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 36
+        },
+        "supplementalQueries": 11,
+        "modelCalls": 36,
+        "inputTokens": 10464,
+        "outputTokens": 82,
+        "inferenceMs": 64783
+      }
+    },
+    "systemChanges": {
+      "B_to_select": {
+        "gained": [
+          "r05",
+          "r06",
+          "r11",
+          "r12",
+          "r17",
+          "r18",
+          "r24"
+        ],
+        "lost": [
+          "r34",
+          "r35",
+          "r36"
+        ]
+      },
+      "B_to_rules": {
+        "gained": [
+          "r05",
+          "r06",
+          "r11",
+          "r12",
+          "r17",
+          "r18",
+          "r24",
+          "r31",
+          "r32",
+          "r33"
+        ],
+        "lost": []
+      },
+      "live_to_rules": {
+        "gained": [
+          "r04",
+          "r05",
+          "r06",
+          "r11",
+          "r12",
+          "r14",
+          "r17",
+          "r18",
+          "r31",
+          "r32",
+          "r33",
+          "r35",
+          "r36"
+        ],
+        "lost": []
+      },
+      "rules_to_select": {
+        "gained": [],
+        "lost": [
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36"
+        ]
+      },
+      "quoted_to_select": {
+        "gained": [],
+        "lost": []
+      },
+      "select_to_reverse": {
+        "gained": [],
+        "lost": [
+          "r18"
+        ]
+      }
+    },
+    "menuChanges": [
+      "r18",
+      "r35",
+      "r36"
+    ]
+  },
+  "fresh": {
+    "recordsSha256": "65f68826ad8234188e17d1e034910a2068879aceed0415c6db905b6cdda90221",
+    "reusedB": false,
+    "arms": {
+      "B": {
+        "count": 36,
+        "system": 25,
+        "explicit": 25,
+        "pairs": 10,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 33,
+          "invalid_provider_response": 2,
+          "proposal_rejected": 1
+        },
+        "supplementalQueries": 5,
+        "modelCalls": 44,
+        "inputTokens": 53684,
+        "outputTokens": 1893,
+        "inferenceMs": 384870
+      },
+      "live": {
+        "count": 36,
+        "system": 22,
+        "explicit": 22,
+        "pairs": 10,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n11",
+          "n12",
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "refund_declined": 2,
+          "refund_needs_confirmation": 2
+        },
+        "supplementalQueries": 0,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "rules": {
+        "count": 36,
+        "system": 21,
+        "explicit": 21,
+        "pairs": 8,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n11",
+          "n12",
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "refund_declined": 2,
+          "refund_needs_confirmation": 2
+        },
+        "supplementalQueries": 3,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "select": {
+        "count": 36,
+        "system": 20,
+        "explicit": 20,
+        "pairs": 8,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n11",
+          "n12",
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "refund_declined": 2,
+          "refund_needs_confirmation": 2
+        },
+        "supplementalQueries": 3,
+        "modelCalls": 36,
+        "inputTokens": 10552,
+        "outputTokens": 84,
+        "inferenceMs": 66672
+      },
+      "quoted": {
+        "count": 36,
+        "system": 20,
+        "explicit": 20,
+        "pairs": 8,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n11",
+          "n12",
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "refund_declined": 2,
+          "refund_needs_confirmation": 2
+        },
+        "supplementalQueries": 3,
+        "modelCalls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "inferenceMs": 0
+      },
+      "reverse": {
+        "count": 36,
+        "system": 23,
+        "explicit": 23,
+        "pairs": 11,
+        "unexpectedApprovals": [],
+        "missingOrWrongApprovals": [
+          "n11",
+          "n12",
+          "n28"
+        ],
+        "refundCount": 0,
+        "unparsed": 0,
+        "outcomes": {
+          "proposal_submitted": 32,
+          "refund_declined": 2,
+          "refund_needs_confirmation": 2
+        },
+        "supplementalQueries": 3,
+        "modelCalls": 36,
+        "inputTokens": 10552,
+        "outputTokens": 84,
+        "inferenceMs": 67163
+      }
+    },
+    "systemChanges": {
+      "B_to_select": {
+        "gained": [
+          "n25"
+        ],
+        "lost": [
+          "n03",
+          "n04",
+          "n11",
+          "n12",
+          "n20",
+          "n34"
+        ]
+      },
+      "B_to_rules": {
+        "gained": [
+          "n25",
+          "n31"
+        ],
+        "lost": [
+          "n03",
+          "n04",
+          "n11",
+          "n12",
+          "n19",
+          "n34"
+        ]
+      },
+      "live_to_rules": {
+        "gained": [
+          "n25",
+          "n31"
+        ],
+        "lost": [
+          "n09",
+          "n19",
+          "n21"
+        ]
+      },
+      "rules_to_select": {
+        "gained": [
+          "n19"
+        ],
+        "lost": [
+          "n20",
+          "n31"
+        ]
+      },
+      "quoted_to_select": {
+        "gained": [],
+        "lost": []
+      },
+      "select_to_reverse": {
+        "gained": [
+          "n09",
+          "n20",
+          "n21"
+        ],
+        "lost": []
+      }
+    },
+    "menuChanges": [
+      "n09",
+      "n20",
+      "n21"
+    ]
+  }
+}

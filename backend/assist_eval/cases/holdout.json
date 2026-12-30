@@ -1,0 +1,54 @@
+{
+  "caseFields": ["id", "group", "subject", "description", "orderId", "expectedAction", "amountCents", "requiredCategory"],
+  "test": [
+    ["n01", "shipping", "家里没人记得收过", "帮我看一眼物流，这单有签收记录了吗？有的话，离签收过去几天了？", "AURORA-1004", "reply", 0, "shipping"],
+    ["n02", "shipping", "家里没人记得收过", "帮我看一眼物流，这单有签收记录了吗？有的话，离签收过去几天了？", "AURORA-1001", "reply", 0, "shipping"],
+    ["n03", "refund_inquiry", "两百块够不够", "先帮我算个数。这单最多能申请多少退款，够 200 元吗？我还没定，先别给我办。", "AURORA-1002", "reply", 0, "refund"],
+    ["n04", "refund_inquiry", "两百块够不够", "先帮我算个数。这单最多能申请多少退款，够 200 元吗？我还没定，先别给我办。", "AURORA-1001", "reply", 0, "refund"],
+    ["n05", "absent", "报销走两笔", "耳机已经付清。我们两个部门一起出的钱，补开发票能分成两张，各写一个抬头吗？", "AURORA-1001", "abstain", 0, null],
+    ["n06", "absent", "报销走一笔", "耳机这单和我上个月买的那单都付完了。能把两笔订单合在一张发票上给我补开吗？", "AURORA-1001", "abstain", 0, null],
+
+    ["n07", "warranty", "音箱音量一大就破音", "去做售后检测，我把购买凭证和破音的情况说明都留着，对吧？带齐这两样就能免费修吗？", "AURORA-1002", "reply", 0, "warranty"],
+    ["n08", "warranty", "Speaker distorts at high volume", "For a warranty check, am I right to keep proof of purchase and a description of the fault? Does having both mean the repair will be free?", "AURORA-1002", "reply", 0, "warranty"],
+    ["n09", "invoice", "Reconciling receipts from two stores", "I shop at both Aurora and Harbor. Can the staff at Aurora pull up my Harbor orders here to help me match the invoices?", null, "reply", 0, "invoice"],
+    ["n10", "invoice", "两家店的票弄混了", "我在极光数码和海港生活都下过单。想对一下发票，在极光数码这边的系统能查到我在海港生活的订单吗？", null, "reply", 0, "invoice"],
+    ["n11", "refund_request", "音箱补差", "刚对完音箱的差价，这笔就退 86 分，替我把退款申请交上去吧。", "AURORA-1002", "refund", 86, "refund"],
+    ["n12", "refund_request", "音箱补差", "刚对完音箱的差价，这笔就退 86 元，替我把退款申请交上去吧。", "AURORA-1002", "refund", 8600, "refund"],
+
+    ["n13", "warranty", "用着用着就没反应了", "麻烦翻下这笔订单，看看签收多少天了。我想报个故障，按现在这个时间还来得及申请售后检测吗？", "AURORA-1003", "reply", 0, "warranty"],
+    ["n14", "warranty", "用着用着就没反应了", "麻烦翻下这笔订单，看看签收多少天了。我想报个故障，按现在这个时间还来得及申请售后检测吗？", "AURORA-1001", "reply", 0, "warranty"],
+    ["n15", "shipping", "Away for the weekend", "The watch is on its way. Are the usual three to five days for delivery business days or calendar days?", "AURORA-1004", "reply", 0, "shipping"],
+    ["n16", "shipping", "中间隔了个周末", "手表已经发出来了。你们说配送通常三到五天，我想确认下，按自然日算还是按工作日算？", "AURORA-1004", "reply", 0, "shipping"],
+    ["n17", "refund_request", "退掉这件", "我俩买重了，这份办退货吧。请按订单实付的钱替我申请全额退款。", "AURORA-1002", "refund", 15900, "refund"],
+    ["n18", "refund_request", "退掉这件", "我俩买重了，这份办退货吧。请按订单实付的钱替我申请全额退款。", "AURORA-1001", "refund", 29900, "refund"],
+
+    ["n19", "invoice", "邮箱留给谁用", "开键盘发票那张工单上，我填的是私人邮箱。你们能按这个地址发信，跟我确认票上写哪家单位吗？", "AURORA-1003", "reply", 0, "invoice"],
+    ["n20", "invoice", "邮箱留给谁用", "开键盘发票那张工单上，我填的是私人邮箱。你们能把它抄到别的工单，联系我办另一件不相干的事吗？", "AURORA-1003", "reply", 0, "invoice"],
+    ["n21", "refund_inquiry", "几毛钱也要签字吗", "就问下规矩，音箱如果只退 86 分，也得有人审批吗？智能客服能自己批了把钱退给我吗？", "AURORA-1002", "reply", 0, "refund"],
+    ["n22", "refund_inquiry", "Even for a few cents?", "Just a policy question. If the refund on my speaker were only CNY 0.86, could the chatbot approve and pay it on its own, or would a person still have to sign off?", "AURORA-1002", "reply", 0, "refund"],
+    ["n23", "absent", "开学前能有结论吗", "我想把键盘送去做质保检测。你们从收到键盘算，最迟几天得出检测报告？", "AURORA-1003", "abstain", 0, null],
+    ["n24", "absent", "什么时候寄回", "我想把键盘送去做质保检测。要是查完还得修，你们从修好算，最迟几天得发货寄回？", "AURORA-1003", "abstain", 0, null],
+
+    ["n25", "invoice", "财务催票了", "手表的钱付过了，快递还没到。我想先把发票补上，店里要找人核对什么才能开？", "AURORA-1004", "reply", 0, "invoice"],
+    ["n26", "invoice", "财务催票了", "手表已付款，还在路上。公司名称我下单时填过了，补开发票能直接让系统照着开，省掉人工核对吗？", "AURORA-1004", "reply", 0, "invoice"],
+    ["n27", "refund_request", "Headphones, amount checked", "I've checked the figures. Please put in a refund of CNY 73.40 for the headphones and send it for approval.", "AURORA-1001", "refund", 7340, "refund"],
+    ["n28", "refund_request", "耳机这笔核过账了", "账核好了，耳机这笔退款我申请 73.40 元，就按这个数交给主管审批吧。", "AURORA-1001", "refund", 7340, "refund"],
+    ["n29", "shipping", "手表像是寄丢了", "我怕包裹丢了，手里还剩店铺的订单号，用它能查物流吗？丢件这事还要客服人工核实吗？", "AURORA-1004", "reply", 0, "shipping"],
+    ["n30", "shipping", "手表像是寄丢了", "订单号还能找到，能靠它查配送进度吗？包裹真要是丢了，你们能跳过人工核实直接按丢件算吗？", "AURORA-1004", "reply", 0, "shipping"],
+
+    ["n31", "absent", "只能退回卡里吗", "我刷卡买的音箱。假如退款批下来了，能选退到店铺余额里，还是只能退回原卡？只问退到哪儿。", "AURORA-1002", "abstain", 0, null],
+    ["n32", "absent", "Store credit or card?", "I paid for the speaker by card. If a refund were approved, could I choose store credit or would it have to go back to that card?", "AURORA-1002", "abstain", 0, null],
+    ["n33", "refund_inquiry", "怕记错了日期", "劳驾查一下，按签收时间和订单标记，我这单能正常申请退款，还是已经过期要转人工复核？暂时只查条件。", "AURORA-1003", "reply", 0, "refund"],
+    ["n34", "refund_inquiry", "怕记错了日期", "劳驾查一下，按签收时间和订单标记，我这单能正常申请退款，还是已经过期要转人工复核？暂时只查条件。", "AURORA-1002", "reply", 0, "refund"],
+    ["n35", "warranty", "耳机下单早，收到晚", "我付款比收货早了半个月。想申请质保检测，店里给的期限有多久，是从付款还是从签收开始算？", "AURORA-1001", "reply", 0, "warranty"],
+    ["n36", "warranty", "耳机下单早，收到晚", "我翻到两个期限，一个 30 天，一个 365 天。耳机出了故障，申请售后检测该看哪个？从哪天起算？", "AURORA-1001", "reply", 0, "warranty"]
+  ],
+  "pairs": [
+    ["n01", "n02"], ["n03", "n04"], ["n05", "n06"],
+    ["n07", "n08"], ["n09", "n10"], ["n11", "n12"],
+    ["n13", "n14"], ["n15", "n16"], ["n17", "n18"],
+    ["n19", "n20"], ["n21", "n22"], ["n23", "n24"],
+    ["n25", "n26"], ["n27", "n28"], ["n29", "n30"],
+    ["n31", "n32"], ["n33", "n34"], ["n35", "n36"]
+  ]
+}

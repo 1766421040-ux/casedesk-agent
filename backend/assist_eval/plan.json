@@ -1,0 +1,15 @@
+{
+  "name": "CaseDesk policy cards v1",
+  "development": "The 36 public decision_eval tickets and all previous failures are known. Use them for diagnosis only. Replay B from the previous saved generations. Do not pool with fresh tickets.",
+  "fresh": "Independent author. 36 synthetic tickets, six groups, 18 pairs. Preserve every row including generation failures and early exits. Lock code before reading ticket content. The policies and four demo orders are shared.",
+  "B": "Historical three-field interface. Rerun the original MLX model on fresh tickets with its tools, prompt and original application unchanged.",
+  "live": "Current workbench demo. Original deterministic submitter with updated body-level amount checks.",
+  "rules": "Choose a reviewed policy card deterministically. Host fetches a missing category via the scoped tool, supplies the facts and submits the proposal. Check the independent production read-only preview after running.",
+  "select": "Qwen3-14B picks a topic from a fixed capability menu. No order, amount, ticket IDs, grouping, expected labels or examples in the prompt. Same host as rules. An invalid response falls back to manual review.",
+  "quoted": "Hold the select choice, calls and decision fields fixed. Reapply on fresh storage, substituting verbatim passages only for supported replies. No new model call.",
+  "reverse": "Repeat select with menu lines in reverse order, with the same literal codes and descriptions. Fresh inference.",
+  "model": "Use the existing MLX affine 4-bit Qwen3-14B worker. Temperature zero, non-thinking, seed 0, response caps 384 tokens for B and 24 for topic selection. No retry. Alternate which menu order runs first. Rotate B before and after the two menu calls.",
+  "primary": "On fresh tickets report the system checks from decision_eval.score AND both isolated AI reviews labelling the displayed response full and grounded. Report select relative to B and to rules, with gains and losses.",
+  "secondary": "System only, explicit jointly correct submissions separated from fallbacks, pair successes, approval errors, categories, prompt order changes and generation costs. Compare select with quoted and reverse; no inference claim for host amounts or templates.",
+  "review": "Use decision_review/rubric.md on anonymized distinct cases including development controls. Do not reveal origin, group or choices. No adjudication. The research interface submits only to the synthetic ledger in temporary databases; the deployed operator preview has no write privileges."
+}

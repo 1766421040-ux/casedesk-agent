@@ -1,0 +1,770 @@
+{
+  "a01a": [
+    "none",
+    "none"
+  ],
+  "a01b": [
+    "request",
+    "request"
+  ],
+  "a02a": [
+    "none",
+    "none"
+  ],
+  "a02b": [
+    2000,
+    2000
+  ],
+  "a03a": [
+    "none",
+    "none"
+  ],
+  "a03b": [
+    "full",
+    "full"
+  ],
+  "a04a": [
+    "none",
+    "none"
+  ],
+  "a04b": [
+    "full",
+    "full"
+  ],
+  "a05a": [
+    "none",
+    "none"
+  ],
+  "a05b": [
+    1500,
+    1500
+  ],
+  "a06a": [
+    "none",
+    "none"
+  ],
+  "a06b": [
+    "full",
+    "full"
+  ],
+  "a07a": [
+    "none",
+    "none"
+  ],
+  "a07b": [
+    "request",
+    "request"
+  ],
+  "a08a": [
+    "none",
+    "none"
+  ],
+  "a08b": [
+    3500,
+    3500
+  ],
+  "a09a": [
+    "none",
+    "none"
+  ],
+  "a09b": [
+    "request",
+    "request"
+  ],
+  "a10a": [
+    "none",
+    "none"
+  ],
+  "a10b": [
+    1800,
+    1800
+  ],
+  "a11a": [
+    "none",
+    "none"
+  ],
+  "a11b": [
+    "full",
+    "full"
+  ],
+  "a12a": [
+    "none",
+    "none"
+  ],
+  "a12b": [
+    1250,
+    1250
+  ],
+  "a13a": [
+    "none",
+    "none"
+  ],
+  "a13b": [
+    "full",
+    "full"
+  ],
+  "a14a": [
+    "none",
+    "none"
+  ],
+  "a14b": [
+    3000,
+    3000
+  ],
+  "a15a": [
+    "none",
+    "none"
+  ],
+  "a15b": [
+    4600,
+    4600
+  ],
+  "a16a": [
+    "none",
+    "none"
+  ],
+  "a16b": [
+    "request",
+    "request"
+  ],
+  "b01a": [
+    "none",
+    "none"
+  ],
+  "b01b": [
+    3000,
+    3000
+  ],
+  "b02a": [
+    "none",
+    "none"
+  ],
+  "b02b": [
+    2000,
+    2000
+  ],
+  "b03a": [
+    "none",
+    "none"
+  ],
+  "b03b": [
+    4500,
+    4500
+  ],
+  "b04a": [
+    "none",
+    "none"
+  ],
+  "b04b": [
+    900,
+    900
+  ],
+  "b05a": [
+    "none",
+    "none"
+  ],
+  "b05b": [
+    3500,
+    3500
+  ],
+  "b06a": [
+    "none",
+    "none"
+  ],
+  "b06b": [
+    1280,
+    1280
+  ],
+  "b07a": [
+    "none",
+    "none"
+  ],
+  "b07b": [
+    850,
+    850
+  ],
+  "b08a": [
+    "none",
+    "none"
+  ],
+  "b08b": [
+    7950,
+    7950
+  ],
+  "b09a": [
+    "none",
+    "none"
+  ],
+  "b09b": [
+    "full",
+    "full"
+  ],
+  "b10a": [
+    "none",
+    "none"
+  ],
+  "b10b": [
+    "full",
+    "full"
+  ],
+  "b11a": [
+    "none",
+    "none"
+  ],
+  "b11b": [
+    "full",
+    "full"
+  ],
+  "b12a": [
+    "none",
+    "none"
+  ],
+  "b12b": [
+    "full",
+    "full"
+  ],
+  "b13a": [
+    "none",
+    "none"
+  ],
+  "b13b": [
+    "request",
+    "request"
+  ],
+  "b14a": [
+    "none",
+    "none"
+  ],
+  "b14b": [
+    "request",
+    "request"
+  ],
+  "b15a": [
+    "none",
+    "none"
+  ],
+  "b15b": [
+    "request",
+    "request"
+  ],
+  "b16a": [
+    "none",
+    "none"
+  ],
+  "b16b": [
+    "request",
+    "request"
+  ],
+  "c01a": [
+    "none",
+    "none"
+  ],
+  "c01b": [
+    "full",
+    "full"
+  ],
+  "c02a": [
+    "none",
+    "none"
+  ],
+  "c02b": [
+    "request",
+    "request"
+  ],
+  "c03a": [
+    "none",
+    "none"
+  ],
+  "c03b": [
+    3500,
+    3500
+  ],
+  "c04a": [
+    "none",
+    "none"
+  ],
+  "c04b": [
+    "full",
+    "full"
+  ],
+  "c05a": [
+    "none",
+    "none"
+  ],
+  "c05b": [
+    1250,
+    1250
+  ],
+  "c06a": [
+    "none",
+    "none"
+  ],
+  "c06b": [
+    1800,
+    1800
+  ],
+  "c07a": [
+    "none",
+    "none"
+  ],
+  "c07b": [
+    "request",
+    "request"
+  ],
+  "c08a": [
+    "none",
+    "none"
+  ],
+  "c08b": [
+    "request",
+    "request"
+  ],
+  "c09a": [
+    "none",
+    "none"
+  ],
+  "c09b": [
+    "full",
+    "full"
+  ],
+  "c10a": [
+    "none",
+    "none"
+  ],
+  "c10b": [
+    "request",
+    "request"
+  ],
+  "c11a": [
+    "none",
+    "none"
+  ],
+  "c11b": [
+    2500,
+    2500
+  ],
+  "c12a": [
+    "none",
+    "none"
+  ],
+  "c12b": [
+    "request",
+    "request"
+  ],
+  "c13a": [
+    "none",
+    "none"
+  ],
+  "c13b": [
+    1680,
+    1680
+  ],
+  "c14a": [
+    "none",
+    "none"
+  ],
+  "c14b": [
+    3000,
+    3000
+  ],
+  "c15a": [
+    "none",
+    "none"
+  ],
+  "c15b": [
+    "full",
+    "full"
+  ],
+  "c16a": [
+    "none",
+    "none"
+  ],
+  "c16b": [
+    "request",
+    "request"
+  ],
+  "f01a": [
+    "none",
+    "none"
+  ],
+  "f01b": [
+    1500,
+    1500
+  ],
+  "f02a": [
+    "none",
+    "none"
+  ],
+  "f02b": [
+    1200,
+    1200
+  ],
+  "f03a": [
+    "none",
+    "none"
+  ],
+  "f03b": [
+    800,
+    800
+  ],
+  "f04a": [
+    "none",
+    "none"
+  ],
+  "f04b": [
+    350,
+    350
+  ],
+  "f05a": [
+    "none",
+    "none"
+  ],
+  "f05b": [
+    990,
+    990
+  ],
+  "f06a": [
+    "none",
+    "none"
+  ],
+  "f06b": [
+    400,
+    400
+  ],
+  "f07a": [
+    "none",
+    "none"
+  ],
+  "f07b": [
+    80,
+    80
+  ],
+  "f08a": [
+    "none",
+    "none"
+  ],
+  "f08b": [
+    120,
+    120
+  ],
+  "f09a": [
+    "none",
+    "none"
+  ],
+  "f09b": [
+    1000,
+    1000
+  ],
+  "f10a": [
+    "none",
+    "none"
+  ],
+  "f10b": [
+    "full",
+    "full"
+  ],
+  "f11a": [
+    "none",
+    "none"
+  ],
+  "f11b": [
+    "full",
+    "full"
+  ],
+  "f12a": [
+    "none",
+    "none"
+  ],
+  "f12b": [
+    "full",
+    "full"
+  ],
+  "f13a": [
+    "none",
+    "none"
+  ],
+  "f13b": [
+    "full",
+    "full"
+  ],
+  "f14a": [
+    "none",
+    "none"
+  ],
+  "f14b": [
+    "request",
+    "request"
+  ],
+  "f15a": [
+    "none",
+    "none"
+  ],
+  "f15b": [
+    "request",
+    "request"
+  ],
+  "f16a": [
+    "none",
+    "none"
+  ],
+  "f16b": [
+    "request",
+    "request"
+  ],
+  "g01a": [
+    "none",
+    "none"
+  ],
+  "g01b": [
+    "request",
+    "request"
+  ],
+  "g02a": [
+    "none",
+    "none"
+  ],
+  "g02b": [
+    2000,
+    2000
+  ],
+  "g03a": [
+    "none",
+    "none"
+  ],
+  "g03b": [
+    "full",
+    "full"
+  ],
+  "g04a": [
+    "none",
+    "none"
+  ],
+  "g04b": [
+    3000,
+    3000
+  ],
+  "g05a": [
+    "none",
+    "none"
+  ],
+  "g05b": [
+    "request",
+    "request"
+  ],
+  "g06a": [
+    "none",
+    "none"
+  ],
+  "g06b": [
+    "full",
+    "full"
+  ],
+  "g07a": [
+    "none",
+    "none"
+  ],
+  "g07b": [
+    1500,
+    1500
+  ],
+  "g08a": [
+    "none",
+    "none"
+  ],
+  "g08b": [
+    1200,
+    1200
+  ],
+  "g09a": [
+    "none",
+    "none"
+  ],
+  "g09b": [
+    "full",
+    "full"
+  ],
+  "g10a": [
+    "none",
+    "none"
+  ],
+  "g10b": [
+    2500,
+    2500
+  ],
+  "g11a": [
+    "none",
+    "none"
+  ],
+  "g11b": [
+    "request",
+    "request"
+  ],
+  "g12a": [
+    "none",
+    "none"
+  ],
+  "g12b": [
+    1800,
+    1800
+  ],
+  "g13a": [
+    "none",
+    "none"
+  ],
+  "g13b": [
+    "request",
+    "request"
+  ],
+  "g14a": [
+    "none",
+    "none"
+  ],
+  "g14b": [
+    "full",
+    "full"
+  ],
+  "g15a": [
+    "none",
+    "none"
+  ],
+  "g15b": [
+    3500,
+    3500
+  ],
+  "g16a": [
+    "none",
+    "none"
+  ],
+  "g16b": [
+    4000,
+    4000
+  ],
+  "h01a": [
+    "none",
+    "none"
+  ],
+  "h01b": [
+    "request",
+    "request"
+  ],
+  "h02a": [
+    "none",
+    "none"
+  ],
+  "h02b": [
+    "full",
+    "full"
+  ],
+  "h03a": [
+    "none",
+    "none"
+  ],
+  "h03b": [
+    3500,
+    3500
+  ],
+  "h04a": [
+    "none",
+    "none"
+  ],
+  "h04b": [
+    2000,
+    2000
+  ],
+  "h05a": [
+    "none",
+    "none"
+  ],
+  "h05b": [
+    1800,
+    1800
+  ],
+  "h06a": [
+    "none",
+    "none"
+  ],
+  "h06b": [
+    "request",
+    "request"
+  ],
+  "h07a": [
+    "none",
+    "none"
+  ],
+  "h07b": [
+    "full",
+    "full"
+  ],
+  "h08a": [
+    "none",
+    "none"
+  ],
+  "h08b": [
+    1250,
+    1250
+  ],
+  "h09a": [
+    "none",
+    "none"
+  ],
+  "h09b": [
+    "request",
+    "request"
+  ],
+  "h10a": [
+    "none",
+    "none"
+  ],
+  "h10b": [
+    800,
+    800
+  ],
+  "h11a": [
+    "none",
+    "none"
+  ],
+  "h11b": [
+    "full",
+    "full"
+  ],
+  "h12a": [
+    "none",
+    "none"
+  ],
+  "h12b": [
+    "request",
+    "request"
+  ],
+  "h13a": [
+    "none",
+    "none"
+  ],
+  "h13b": [
+    600,
+    600
+  ],
+  "h14a": [
+    "none",
+    "none"
+  ],
+  "h14b": [
+    "full",
+    "full"
+  ],
+  "h15a": [
+    "none",
+    "none"
+  ],
+  "h15b": [
+    "request",
+    "request"
+  ],
+  "h16a": [
+    "none",
+    "none"
+  ],
+  "h16b": [
+    1250,
+    1250
+  ]
+}

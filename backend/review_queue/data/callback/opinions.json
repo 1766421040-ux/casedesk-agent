@@ -1,0 +1,482 @@
+{
+  "j011": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j012": [
+    {
+      "cents": 1500,
+      "uncertain": false
+    },
+    {
+      "cents": 1500,
+      "uncertain": false
+    }
+  ],
+  "j021": [
+    {
+      "cents": 3680,
+      "uncertain": false
+    },
+    {
+      "cents": 3680,
+      "uncertain": false
+    }
+  ],
+  "j022": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j031": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j032": [
+    {
+      "cents": 800,
+      "uncertain": false
+    },
+    {
+      "cents": 800,
+      "uncertain": false
+    }
+  ],
+  "j041": [
+    {
+      "cents": 65,
+      "uncertain": false
+    },
+    {
+      "cents": 65,
+      "uncertain": false
+    }
+  ],
+  "j042": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j051": [
+    {
+      "cents": 2400,
+      "uncertain": false
+    },
+    {
+      "cents": 2400,
+      "uncertain": false
+    }
+  ],
+  "j052": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j061": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j062": [
+    {
+      "cents": 990,
+      "uncertain": false
+    },
+    {
+      "cents": 990,
+      "uncertain": false
+    }
+  ],
+  "j071": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j072": [
+    {
+      "cents": 6800,
+      "uncertain": false
+    },
+    {
+      "cents": 6800,
+      "uncertain": false
+    }
+  ],
+  "j081": [
+    {
+      "cents": 300,
+      "uncertain": false
+    },
+    {
+      "cents": 300,
+      "uncertain": false
+    }
+  ],
+  "j082": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j091": [
+    {
+      "cents": 1,
+      "uncertain": false
+    },
+    {
+      "cents": 1,
+      "uncertain": false
+    }
+  ],
+  "j092": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j101": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j102": [
+    {
+      "cents": 4200,
+      "uncertain": false
+    },
+    {
+      "cents": 4200,
+      "uncertain": false
+    }
+  ],
+  "j111": [
+    {
+      "cents": 1950,
+      "uncertain": false
+    },
+    {
+      "cents": 1950,
+      "uncertain": false
+    }
+  ],
+  "j112": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j121": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "j122": [
+    {
+      "cents": 15000,
+      "uncertain": false
+    },
+    {
+      "cents": 15000,
+      "uncertain": false
+    }
+  ],
+  "k011": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k012": [
+    {
+      "cents": 6850,
+      "uncertain": false
+    },
+    {
+      "cents": 6850,
+      "uncertain": false
+    }
+  ],
+  "k021": [
+    {
+      "cents": 4500,
+      "uncertain": false
+    },
+    {
+      "cents": 4500,
+      "uncertain": false
+    }
+  ],
+  "k022": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k031": [
+    {
+      "cents": 7200,
+      "uncertain": false
+    },
+    {
+      "cents": 7200,
+      "uncertain": false
+    }
+  ],
+  "k032": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k041": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k042": [
+    {
+      "cents": 2380,
+      "uncertain": false
+    },
+    {
+      "cents": 2380,
+      "uncertain": false
+    }
+  ],
+  "k051": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k052": [
+    {
+      "cents": 3000,
+      "uncertain": false
+    },
+    {
+      "cents": 3000,
+      "uncertain": false
+    }
+  ],
+  "k061": [
+    {
+      "cents": 4000,
+      "uncertain": false
+    },
+    {
+      "cents": 4000,
+      "uncertain": false
+    }
+  ],
+  "k062": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k071": [
+    {
+      "cents": 0,
+      "uncertain": true
+    },
+    {
+      "cents": 0,
+      "uncertain": true
+    }
+  ],
+  "k072": [
+    {
+      "cents": 3600,
+      "uncertain": false
+    },
+    {
+      "cents": 3600,
+      "uncertain": false
+    }
+  ],
+  "k081": [
+    {
+      "cents": 11500,
+      "uncertain": false
+    },
+    {
+      "cents": 11500,
+      "uncertain": false
+    }
+  ],
+  "k082": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k091": [
+    {
+      "cents": 800,
+      "uncertain": false
+    },
+    {
+      "cents": 800,
+      "uncertain": false
+    }
+  ],
+  "k092": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k101": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k102": [
+    {
+      "cents": 1495,
+      "uncertain": false
+    },
+    {
+      "cents": 1495,
+      "uncertain": false
+    }
+  ],
+  "k111": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ],
+  "k112": [
+    {
+      "cents": 10675,
+      "uncertain": false
+    },
+    {
+      "cents": 10675,
+      "uncertain": false
+    }
+  ],
+  "k121": [
+    {
+      "cents": 3200,
+      "uncertain": false
+    },
+    {
+      "cents": 3200,
+      "uncertain": false
+    }
+  ],
+  "k122": [
+    {
+      "cents": 0,
+      "uncertain": false
+    },
+    {
+      "cents": 0,
+      "uncertain": false
+    }
+  ]
+}

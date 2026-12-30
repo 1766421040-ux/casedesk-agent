@@ -1,0 +1,58 @@
+{
+  "releaseLockSha256": "d17a907703d8e4442b7c33ea49407d48d1ddaf73556c7bb68bf02b850276326a",
+  "development": {
+    "inputsSha256": "aae5c0ab0c297395660a22caacd52826039e01f4e193f54916a6f8220972a986",
+    "firstSha256": "77cd00c30f5cf6d44e9ecc4bcdc67d4af34fb33b82984a5e94a25e4d272862bd",
+    "recordsSha256": "343f2b8b406a523f0e493b9032df00594db73453edcc3d45695f89843724da8c",
+    "before": 23,
+    "after": 36,
+    "pairsAfter": 18,
+    "explicitAfter": 35,
+    "refundCount": 0,
+    "gained": [
+      "r04",
+      "r05",
+      "r06",
+      "r11",
+      "r12",
+      "r14",
+      "r17",
+      "r18",
+      "r31",
+      "r32",
+      "r33",
+      "r35",
+      "r36"
+    ],
+    "lost": [],
+    "bothFailed": []
+  },
+  "fresh": {
+    "inputsSha256": "8a72bf7abdd3ab35b166d81003ff51c1d3ddf45832dd94c05ea84a9dc0ee63a1",
+    "firstSha256": "65f68826ad8234188e17d1e034910a2068879aceed0415c6db905b6cdda90221",
+    "recordsSha256": "1f756595aa195382ca37f356d1a467cd116de1962dcaeb04976676e27a895ad0",
+    "before": 22,
+    "after": 36,
+    "pairsAfter": 18,
+    "explicitAfter": 36,
+    "refundCount": 0,
+    "gained": [
+      "n03",
+      "n04",
+      "n05",
+      "n06",
+      "n11",
+      "n12",
+      "n23",
+      "n24",
+      "n25",
+      "n28",
+      "n31",
+      "n32",
+      "n33",
+      "n34"
+    ],
+    "lost": [],
+    "bothFailed": []
+  }
+}

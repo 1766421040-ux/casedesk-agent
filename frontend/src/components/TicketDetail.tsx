@@ -15,6 +15,7 @@ import type { Knowledge, Order, Ticket } from "../api";
 import { orderFacts } from "../lib/orderFacts";
 import { OrderFactsCard } from "./OrderFacts";
 import { TicketActions } from "./TicketActions";
+import { PolicyCheck } from "./PolicyCheck";
 import type { TicketDetailData } from "../types";
 import { date, money } from "../lib/format";
 import { stageNames } from "../lib/labels";
@@ -29,6 +30,9 @@ const terminationLabels: Record<string, string> = {
   refund_declined: "客户已明确不退款",
   refund_needs_confirmation: "退款金额需人工确认",
   ticket_already_refunded: "本工单已为该订单办理过退款",
+  refund_request_reused: "同一份申请已经用于其他订单",
+  refund_source_unavailable: "缺少上次审批的申请记录，请人工核实",
+  confirmation_amount_reused: "本工单曾为其他订单退过相同金额，请人工核实",
   proposal_rejected: "提案未通过规则校验",
   tool_budget_exceeded: "达到工具调用上限",
   round_budget_exceeded: "达到模型请求上限",
@@ -51,10 +55,12 @@ export function TicketDetail({
   detail,
   visibleTicket,
   knowledge,
+  workspaceRevision,
   token,
   orders,
   onChanged,
   runDisabled,
+  retrying,
   running,
   onRun,
   isReviewer,
@@ -63,14 +69,16 @@ export function TicketDetail({
   detail: TicketDetailData;
   visibleTicket?: Ticket;
   knowledge: Knowledge[];
+  workspaceRevision: number;
   token: string;
   orders: Order[];
   onChanged: () => Promise<void>;
   runDisabled: boolean;
+  retrying: boolean;
   running: boolean;
   onRun: () => void;
   isReviewer: boolean;
-  onApproval: () => void;
+  onApproval: (id: string) => void;
 }) {
   const [tab, setTab] = useState("answer");
   const [runId, setRunId] = useState("");
@@ -80,10 +88,14 @@ export function TicketDetail({
     detail.runs.find((r) => r.id === runId) ||
     detail.runs.find((r) => r.id === t.latestRunId) ||
     detail.runs[0];
+  const approval = detail.approvals.find((a) => a.id === run?.approvalId);
+  const decided =
+    approval && approval.status !== "pending" ? approval : undefined;
   const activeRun = detail.runs.some((r) => r.status === "running");
   const serverSummary = run?.responseSource === "server_refund_summary";
   const legacyRefund = run?.proposal?.action === "refund" && !serverSummary;
-  const canRun = t.status === "open" && !isReviewer && !activeRun;
+  const pending = detail.approvals.some((a) => a.status === "pending");
+  const canRun = t.status === "open" && !isReviewer && !activeRun && !pending;
   const inputChanged =
     run &&
     detail.history?.some(
@@ -92,11 +104,7 @@ export function TicketDetail({
         h.ticketVersion > (run.ticketVersion ?? 0),
     );
   const facts =
-    run &&
-    !inputChanged &&
-    !running &&
-    !activeRun &&
-    !detail.approvals.some((approval) => approval.status === "pending")
+    run && !inputChanged && !running && !activeRun && !pending
       ? orderFacts(t, visibleTicket, run, knowledge)
       : undefined;
   return (
@@ -119,7 +127,11 @@ export function TicketDetail({
           </span>
         </div>
         <div className="customer-message">
-          <span>客户描述</span>
+          <span>
+            {t.description.includes("\n\n补充信息：")
+              ? "工单描述（含补充，可在工单记录中核对录入人）"
+              : "客户描述"}
+          </span>
           <p>{t.description}</p>
         </div>
       </div>
@@ -127,8 +139,16 @@ export function TicketDetail({
         detail={detail}
         token={token}
         orders={orders}
+        canConfirm={canRun && !!t.orderId}
         busy={running}
         onChanged={onChanged}
+      />
+      {/* Another ticket on this order may have changed the balance. */}
+      <PolicyCheck
+        key={`${t.version}:${workspaceRevision}`}
+        ticket={t}
+        token={token}
+        disabled={running || activeRun}
       />
       <div className="agent-heading">
         <div>
@@ -138,29 +158,44 @@ export function TicketDetail({
           <div>
             <h3>Agent 处理台</h3>
             <p>
-              {run ? "已保存完整处理轨迹" : "读取规则与订单，生成可复核的方案"}
+              {run ? "可查看本次处理步骤" : "读取规则与订单，生成可复核的方案"}
             </p>
           </div>
         </div>
         <button
           className="primary small"
           disabled={runDisabled || !canRun}
-          onClick={onRun}
+          onClick={() => {
+            setRunId("");
+            setTab("answer");
+            onRun();
+          }}
         >
           {running ? (
             <LoaderCircle size={16} className="spin" />
           ) : (
             <Sparkles size={16} />
           )}{" "}
-          {running ? "正在分析…" : run ? "重新运行" : "运行 Agent"}
+          {running
+            ? "正在分析…"
+            : retrying
+              ? "重试上次请求"
+              : run
+                ? "重新运行"
+                : "运行 Agent"}
         </button>
       </div>
+      {canRun && retrying && !running && (
+        <p className="read-only-hint">
+          上次请求还未确认。重试时若已有记录，会取回原结果。修改工单后再运行会生成新记录。
+        </p>
+      )}
       {!canRun && (
         <p className="read-only-hint">
           {isReviewer
             ? "主管可查看处理记录，请到审批中心复核方案。"
             : activeRun
-              ? "此工单已有运行中的任务，正在同步处理记录。"
+              ? "工单正在处理中，页面会自动更新。"
               : "此工单已进入审批或结案状态，处理记录以只读方式保留。"}
         </p>
       )}
@@ -178,24 +213,24 @@ export function TicketDetail({
           <div className="agent-orbit">
             <Sparkles size={30} />
           </div>
-          <h3>先查证，再行动</h3>
+          <h3>这张工单还没有处理方案</h3>
           <p>
-            Agent 将检索规则、读取订单，
+            点击“运行 Agent”查询政策和关联订单，
             <br />
-            并将需要退款的方案提交人工审批。
+            符合条件的退款申请会转交主管审批。
           </p>
           <div>
             <span>
               <BookOpen size={15} />
-              规则引用
+              政策原文
             </span>
             <span>
               <ShieldCheck size={15} />
-              受控执行
+              主管审批
             </span>
             <span>
               <Activity size={15} />
-              全程留痕
+              工具记录
             </span>
           </div>
         </div>
@@ -213,27 +248,34 @@ export function TicketDetail({
                 <select
                   aria-label="历史运行"
                   value={run.id}
+                  disabled={running}
                   onChange={(e) => setRunId(e.target.value)}
                 >
                   {detail.runs.map((r) => (
                     <option key={r.id} value={r.id}>
-                      {date(r.createdAt)} · {r.id.slice(-6)}
+                      {r.id === t.latestRunId ? "最新" : "历史"}
+                      {r.ticketVersion != null && ` · v${r.ticketVersion}`} · #
+                      {r.id.slice(-8)}
                     </option>
                   ))}
                 </select>
               ) : (
-                <span>RUN · {run.id.slice(-8)}</span>
+                <span title={date(run.createdAt)}>
+                  运行 #{run.id.slice(-8)}
+                  {run.ticketVersion != null && ` · v${run.ticketVersion}`}
+                </span>
               )}
             </div>
             {run.id !== t.latestRunId && (
               <div className="snapshot-hint">
-                正在查看历史运行；此记录不会随当前工单修改而变化。
+                正在查看 {date(run.createdAt)}{" "}
+                的历史运行。重新运行会使用当前工单。
               </div>
             )}
             {run.ticketVersion !== undefined && inputChanged && (
               <div className="snapshot-hint">
-                此方案基于工单 v{run.ticketVersion}。当前为 v{t.version}
-                ，请结合工单记录复核。
+                此方案基于工单 v{run.ticketVersion}。工单已修改，当前为 v
+                {t.version}。请按新资料重新核对。
               </div>
             )}
             {run.recovery && (
@@ -289,12 +331,22 @@ export function TicketDetail({
                   <Badge status={run.status} />
                 </div>
                 <p className="answer-text">
-                  {legacyRefund
-                    ? "旧版退款提案，请到审批中心核对决定与模拟账本。"
-                    : run.answer ||
-                      run.error?.message ||
-                      "本次运行未生成方案。"}
+                  {decided
+                    ? decided.status === "approved"
+                      ? `主管已批准 ${decided.orderId} 的 ${money(decided.amountCents)} 模拟退款。请在审批中心核对商家回执。`
+                      : `主管已拒绝 ${decided.orderId} 的退款申请，未写入退款账本。`
+                    : legacyRefund
+                      ? "旧版退款提案，请到审批中心核对决定与模拟账本。"
+                      : run.answer ||
+                        run.error?.message ||
+                        "本次运行未生成方案。"}
                 </p>
+                {decided && serverSummary && (
+                  <details className="approval-request">
+                    <summary>查看提交时的原始说明</summary>
+                    <p>{run.answer}</p>
+                  </details>
+                )}
                 {facts && (
                   <OrderFactsCard
                     facts={facts}
@@ -306,11 +358,17 @@ export function TicketDetail({
                 )}
                 {run.proposal && (
                   <div className={`proposal-card ${run.proposal.action}`}>
-                    <span className="eyebrow">PROPOSED ACTION</span>
+                    <span className="eyebrow">
+                      {decided ? "审批结果" : "本次建议"}
+                    </span>
                     <div>
                       <h3>
                         {run.proposal.action === "refund"
-                          ? "申请模拟退款"
+                          ? decided
+                            ? decided.status === "approved"
+                              ? "模拟退款已批准"
+                              : "申请已拒绝"
+                            : "申请模拟退款"
                           : run.proposal.action === "abstain"
                             ? "转交人工处理"
                             : "回复客户"}
@@ -319,9 +377,16 @@ export function TicketDetail({
                         <strong>{money(run.proposal.amountCents)}</strong>
                       )}
                     </div>
-                    {!legacyRefund && <p>{run.proposal.reason}</p>}
+                    {!legacyRefund && (
+                      <p>
+                        {decided ? decided.decisionReason : run.proposal.reason}
+                      </p>
+                    )}
                     {run.approvalId && (
-                      <button className="text-button" onClick={onApproval}>
+                      <button
+                        className="text-button"
+                        onClick={() => onApproval(run.approvalId!)}
+                      >
                         前往审批中心 <ArrowRight size={16} />
                       </button>
                     )}

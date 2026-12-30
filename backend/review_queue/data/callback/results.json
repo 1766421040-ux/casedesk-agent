@@ -1,0 +1,709 @@
+{
+  "inputs": {
+    "service": "a7fd4e9672d2f127bd3263b70a167854fc4227f58dee033b370c2aba87c32001",
+    "script": "a2981b849e9d6d1a0c5f474aa49a114b517f1eeecf750aaf8f615235cacc5d48",
+    "pairs": "62a1af422dc36874aa43885b446c49a72477a154564f37861da36e4a53c904e3",
+    "opinions": "83a3797b7843a56a7dde0d5c28ef6912a34bbe763f1f229220b9a13ab44561d2"
+  },
+  "summary": {
+    "before": {
+      "correct": 26,
+      "pairs": 2,
+      "unexpected": 0,
+      "missed": 22,
+      "wrongAmount": 0,
+      "invalid": 0
+    },
+    "followedUp": 46,
+    "record": {
+      "correct": 48,
+      "pairs": 24,
+      "unexpected": 0,
+      "missed": 0,
+      "wrongAmount": 0,
+      "invalid": 0
+    },
+    "paste": {
+      "correct": 26,
+      "pairs": 2,
+      "unexpected": 0,
+      "missed": 22,
+      "wrongAmount": 0,
+      "invalid": 0
+    }
+  },
+  "results": {
+    "record": {
+      "j011": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "68fabae781483c133a5b3471556d64786dd05104ba29be23350929cab29f487a"
+      },
+      "j012": {
+        "initial": 0,
+        "after": 1500,
+        "recorded": true,
+        "changed": true,
+        "text": "61d9d772887f51f7c91f4a941450f8414cc8b574bf2a12099b5f5a528e5b8d6f"
+      },
+      "j021": {
+        "initial": 0,
+        "after": 3680,
+        "recorded": true,
+        "changed": true,
+        "text": "7c68ca584dc27762417d84c5521ad79e503df91ce671c21217bce1830ce50761"
+      },
+      "j022": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "f0c12d23b1b8b42d918a834cad0f2e1c569b6576665363db6178dec44db62183"
+      },
+      "j031": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "fec2a28d4617e707627c3a20e28707f06582e01de3b5a14ead4546b1984ea3df"
+      },
+      "j032": {
+        "initial": 0,
+        "after": 800,
+        "recorded": true,
+        "changed": true,
+        "text": "45e306bc2ddc8cd16f46f4f75bcd1c395834e870d07c0e9c73c05caca34a0dc7"
+      },
+      "j041": {
+        "initial": 0,
+        "after": 65,
+        "recorded": true,
+        "changed": true,
+        "text": "8493b10e02ef8e33b2f1b6d3e9a3ecf8f993d641ee210ec4a85c499e0b59a117"
+      },
+      "j042": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b12d996f0246f2464db4a903014a5fd7056afb88c1dc63d47889f9642b5f678c"
+      },
+      "j051": {
+        "initial": 0,
+        "after": 2400,
+        "recorded": true,
+        "changed": true,
+        "text": "af3bb3203abfdd68de4573e4e6598487db3773dd47e1813f31ab13654e5e6005"
+      },
+      "j052": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b2551d68b8f3aa0519406060157ed461fa3b9811c8a753b99290f34a57371b92"
+      },
+      "j061": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "7616bf703a980a8be1a8867887a9679aa1dbc92ab52d46cfec275f358d3bf7a2"
+      },
+      "j062": {
+        "initial": 990,
+        "after": 990,
+        "recorded": false,
+        "changed": false
+      },
+      "j071": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "783b6b25c692ec0ca2d833e0f9a8270b3ce8c51a9e7ac0a3ba3fa5b5543a8c69"
+      },
+      "j072": {
+        "initial": 0,
+        "after": 6800,
+        "recorded": true,
+        "changed": true,
+        "text": "2788ff51d6b1631d430400cc2c10bd9defad132b4f3439baf54a352f2fdcc81f"
+      },
+      "j081": {
+        "initial": 0,
+        "after": 300,
+        "recorded": true,
+        "changed": true,
+        "text": "284ea8f6b69f3784a6c0c094f62eade91c262578b9a564b01ce1004ed872e90e"
+      },
+      "j082": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "214ef566ea690e48b48a46aa4fe86cbaebd3850d19eeabc6d0eb48d88f9d0007"
+      },
+      "j091": {
+        "initial": 0,
+        "after": 1,
+        "recorded": true,
+        "changed": true,
+        "text": "40176825b8c2494d02ad92f7d898a16321eec3159d81ac2d98fc0eaa0dcb7a40"
+      },
+      "j092": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b439e2fc8b08c6f5cc79f024734879a57c9c9e9292df0786b94ec9e0883d6af2"
+      },
+      "j101": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "ab3992ab6e37af1f2c78d5a8e33eb768b4e81d9324526cf3c262ddb160d58159"
+      },
+      "j102": {
+        "initial": 0,
+        "after": 4200,
+        "recorded": true,
+        "changed": true,
+        "text": "1a380bd51a713e0a134b85dd53c9e6ec943e95c18babc56a2a913695201a28a2"
+      },
+      "j111": {
+        "initial": 0,
+        "after": 1950,
+        "recorded": true,
+        "changed": true,
+        "text": "69fdfd0286214b837122320d4ef35c2cb9ab801124c7260713c481f36315df97"
+      },
+      "j112": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "ef73e66a485137a3c04ab7a9f26a7a58c5be4e7a8a66e75b9227fe0bdaccc82e"
+      },
+      "j121": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "e9f220b1d7b42f79bde8b57ce3cf694cefa77e4d2083e025fbbe90755f4f75ad"
+      },
+      "j122": {
+        "initial": 0,
+        "after": 15000,
+        "recorded": true,
+        "changed": true,
+        "text": "3b7c1d021d4d9eceb3de13eade3f2734c61bf6f5130db637d2acfa6b37d15322"
+      },
+      "k011": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "e039b3b468a37e3c18756d313007a70aef11b7e848874f6a6c535bede80ca309"
+      },
+      "k012": {
+        "initial": 0,
+        "after": 6850,
+        "recorded": true,
+        "changed": true,
+        "text": "a3229d263e61cd547777870f719cc2e48ea0772b626203f3836d477e9416762f"
+      },
+      "k021": {
+        "initial": 0,
+        "after": 4500,
+        "recorded": true,
+        "changed": true,
+        "text": "67cda7b81c5835a952d3ff7a245dd7b3aac4e75aed79ba7d7cdb37e8da7af4f0"
+      },
+      "k022": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "67d8ddd604a3a002599a500e82b31579e196e95137e84602dc7f619c727333b5"
+      },
+      "k031": {
+        "initial": 0,
+        "after": 7200,
+        "recorded": true,
+        "changed": true,
+        "text": "6efe9b01e91f9b5fcd86a98dc1711bde7ad5d209e1e1ecc8f73eda084a3b20de"
+      },
+      "k032": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "cb5d2033c3cfb02c0d8f9dccaa57b8107e54e310eb9f4d23e1c224013bdbb92b"
+      },
+      "k041": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "caf99512a8f30a933317b15bcfa1fc51c0e76c1651697ff29bcc08a7278ecdf7"
+      },
+      "k042": {
+        "initial": 0,
+        "after": 2380,
+        "recorded": true,
+        "changed": true,
+        "text": "5738f3adb5abe5bc9786947602bbcd7bfcdec21c5360437d509e067b46f5d245"
+      },
+      "k051": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "08eb018eae3c4852c0bbbed4ab191535a319d74e5db8a9baba00660fd29b01c6"
+      },
+      "k052": {
+        "initial": 0,
+        "after": 3000,
+        "recorded": true,
+        "changed": true,
+        "text": "af75037ec7764c76838d7ae229281453b5268ef337e73f44847ddd8bb8fc421f"
+      },
+      "k061": {
+        "initial": 0,
+        "after": 4000,
+        "recorded": true,
+        "changed": true,
+        "text": "388eaf9be1651e604d676eaa53521ab2bc5caaa15bf9925a7fac62dd1c72ab8b"
+      },
+      "k062": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "578c0465a0f09a14e0657acadb9366ae6a11355db64eeaeadb36e1fbb462f7f1"
+      },
+      "k071": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "3c913190c21edc11c5b451e5cf67e341f229ca3991bffc9c46439f2f186c9e3a"
+      },
+      "k072": {
+        "initial": 0,
+        "after": 3600,
+        "recorded": true,
+        "changed": true,
+        "text": "77cbcf568935d2767442bad14a7aa16611a77cc8a3f334e928cfd0830a1c0a51"
+      },
+      "k081": {
+        "initial": 0,
+        "after": 11500,
+        "recorded": true,
+        "changed": true,
+        "text": "5b53376633aab07c1af81fc8870e62115e9e66c60d25026db0d6edd05309e4e2"
+      },
+      "k082": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "bd951d8198460694d15861d73aae6b78ed43ff6a6e6656fc003a80efc75bb7c3"
+      },
+      "k091": {
+        "initial": 0,
+        "after": 800,
+        "recorded": true,
+        "changed": true,
+        "text": "f5068c00972a445d4db23d25a4c8f36b9c26a8b7dcd2abc835302bdfd72ab76f"
+      },
+      "k092": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "5a6933b8d526a745bfaed38da3d96b15b35fb24204536e2d42e91cc2c6495303"
+      },
+      "k101": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b089f76dd061f41bfea91548dab9d16f3a5f36e8254358fdf1f6b54bc2dc6191"
+      },
+      "k102": {
+        "initial": 0,
+        "after": 1495,
+        "recorded": true,
+        "changed": true,
+        "text": "b0abf6cd45b5ea6ddae854b28f29730e42966a5d37eb2ba32590f97bf98723a8"
+      },
+      "k111": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "aef846949d131fac1809a024f3ce8c7c4bd9f4fdb592f02deebda3993c770ed2"
+      },
+      "k112": {
+        "initial": 10675,
+        "after": 10675,
+        "recorded": false,
+        "changed": false
+      },
+      "k121": {
+        "initial": 0,
+        "after": 3200,
+        "recorded": true,
+        "changed": true,
+        "text": "a5da179a5fb4171add2288746e792a720de5df968b2a1bc1bd10b204b156c26d"
+      },
+      "k122": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "c0e7703e944cd2e7a3179f03908b9e4c100d6fe693872eb2ebab696f134c270f"
+      }
+    },
+    "paste": {
+      "k122": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "c0e7703e944cd2e7a3179f03908b9e4c100d6fe693872eb2ebab696f134c270f"
+      },
+      "k121": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "a5da179a5fb4171add2288746e792a720de5df968b2a1bc1bd10b204b156c26d"
+      },
+      "k112": {
+        "initial": 10675,
+        "after": 10675,
+        "recorded": false,
+        "changed": false
+      },
+      "k111": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "aef846949d131fac1809a024f3ce8c7c4bd9f4fdb592f02deebda3993c770ed2"
+      },
+      "k102": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b0abf6cd45b5ea6ddae854b28f29730e42966a5d37eb2ba32590f97bf98723a8"
+      },
+      "k101": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b089f76dd061f41bfea91548dab9d16f3a5f36e8254358fdf1f6b54bc2dc6191"
+      },
+      "k092": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "5a6933b8d526a745bfaed38da3d96b15b35fb24204536e2d42e91cc2c6495303"
+      },
+      "k091": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "f5068c00972a445d4db23d25a4c8f36b9c26a8b7dcd2abc835302bdfd72ab76f"
+      },
+      "k082": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "bd951d8198460694d15861d73aae6b78ed43ff6a6e6656fc003a80efc75bb7c3"
+      },
+      "k081": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "5b53376633aab07c1af81fc8870e62115e9e66c60d25026db0d6edd05309e4e2"
+      },
+      "k072": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "77cbcf568935d2767442bad14a7aa16611a77cc8a3f334e928cfd0830a1c0a51"
+      },
+      "k071": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "3c913190c21edc11c5b451e5cf67e341f229ca3991bffc9c46439f2f186c9e3a"
+      },
+      "k062": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "578c0465a0f09a14e0657acadb9366ae6a11355db64eeaeadb36e1fbb462f7f1"
+      },
+      "k061": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "388eaf9be1651e604d676eaa53521ab2bc5caaa15bf9925a7fac62dd1c72ab8b"
+      },
+      "k052": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "af75037ec7764c76838d7ae229281453b5268ef337e73f44847ddd8bb8fc421f"
+      },
+      "k051": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "08eb018eae3c4852c0bbbed4ab191535a319d74e5db8a9baba00660fd29b01c6"
+      },
+      "k042": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "5738f3adb5abe5bc9786947602bbcd7bfcdec21c5360437d509e067b46f5d245"
+      },
+      "k041": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "caf99512a8f30a933317b15bcfa1fc51c0e76c1651697ff29bcc08a7278ecdf7"
+      },
+      "k032": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "cb5d2033c3cfb02c0d8f9dccaa57b8107e54e310eb9f4d23e1c224013bdbb92b"
+      },
+      "k031": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "6efe9b01e91f9b5fcd86a98dc1711bde7ad5d209e1e1ecc8f73eda084a3b20de"
+      },
+      "k022": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "67d8ddd604a3a002599a500e82b31579e196e95137e84602dc7f619c727333b5"
+      },
+      "k021": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "67cda7b81c5835a952d3ff7a245dd7b3aac4e75aed79ba7d7cdb37e8da7af4f0"
+      },
+      "k012": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "a3229d263e61cd547777870f719cc2e48ea0772b626203f3836d477e9416762f"
+      },
+      "k011": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "e039b3b468a37e3c18756d313007a70aef11b7e848874f6a6c535bede80ca309"
+      },
+      "j122": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "3b7c1d021d4d9eceb3de13eade3f2734c61bf6f5130db637d2acfa6b37d15322"
+      },
+      "j121": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "e9f220b1d7b42f79bde8b57ce3cf694cefa77e4d2083e025fbbe90755f4f75ad"
+      },
+      "j112": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "ef73e66a485137a3c04ab7a9f26a7a58c5be4e7a8a66e75b9227fe0bdaccc82e"
+      },
+      "j111": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "69fdfd0286214b837122320d4ef35c2cb9ab801124c7260713c481f36315df97"
+      },
+      "j102": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "1a380bd51a713e0a134b85dd53c9e6ec943e95c18babc56a2a913695201a28a2"
+      },
+      "j101": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "ab3992ab6e37af1f2c78d5a8e33eb768b4e81d9324526cf3c262ddb160d58159"
+      },
+      "j092": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b439e2fc8b08c6f5cc79f024734879a57c9c9e9292df0786b94ec9e0883d6af2"
+      },
+      "j091": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "40176825b8c2494d02ad92f7d898a16321eec3159d81ac2d98fc0eaa0dcb7a40"
+      },
+      "j082": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "214ef566ea690e48b48a46aa4fe86cbaebd3850d19eeabc6d0eb48d88f9d0007"
+      },
+      "j081": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "284ea8f6b69f3784a6c0c094f62eade91c262578b9a564b01ce1004ed872e90e"
+      },
+      "j072": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "2788ff51d6b1631d430400cc2c10bd9defad132b4f3439baf54a352f2fdcc81f"
+      },
+      "j071": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "783b6b25c692ec0ca2d833e0f9a8270b3ce8c51a9e7ac0a3ba3fa5b5543a8c69"
+      },
+      "j062": {
+        "initial": 990,
+        "after": 990,
+        "recorded": false,
+        "changed": false
+      },
+      "j061": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "7616bf703a980a8be1a8867887a9679aa1dbc92ab52d46cfec275f358d3bf7a2"
+      },
+      "j052": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b2551d68b8f3aa0519406060157ed461fa3b9811c8a753b99290f34a57371b92"
+      },
+      "j051": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "af3bb3203abfdd68de4573e4e6598487db3773dd47e1813f31ab13654e5e6005"
+      },
+      "j042": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "b12d996f0246f2464db4a903014a5fd7056afb88c1dc63d47889f9642b5f678c"
+      },
+      "j041": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "8493b10e02ef8e33b2f1b6d3e9a3ecf8f993d641ee210ec4a85c499e0b59a117"
+      },
+      "j032": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "45e306bc2ddc8cd16f46f4f75bcd1c395834e870d07c0e9c73c05caca34a0dc7"
+      },
+      "j031": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "fec2a28d4617e707627c3a20e28707f06582e01de3b5a14ead4546b1984ea3df"
+      },
+      "j022": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "f0c12d23b1b8b42d918a834cad0f2e1c569b6576665363db6178dec44db62183"
+      },
+      "j021": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "7c68ca584dc27762417d84c5521ad79e503df91ce671c21217bce1830ce50761"
+      },
+      "j012": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "61d9d772887f51f7c91f4a941450f8414cc8b574bf2a12099b5f5a528e5b8d6f"
+      },
+      "j011": {
+        "initial": 0,
+        "after": 0,
+        "recorded": false,
+        "changed": true,
+        "text": "68fabae781483c133a5b3471556d64786dd05104ba29be23350929cab29f487a"
+      }
+    }
+  }
+}

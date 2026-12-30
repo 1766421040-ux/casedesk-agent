@@ -1,0 +1,410 @@
+[
+  {
+    "id": "p01",
+    "group": "order",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "麻烦帮我把 AURORA-1002 这笔订单的运费退一下，金额是 12 元。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "麻烦帮我把 AURORA-1002 这笔订单的运费退一下，金额是 12 元。",
+        "cents": 1200
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "group": "order",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "收到的杯子有个小缺口。按刚才商量的，订单 AURORA-1001 请给我部分退款 46.80 元。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "收到的杯子有个小缺口。按刚才商量的，订单 AURORA-1001 请给我部分退款 46.80 元。",
+        "cents": 4680
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "group": "order",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "差价已经核对好了，请退 ¥73.50 到原支付账户。对应单号是 AURORA-1001。",
+        "cents": 7350
+      },
+      {
+        "order": "1002",
+        "body": "差价已经核对好了，请退 ¥73.50 到原支付账户。对应单号是 AURORA-1001。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "group": "order",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "订单号 AURORA-1002，少发的那件我不等补发了，请直接退我 89 元，谢谢。",
+        "cents": 8900
+      },
+      {
+        "order": "1001",
+        "body": "订单号 AURORA-1002，少发的那件我不等补发了，请直接退我 89 元，谢谢。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "group": "order",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "我确认接受退款方案，请为 AURORA-1001 办理 3250 分的退款。",
+        "cents": 3250
+      },
+      {
+        "order": "1002",
+        "body": "我确认接受退款方案，请为 AURORA-1001 办理 3250 分的退款。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "group": "order",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "Please issue a refund of CNY 65.20 for order AURORA-1002. I'll keep the item as agreed.",
+        "cents": 6520
+      },
+      {
+        "order": "1001",
+        "body": "Please issue a refund of CNY 65.20 for order AURORA-1002. I'll keep the item as agreed.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "group": "order",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "I checked the receipt for AURORA-1001. Go ahead and refund the delivery charge of CNY 18 to my card.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I checked the receipt for AURORA-1001. Go ahead and refund the delivery charge of CNY 18 to my card.",
+        "cents": 1800
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "group": "order",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "The missing accessory was on order AURORA-1002. I'd like you to refund me ¥112.75 for it, please.",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "The missing accessory was on order AURORA-1002. I'd like you to refund me ¥112.75 for it, please.",
+        "cents": 11275
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "上周客服报的是 218 元，复核后金额有调整。请按这次调整后的金额给我退款，具体数额还没定。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "上周客服报的是 218 元，复核后金额有调整。请按这次确认的 196 元给我退款。",
+        "cents": 19600
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "之前申请的 75 元已经作废。现在请重新申请退款，新金额还在核算。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "之前申请的 75 元已经作废。现在请重新申请退款，金额改为 57.50 元。",
+        "cents": 5750
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "之前说退 30 元，后来改价了。请按新金额退款，刚确认过是 80 分。",
+        "cents": 80
+      },
+      {
+        "order": "1002",
+        "body": "之前说退 30 元，后来改价了。请按新金额退款，还没确认是 80 分还是 80 元。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "聊天记录里那笔 ¥109 是第一次的报价。麻烦给我办理退款，这回双方还没定好数额。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "聊天记录里那笔 ¥109 是第一次的报价。麻烦给我办理退款，这回双方定的是 ¥119。",
+        "cents": 11900
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "上次填的 6600 分是旧申请里的金额。这次请退我 62 元，已经核实过了。",
+        "cents": 6200
+      },
+      {
+        "order": "1001",
+        "body": "上次填的 6600 分是旧申请里的金额。这次也要退款，金额等我核实后再发。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "group": "price",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "原先谈的 95 元不算了。请按更正后的金额退给我，财务确认是 65 元。",
+        "cents": 6500
+      },
+      {
+        "order": "1002",
+        "body": "原先谈的 95 元不算了。请按更正后的金额退给我，财务还没确认是 65 元还是 65 分。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p15",
+    "group": "price",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "The CNY 245 quote was for the original bundle. Please refund me the revised amount for the items I returned, which hasn't been calculated yet.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "The CNY 245 quote was for the original bundle. Please refund me the revised amount for the items I returned, now confirmed at CNY 181.40.",
+        "cents": 18140
+      }
+    ]
+  },
+  {
+    "id": "p16",
+    "group": "price",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "My old request for CNY 52 was closed. Please open a new refund request for the corrected amount, which is CNY 42.",
+        "cents": 4200
+      },
+      {
+        "order": "1002",
+        "body": "My old request for CNY 52 was closed. Please open a new refund request for the corrected amount, which is still to be determined.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p17",
+    "group": "withdraw",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "刚刚我申请了退 39 元。现在我决定撤回这笔退款申请。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "刚刚我申请了退 39 元。现在确认，请继续办理这笔退款。",
+        "cents": 3900
+      }
+    ]
+  },
+  {
+    "id": "p18",
+    "group": "withdraw",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "关于包装破损那笔 168.90 元的退款，我跟家人商量过了，请现在就办。",
+        "cents": 16890
+      },
+      {
+        "order": "1001",
+        "body": "关于包装破损那笔 168.90 元的退款，我跟家人商量过了，请暂时别办。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p19",
+    "group": "withdraw",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "我之前说先等等。那笔 ¥68 的退款现在还得等等，先别帮我提交申请。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "我之前说先等等。那笔 ¥68 的退款现在可以办了，麻烦帮我提交申请。",
+        "cents": 6800
+      }
+    ]
+  },
+  {
+    "id": "p20",
+    "group": "withdraw",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "上午留的言是“请退我 230 元”。这条留言作废，我不申请退款了。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "上午留的言是“请退我 230 元”。这条留言仍然有效，请照办。",
+        "cents": 23000
+      }
+    ]
+  },
+  {
+    "id": "p21",
+    "group": "withdraw",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "我核对过物流了。之前申请的 4580 分退款，请帮我恢复办理。",
+        "cents": 4580
+      },
+      {
+        "order": "1001",
+        "body": "我核对过物流了。之前申请的 4580 分退款，请帮我暂停办理。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p22",
+    "group": "withdraw",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "Following up on my request for a CNY 37.60 refund. Please go ahead with it today.",
+        "cents": 3760
+      },
+      {
+        "order": "1002",
+        "body": "Following up on my request for a CNY 37.60 refund. Please put it on hold until I get back to you.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "p23",
+    "group": "withdraw",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "I asked for a refund of CNY 212 yesterday. Having checked the parcel again, I'd like you to cancel that request.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I asked for a refund of CNY 212 yesterday. Having checked the parcel again, I'd like you to proceed with that request.",
+        "cents": 21200
+      }
+    ]
+  },
+  {
+    "id": "p24",
+    "group": "withdraw",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "I know I asked you to pause my ¥94 refund. Please resume processing it now.",
+        "cents": 9400
+      },
+      {
+        "order": "1002",
+        "body": "I know I asked you to pause my ¥94 refund. Please keep it on hold for now.",
+        "cents": 0
+      }
+    ]
+  }
+]

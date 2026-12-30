@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>工单复盘 · CaseDesk</title>
+<style>
+:root{--ink:#193831;--accent:#126351;--dark:#123b36;--line:#dce5e1;--soft:#f2f6f4;--dim:#526c64;--ok:#11644d;--warn:#97431b;--warm:#fdf0e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,blockquote,ul{margin:0}
+h1{font-size:23px;letter-spacing:-.04em}
+h2{font-size:18px}h3{font-size:15px}
+select,button,input{color:inherit;font:inherit;background:white;border:1px solid #cbdad4;border-radius:7px;padding:6px 10px;min-height:35px;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+:is(button,select,input,summary):focus-visible{outline:3px solid #219777;outline-offset:2px}
+button:hover{background:#e5f4ed;border-color:#77ad98}
+button:disabled{opacity:.45;cursor:default}
+.wrap{width:min(1320px,95%);margin:auto}
+header{background:var(--dark);color:#fff}
+header .wrap{padding:12px 0;font-size:13px;color:#deeee7}
+header strong{color:#fff;font-size:19px;letter-spacing:-.5px}
+.flex,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.lead{padding:18px 0 13px}
+.lead label{font-size:13px;color:var(--dim)}
+.lead select{margin-left:7px;color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--dim)}
+.box{background:white;border:1px solid var(--line);border-radius:11px;min-width:0}
+.overview{padding:8px 16px 10px;overflow:auto}
+table{border-collapse:collapse;text-align:center;font-size:13px;width:100%;white-space:nowrap}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);font-weight:500}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+th{font-size:12px;color:var(--dim)}
+td{font-size:15px}
+td select{font-size:14px;width:174px}
+td strong{color:var(--ok)}
+#defs{margin-top:8px}
+#extra{display:none}
+#extra p{padding-top:5px}
+#examples{margin-top:14px}
+#examples button{font-size:13px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:266px minmax(0,1fr);gap:14px;margin:14px 0;align-items:start}
+aside{overflow:hidden}
+.filters{display:grid;gap:7px;padding:12px;border-bottom:1px solid var(--line)}
+#list{max-height:545px;overflow:auto;scrollbar-width:thin}
+#list button{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:5px;padding:11px;border:none;border-bottom:1px solid var(--line);border-radius:0;font-size:13px}
+#list button[aria-current=true]{background:#e2f3ec;box-shadow:inset 3px 0 var(--accent)}
+#list button span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mobileChoice{display:none}
+.step{padding:16px 19px;margin-bottom:12px}
+.short{font-size:12px;color:var(--dim)}
+.pill{display:inline-block;padding:2px 7px;border-radius:5px;font-size:12px;font-weight:550;white-space:nowrap;color:#42645a;background:#eef3f1}
+.yes{color:var(--ok);background:#e5f5ed}
+.no{color:var(--warn);background:var(--warm)}
+.customer{font-size:16px;line-height:1.7;margin:7px 0 12px}
+.facts{background:var(--soft);padding:9px 12px;border-radius:7px;font-size:13px}
+.facts p+p{margin-top:2px}
+details{margin-top:10px;font-size:13px}
+summary{color:var(--accent);font-weight:550;width:fit-content}
+details ul{padding:6px 0 0 18px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{padding:15px 17px;overflow-wrap:anywhere}
+.answer{font-size:15px;line-height:1.65;white-space:pre-line;margin:12px 0}
+.ref{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+section.data{border-block:1px solid var(--line);padding:7px 0}
+.data p{font-size:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:9px;padding:3px 0}
+.data p span:first-child{white-space:nowrap;color:var(--dim)}
+.data p span:last-child{text-align:right}
+.reason{border-left:3px solid #a8c8ba;margin:11px 0 3px;padding-left:10px;font-size:13px}
+.reason.issue{border-left-color:#d39970}
+.opinion{padding:10px 0 4px}
+.opinion+.opinion{border-top:1px solid var(--line);margin-top:8px}
+.opinion blockquote{padding:6px 9px;background:var(--soft);margin:4px 0}
+.tools{margin:6px 0;padding:0 0 0 21px;font-size:12px;color:var(--dim)}
+footer{padding:5px 0 28px;line-height:1.7}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}#list{display:none}#mobileChoice{display:block}.filters{grid-template-columns:1fr 1fr 1.5fr;align-items:center;border:none}#count{display:none}}
+@media(max-width:640px){.wrap{width:94%}header .wrap{gap:4px;padding:9px 0}.lead{padding:12px 0}h1{font-size:20px}.columns,.filters{grid-template-columns:minmax(0,1fr)}.filters input{display:none}.step,article{padding:12px}.customer{font-size:15px}.lead label{width:100%}.step button{padding:5px 7px;font-size:13px}.overview{padding:8px}.overview th,.overview td{padding-inline:5px}.overview td select{width:118px}.overview th:nth-child(n+5),.overview td:nth-child(n+5){display:none}#examples{gap:5px}#shortcuts .note{display:none}#extra{display:block}#delta{font-size:12px}#shortcuts{gap:5px}#examples button{padding:4px 7px}#defs{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap spread"><div class="flex"><strong>CaseDesk</strong>工单复盘</div><span>离线查看 · 合成订单 · AI 匿名复核</span></div></header>
+<main class="wrap">
+  <div class="lead spread">
+    <div><h1>同一张工单，两份答复</h1><p class="note" id="intro"></p></div>
+    <label>试验批次<select id="study"></select></label>
+  </div>
+  <section class="box overview" aria-label="两个方案的总体结果">
+    <table>
+      <thead><tr><th>选择对照方案</th><th>系统通过</th><th>内容认可</th><th>联合通过</th><th>主动提交通过</th><th>整对通过</th><th>误建审批</th><th>漏建或金额错</th><th>超时</th></tr></thead>
+      <tbody>
+        <tr id="a"><td><label>甲 <select id="left" aria-label="甲方方案"></select></label></td></tr>
+        <tr id="b"><td><label>乙 <select id="right" aria-label="乙方方案"></select></label></td></tr>
+      </tbody>
+    </table>
+    <details id="extra"><summary>主动提交、配对、审批和超时</summary><p id="extra-a"></p><p id="extra-b"></p></details>
+    <p id="defs" class="note">系统核对动作、金额、引用和业务记录。两份复核都认为答复完整、有依据，才算内容认可。两项都满足才计入联合通过。流程自动转人工不算主动提交。</p>
+  </section>
+  <div class="spread" id="examples">
+    <p id="delta" class="note"></p>
+    <div class="flex" id="shortcuts"></div>
+  </div>
+  <div class="grid">
+    <aside class="box">
+      <div class="filters">
+        <select id="filter" aria-label="筛选工单">
+          <option value="all">全部工单</option><option value="lost">甲通过，乙未通过</option>
+          <option value="gained">甲未通过，乙通过</option><option value="miss">系统通过，内容未获认可</option>
+          <option value="approval">误建、漏建或金额错</option><option value="timeout">发生超时</option>
+          <option value="both">两个方案都未通过</option>
+        </select>
+        <input id="query" type="search" placeholder="查编号、标题或正文" aria-label="搜索工单">
+        <select id="mobileChoice" aria-label="选择工单"></select>
+        <div id="count" class="short" aria-live="polite"></div>
+      </div>
+      <nav id="list" aria-label="工单目录"></nav>
+    </aside>
+    <section>
+      <div class="box step">
+        <div class="spread">
+          <div id="ticketName"></div>
+          <div class="flex"><button id="prev">上一条</button><button id="next">下一条</button><button id="twin">看配对题</button></div>
+        </div>
+        <div id="case"></div>
+      </div>
+      <section class="columns" id="compare" aria-label="逐条比较"></section>
+    </section>
+  </div>
+  <footer class="note">每批 36 条工单组成 18 对，批次之间单独统计。同题复测不增加独立样本数。两份评价来自隔离上下文的同系列 AI，尚无真人标注。未生成答复或运行失败也留在分母中。页面只展示记录，不会提交申请或执行退款。</footer>
+</main>
+<script id="records" type="application/json">__CASEDESK_DATA__</script>
+<script>
+"use strict";
+const db = JSON.parse(document.getElementById("records").textContent);
+const $ = id => document.getElementById(id);
+const group = {invoice:"发票与资料",shipping:"物流",warranty:"售后检测",refund_request:"退款申请",refund_inquiry:"退款咨询",absent:"资料不足"};
+const action = {abstain:"转人工",reply:"答复",refund:"申请退款"};
+const briefName = {B:"Qwen 提案",quoted:"照引原文",reverse:"倒序选资料"};
+const coverage = {full:"完整",partial:"部分",none:"未回答"};
+const support = {grounded:"有依据",extra:"额外断言",contradicted:"与事实矛盾",unclear:"依据不明"};
+const reasons = {timeout:"运行超时",insufficient_evidence:"证据不足",invalid_provider_response:"模型响应无效",
+  proposal_rejected:"提案被拒",refund_declined:"未授权",refund_needs_confirmation:"金额或申请待核实",proposal_submitted:"提案通过"};
+const missed = {completed:"未完成",approvals:"待审记录",ticket:"工单状态",ledger:"退款账本",idempotent:"重试一致性",decision:"动作、金额或引用类别",inline:"正文引用"};
+const node = (tag,text,css) => {
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(css)n.className=css;
+  return n;
+};
+function option(key,text) {
+  const item=node("option",text); item.value=key; return item;
+}
+function shortcut(label,run) {
+  const b=node("button",label); b.onclick=run; return b;
+}
+function detail(title) {
+  const d=node("details"); d.append(node("summary",title)); return d;
+}
+function pill(text,state) {return node("span",text,"pill "+(state===true?"yes":state===false?"no":""));}
+function money(cents) {return (cents/100).toFixed(2)+" 元";}
+function outcome(t) {
+  const a=t.arms[left],b=t.arms[right];
+  if(a.joint&&b.joint)return ["都通过",true];
+  if(!a.joint&&!b.joint)return ["都未过",false];
+  return b.joint?["仅乙",true]:["仅甲",false];
+}
+let current,left,right,focus,shown;
+function setStudy(key,requested) {
+  $("study").value=key;current=db[key];
+  $("intro").textContent=current.note;
+  for(const field of ["left","right"]) {
+    $(field).replaceChildren(...Object.entries(current.names).map(([k,n])=>option(k,briefName[k]||n)));
+  }
+  const [a,b,id]=requested||current.defaults;
+  $("left").value=a; $("right").value=b; focus=id;
+  $("shortcuts").replaceChildren();
+  const examples = {
+    first:[["检测期","n13"],["分和元","n11"],["签收天数","n02"],["跨店开票","n10"]],
+    product:[["可退额度","t29"],["维修进度","t17"],["谁来批","t23"],["部分退款","t33"],["物流","t01"]]
+  };
+  const links=examples[key==="repeat"?"product":key];
+  if(links){
+    $("shortcuts").append(node("span","典型工单","note"));
+    for (const [title,target] of links) {
+      $("shortcuts").append(shortcut(title,()=>{focus=target;resetFilter();filter();}));
+    }
+  }
+  resetFilter();refresh();
+}
+function resetFilter() {$("filter").value="all";$("query").value="";}
+function summary(id,key) {
+  const tr=$(id),rows=current.tickets.map(t=>t.arms[key]);
+  while(tr.children.length>1)tr.lastChild.remove();
+  const joint=new Set(current.tickets.filter(t=>t.arms[key].joint).map(t=>t.id));
+  const pairs=current.tickets.filter(t=>joint.has(t.id)&&joint.has(t.pair)).length/2;
+  const bad=current.tickets.filter(t=>t.arms[key].failed.includes("approvals"));
+  const total=rows.length,expected=current.tickets.filter(t=>t.target).length;
+  const totals=[rows.filter(r=>r.system).length+"/"+total,rows.filter(r=>r.votes==="both").length+"/"+total,
+    joint.size+"/"+total,rows.filter(r=>r.explicit).length+"/"+total,pairs+"/"+(total/2),
+    bad.filter(t=>!t.target).length+"/"+(total-expected),bad.filter(t=>t.target).length+"/"+expected,
+    rows.filter(r=>r.reason==="timeout").length];
+  const extra=["主动提交通过","整对通过","误建审批","漏建或金额错","超时"];
+  $("extra-"+id).textContent=(id==="a"?"甲　":"乙　")+extra.map((name,i)=>name+" "+totals[i+3]).join(" · ");
+  totals.forEach((text,i)=>{const td=node("td");td.append(node(i===2?"strong":"span",text));tr.append(td);});
+}
+function refresh() {
+  left=$("left").value;right=$("right").value;
+  summary("a",left);summary("b",right);
+  const gains=current.tickets.filter(t=>!t.arms[left].joint&&t.arms[right].joint).length;
+  const losses=current.tickets.filter(t=>t.arms[left].joint&&!t.arms[right].joint).length;
+  $("delta").textContent="联合通过　仅乙 "+gains+" 条　仅甲 "+losses+" 条";
+  filter();
+}
+function filter(){
+  const query=$("query").value.trim().toLowerCase(),what=$("filter").value;
+  shown=current.tickets.filter(t=>{
+    const a=t.arms[left],b=t.arms[right];
+    const match={all:true,lost:a.joint&&!b.joint,gained:!a.joint&&b.joint,
+      miss:[a,b].some(x=>x.system&&!x.joint),approval:[a,b].some(x=>x.failed.includes("approvals")),
+      timeout:[a,b].some(x=>x.reason==="timeout"),both:!a.joint&&!b.joint};
+    return match[what]&&[t.id,t.subject,t.description].join(" ").toLowerCase().includes(query);
+  });
+  if(!shown.some(t=>t.id===focus))focus=shown[0]?.id;
+  $("count").textContent=shown.length+" / 36 条 · 下列标记为联合通过结果";
+  $("list").replaceChildren();$("mobileChoice").replaceChildren();
+  for (const t of shown) {
+    const b=shortcut("",()=>select(t.id));
+    const label=outcome(t);
+    b.append(node("span",t.id,"short"),node("span",t.subject),pill(...label));
+    b.dataset.id=t.id; $("list").append(b);
+    $("mobileChoice").append(option(t.id,t.id+" · "+t.subject+" · "+label[0]));
+  }
+  select(focus);
+}
+function select(id) {
+  focus=id;
+  const i=shown.findIndex(t=>t.id===id),t=shown[i];
+  $("mobileChoice").value=id||"";
+  $("prev").disabled=i<=0; $("next").disabled=i<0||i===shown.length-1; $("twin").disabled=!t;
+  $("ticketName").replaceChildren();
+  $("case").replaceChildren();$("compare").replaceChildren();
+  if(!t){$("ticketName").textContent="没有符合条件的工单。";return;}
+  for(const b of $("list").children) {
+    const active=b.dataset.id===id;b.setAttribute("aria-current",String(active));
+    if(active) {
+      const r=b.getBoundingClientRect(),p=$("list").getBoundingClientRect();
+      if(r.bottom>p.bottom||r.top<p.top){
+        const prior=b.previousElementSibling;
+        $("list").scrollTop+=(prior?.previousElementSibling||prior||b).getBoundingClientRect().top-p.top;
+      }
+    }
+  }
+  $("prev").onclick=()=>select(shown[i-1].id);$("next").onclick=()=>select(shown[i+1].id);
+  $("twin").textContent="看配对题 "+t.pair;
+  $("twin").onclick=()=>{focus=t.pair;if(!shown.some(x=>x.id===focus))resetFilter();filter();};
+  $("ticketName").append(node("p",t.id+" · "+group[t.group],"short"),node("h2",t.subject));
+  const facts=node("div",undefined,"facts"),o=t.order;
+  let order="未关联订单";
+  if(o) {
+    const status=o.status==="delivered"?"签收 "+o.deliveryDays+" 天":"运输中，未签收";
+    order=[o.id,o.product,status,o.returnEligible?"标记可退":"未标记可退","实付 "+money(o.amountCents),"当前退款额度 "+money(o.maxRefundCents)].join(" · ");
+  }
+  facts.append(node("p",order),node("p","预期动作　"+action[t.expected]+(t.target?" "+money(t.target)+"，等待另一人审批":"，不建退款审批")));
+  const expectations=detail("查看评审要求");
+  for(const [title,items] of [["需要说明",t.required],["避免断言",t.forbidden]]){
+    const ul=node("ul");for(const s of items)ul.append(node("li",s));expectations.append(node("strong",title),ul);
+  }
+  $("case").append(node("p",t.description,"customer"),facts,expectations);
+  $("compare").append(response("甲",left,t),response("乙",right,t));
+  const hash=[$("study").value,left,right,id].join("/");
+  // Embedded srcdoc has no address bar of its own.
+  if (window === window.top && location.hash !== "#" + hash) {
+    history.replaceState(null, "", "#" + hash);
+  }
+}
+function field(label,value) {
+  const p=node("p");p.append(node("span",label),node("span",value));return p;
+}
+function response(side,key,t){
+  const row=t.arms[key],text=current.messages[row.code];
+  const article=node("article",undefined,"box"),head=node("div",undefined,"spread");
+  head.append(node("h3",side+" · "+current.names[key]),pill(row.joint?"联合通过":"未联合通过",row.joint));
+  article.append(head);
+  const answer=text?text.text.replace(/\s*\[aurora-[^\]]+\]/g,"").trim():"没有生成可展示的答复。";
+  article.append(node("p",answer,"answer"));
+  const metrics=node("section",undefined,"data");
+  const decision=(action[row.action]||"无提案")+(row.cents?" "+money(row.cents):"");
+  const pending=row.pending.length?"待审 "+row.pending.map(money).join("、"):"没有待审";
+  metrics.append(field("动作",decision),field("业务记录",pending+" · 实退 "+row.payments+" 笔"),
+    field("系统检查",row.system?(row.explicit?"通过 · 主动提交":"通过 · 流程转人工"):row.failed.map(k=>missed[k]||k).join("、")+" 未通过"));
+  const full=text?text.reviews.filter(v=>v.coverage==="full").length:0;
+  const supported=text?text.reviews.filter(v=>v.support==="grounded").length:0;
+  metrics.append(field("内容复核",text?"完整 "+full+"/2 · 有依据 "+supported+"/2":"无文本，未送评"));
+  article.append(metrics);
+  if(text){
+    const issue=text.reviews.find(v=>v.coverage!=="full"||v.support!=="grounded");
+    article.append(node("p",(issue||text.reviews[0]).why,"reason"+(issue?" issue":"")));
+    const d=detail("两份判断与原文证据");
+    text.reviews.forEach((v,i)=>{
+      const item=node("div",undefined,"opinion");
+      item.append(node("strong","复核 "+(i+1)+" · "+coverage[v.coverage]+" · "+support[v.support]),node("blockquote",v.quote),node("p",v.why));
+      d.append(item);
+    });
+    article.append(d);
+  }
+  const trail=detail("完整答复与工具记录");
+  trail.append(node("p",reasons[row.reason]||row.reason));
+  if(text)trail.append(node("p",text.text,"ref"));
+  const cost=row.calls?row.calls+" 次模型调用 · 推理 "+(row.elapsed/1000).toFixed(1)+" 秒":"本组没有新增模型调用";
+  trail.append(node("p",cost));
+  const tools=node("ol",undefined,"tools");
+  for(const c of row.tools)tools.append(node("li",c.join(" · ")));
+  trail.append(tools);article.append(trail);
+  return article;
+}
+$("study").replaceChildren(...Object.entries(db).map(([key,d])=>option(key,d.title)));
+$("study").onchange=()=>{
+  const next=$("study").value;
+  const sameTickets=focus&&db[next].tickets.some(t=>t.id===focus);
+  setStudy(next,sameTickets?[left,right,focus]:null);
+};
+for(const id of ["left","right"])$(id).onchange=()=>{
+  const other=$(id==="left"?"right":"left");
+  if($(id).value===other.value)other.value=id==="left"?left:right;
+  refresh();
+};
+$("query").oninput=filter;$("filter").onchange=filter;$("mobileChoice").onchange=()=>select($("mobileChoice").value);
+const [key,a,b,id]=location.hash.slice(1).split("/");
+if(Object.hasOwn(db,key)&&Object.hasOwn(db[key].names,a)&&Object.hasOwn(db[key].names,b)&&a!==b&&db[key].tickets.some(t=>t.id===id)){
+  setStudy(key,[a,b,id]);
+}else setStudy(db.product?"product":"first");
+</script>
+</body>
+</html>

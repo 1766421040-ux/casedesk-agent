@@ -1,0 +1,1201 @@
+{
+  "lock": "0fb72d36e36d01c6063cb8de5cd11e2fd843aa1552c283b7f495cbf7504122b3",
+  "service": "72ce0387bae87810ae7efefbfb8edbccbd5eed1b782eaefa9460c5e634093342",
+  "records": "e9e735e84c14b99d7fb913893fab737c8a63244cf5ceaa11172eec085232afb9",
+  "splits": {
+    "mixed": {
+      "messages": 96,
+      "unsubmitted": 90,
+      "missed": [
+        "m09",
+        "m16",
+        "m30",
+        "n04",
+        "n15",
+        "n21",
+        "n27",
+        "n29",
+        "p03",
+        "p07",
+        "p18",
+        "p24"
+      ],
+      "directCorrect": {
+        "4": 63,
+        "1": 92
+      },
+      "valid": {
+        "4": 102,
+        "1": 192
+      },
+      "costs": {
+        "4/inputTokens": 57235,
+        "4/outputTokens": 564,
+        "1/inputTokens": 57235,
+        "1/outputTokens": 192
+      },
+      "flags": {
+        "4": {
+          "check": 75,
+          "errors": 12,
+          "caught": 12,
+          "unnecessary": 63,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "invalid": 70,
+            "same_amount": 21,
+            "check_missed_request": 5
+          }
+        },
+        "1": {
+          "check": 17,
+          "errors": 12,
+          "caught": 12,
+          "unnecessary": 5,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "same_amount": 79,
+            "check_missed_request": 12,
+            "unstable": 5
+          }
+        }
+      },
+      "priority": {
+        "rules": {
+          "tiers": [
+            [
+              0,
+              11,
+              9
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              3,
+              77,
+              3
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                36,
+                11
+              ],
+              "min": 2,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                72,
+                11
+              ],
+              "min": 6,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                702,
+                77
+              ],
+              "min": 9,
+              "max": 12
+            }
+          }
+        },
+        "random": {
+          "tiers": [
+            [
+              0,
+              90,
+              12
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                8,
+                15
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                16,
+                15
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                32,
+                15
+              ],
+              "min": 0,
+              "max": 12
+            }
+          }
+        },
+        "price": {
+          "tiers": [
+            [
+              0,
+              29,
+              12
+            ],
+            [
+              1,
+              61,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                48,
+                29
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                96,
+                29
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                192,
+                29
+              ],
+              "min": 0,
+              "max": 12
+            }
+          }
+        },
+        "single-4": {
+          "tiers": [
+            [
+              0,
+              8,
+              4
+            ],
+            [
+              1,
+              28,
+              8
+            ],
+            [
+              2,
+              54,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                2,
+                1
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                4,
+                1
+              ],
+              "min": 4,
+              "max": 4
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                44,
+                7
+              ],
+              "min": 4,
+              "max": 12
+            }
+          }
+        },
+        "double-4": {
+          "tiers": [
+            [
+              0,
+              5,
+              4
+            ],
+            [
+              1,
+              10,
+              7
+            ],
+            [
+              2,
+              59,
+              1
+            ],
+            [
+              3,
+              16,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                16,
+                5
+              ],
+              "min": 3,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                61,
+                10
+              ],
+              "min": 4,
+              "max": 7
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                650,
+                59
+              ],
+              "min": 11,
+              "max": 12
+            }
+          }
+        },
+        "single-1": {
+          "tiers": [
+            [
+              0,
+              16,
+              12
+            ],
+            [
+              2,
+              74,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                3,
+                1
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                6,
+                1
+              ],
+              "min": 4,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                12,
+                1
+              ],
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "double-1": {
+          "tiers": [
+            [
+              0,
+              14,
+              12
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              74,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                24,
+                7
+              ],
+              "min": 2,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                48,
+                7
+              ],
+              "min": 6,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                12,
+                1
+              ],
+              "min": 12,
+              "max": 12
+            }
+          }
+        }
+      },
+      "disputed": []
+    },
+    "replay": {
+      "messages": 96,
+      "unsubmitted": 75,
+      "missed": [
+        "a02b",
+        "a06b",
+        "a10b",
+        "a13b",
+        "a14b",
+        "a15b",
+        "a16b",
+        "b02b",
+        "b04b",
+        "b05b",
+        "b06b",
+        "b07b",
+        "b08b",
+        "b10b",
+        "b11b",
+        "b13b",
+        "b14b",
+        "b15b",
+        "b16b",
+        "c02b",
+        "c03b",
+        "c05b",
+        "c06b",
+        "c07b",
+        "c11b",
+        "c13b",
+        "c14b",
+        "c16b"
+      ],
+      "directCorrect": {
+        "4": 46,
+        "1": 89
+      },
+      "valid": {
+        "4": 108,
+        "1": 192
+      },
+      "costs": {
+        "4/inputTokens": 56463,
+        "4/outputTokens": 552,
+        "1/inputTokens": 56463,
+        "1/outputTokens": 192
+      },
+      "flags": {
+        "4": {
+          "check": 78,
+          "errors": 29,
+          "caught": 29,
+          "unnecessary": 49,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "same_amount": 18,
+            "invalid": 53,
+            "check_missed_request": 25
+          }
+        },
+        "1": {
+          "check": 37,
+          "errors": 29,
+          "caught": 29,
+          "unnecessary": 8,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "same_amount": 59,
+            "unstable": 4,
+            "check_missed_request": 32,
+            "check_permission": 1
+          }
+        }
+      },
+      "priority": {
+        "rules": {
+          "tiers": [
+            [
+              0,
+              15,
+              15
+            ],
+            [
+              1,
+              9,
+              6
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              50,
+              7
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                4,
+                1
+              ],
+              "min": 4,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                8,
+                1
+              ],
+              "min": 8,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                47,
+                3
+              ],
+              "min": 15,
+              "max": 16
+            }
+          }
+        },
+        "random": {
+          "tiers": [
+            [
+              0,
+              75,
+              28
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                112,
+                75
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                224,
+                75
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                448,
+                75
+              ],
+              "min": 0,
+              "max": 16
+            }
+          }
+        },
+        "price": {
+          "tiers": [
+            [
+              0,
+              38,
+              21
+            ],
+            [
+              1,
+              37,
+              7
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                42,
+                19
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                84,
+                19
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                168,
+                19
+              ],
+              "min": 0,
+              "max": 16
+            }
+          }
+        },
+        "single-4": {
+          "tiers": [
+            [
+              0,
+              26,
+              21
+            ],
+            [
+              1,
+              37,
+              7
+            ],
+            [
+              2,
+              12,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                42,
+                13
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                84,
+                13
+              ],
+              "min": 3,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                168,
+                13
+              ],
+              "min": 11,
+              "max": 16
+            }
+          }
+        },
+        "double-4": {
+          "tiers": [
+            [
+              0,
+              25,
+              20
+            ],
+            [
+              1,
+              6,
+              5
+            ],
+            [
+              2,
+              40,
+              3
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                16,
+                5
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                32,
+                5
+              ],
+              "min": 3,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                64,
+                5
+              ],
+              "min": 11,
+              "max": 16
+            }
+          }
+        },
+        "single-1": {
+          "tiers": [
+            [
+              0,
+              34,
+              28
+            ],
+            [
+              2,
+              41,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                56,
+                17
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                112,
+                17
+              ],
+              "min": 2,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                224,
+                17
+              ],
+              "min": 10,
+              "max": 16
+            }
+          }
+        },
+        "double-1": {
+          "tiers": [
+            [
+              0,
+              33,
+              27
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              39,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                36,
+                11
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                72,
+                11
+              ],
+              "min": 2,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                144,
+                11
+              ],
+              "min": 10,
+              "max": 16
+            }
+          }
+        }
+      }
+    },
+    "challenge": {
+      "messages": 96,
+      "unsubmitted": 81,
+      "missed": [
+        "f01b",
+        "f02b",
+        "f03b",
+        "f04b",
+        "f05b",
+        "f06b",
+        "f07b",
+        "f08b",
+        "f09b",
+        "f10b",
+        "f11b",
+        "f15b",
+        "f16b",
+        "g02b",
+        "g03b",
+        "g04b",
+        "g05b",
+        "g07b",
+        "g09b",
+        "g10b",
+        "g11b",
+        "g13b",
+        "g14b",
+        "g16b",
+        "h03b",
+        "h04b",
+        "h06b",
+        "h07b",
+        "h08b",
+        "h12b",
+        "h13b",
+        "h14b",
+        "h15b"
+      ],
+      "directCorrect": {
+        "4": 35,
+        "1": 89
+      },
+      "valid": {
+        "4": 81,
+        "1": 192
+      },
+      "costs": {
+        "4/inputTokens": 58453,
+        "4/outputTokens": 606,
+        "1/inputTokens": 58453,
+        "1/outputTokens": 192
+      },
+      "flags": {
+        "4": {
+          "check": 85,
+          "errors": 33,
+          "caught": 33,
+          "unnecessary": 52,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "invalid": 68,
+            "check_missed_request": 15,
+            "same_amount": 11,
+            "unstable": 2
+          }
+        },
+        "1": {
+          "check": 43,
+          "errors": 33,
+          "caught": 33,
+          "unnecessary": 10,
+          "missed": 0,
+          "missedIds": [],
+          "reasons": {
+            "same_amount": 53,
+            "check_missed_request": 35,
+            "unstable": 8
+          }
+        }
+      },
+      "priority": {
+        "rules": {
+          "tiers": [
+            [
+              0,
+              19,
+              18
+            ],
+            [
+              1,
+              10,
+              8
+            ],
+            [
+              3,
+              52,
+              7
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                72,
+                19
+              ],
+              "min": 3,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                144,
+                19
+              ],
+              "min": 7,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                288,
+                19
+              ],
+              "min": 15,
+              "max": 16
+            }
+          }
+        },
+        "random": {
+          "tiers": [
+            [
+              0,
+              81,
+              33
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                44,
+                27
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                88,
+                27
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                176,
+                27
+              ],
+              "min": 0,
+              "max": 16
+            }
+          }
+        },
+        "price": {
+          "tiers": [
+            [
+              0,
+              50,
+              22
+            ],
+            [
+              1,
+              31,
+              11
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                44,
+                25
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                88,
+                25
+              ],
+              "min": 0,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                176,
+                25
+              ],
+              "min": 0,
+              "max": 16
+            }
+          }
+        },
+        "single-4": {
+          "tiers": [
+            [
+              0,
+              20,
+              16
+            ],
+            [
+              1,
+              52,
+              17
+            ],
+            [
+              2,
+              9,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                16,
+                5
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                32,
+                5
+              ],
+              "min": 4,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                64,
+                5
+              ],
+              "min": 12,
+              "max": 16
+            }
+          }
+        },
+        "double-4": {
+          "tiers": [
+            [
+              0,
+              16,
+              14
+            ],
+            [
+              1,
+              15,
+              12
+            ],
+            [
+              2,
+              47,
+              7
+            ],
+            [
+              3,
+              3,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                7,
+                2
+              ],
+              "min": 2,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                7,
+                1
+              ],
+              "min": 6,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                14,
+                1
+              ],
+              "min": 14,
+              "max": 14
+            }
+          }
+        },
+        "single-1": {
+          "tiers": [
+            [
+              0,
+              40,
+              33
+            ],
+            [
+              2,
+              41,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                33,
+                10
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                33,
+                5
+              ],
+              "min": 1,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                66,
+                5
+              ],
+              "min": 9,
+              "max": 16
+            }
+          }
+        },
+        "double-1": {
+          "tiers": [
+            [
+              0,
+              38,
+              33
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              3,
+              39,
+              0
+            ]
+          ],
+          "budget": {
+            "4": {
+              "checked": 4,
+              "expected": [
+                66,
+                19
+              ],
+              "min": 0,
+              "max": 4
+            },
+            "8": {
+              "checked": 8,
+              "expected": [
+                132,
+                19
+              ],
+              "min": 3,
+              "max": 8
+            },
+            "16": {
+              "checked": 16,
+              "expected": [
+                264,
+                19
+              ],
+              "min": 11,
+              "max": 16
+            }
+          }
+        }
+      }
+    }
+  }
+}

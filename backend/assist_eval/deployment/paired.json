@@ -1,0 +1,91 @@
+{
+  "repeat": {
+    "changedModelOutcomes": {
+      "t01": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          true
+        ]
+      ],
+      "t02": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          true
+        ]
+      ],
+      "t04": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          true
+        ]
+      ],
+      "t07": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          false
+        ]
+      ],
+      "t11": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          true
+        ]
+      ],
+      "t12": [
+        [
+          "timeout",
+          false
+        ],
+        [
+          "proposal_submitted",
+          true
+        ]
+      ]
+    },
+    "changedDemoRows": [],
+    "correspondingTurns": 52,
+    "differentInputsOrRawOutputs": [],
+    "medianInferenceMsPerCall": {
+      "first": 15201.0,
+      "repeat": 8008.5
+    }
+  },
+  "counts": {
+    "first": 84,
+    "repeat": 90
+  },
+  "combined": 90,
+  "shared": 84,
+  "packetSha256": "332dabcf211706dd078c7bd9c01d97bde8f01927df6ec2499367babce3694061",
+  "mappingSha256": "b61ccfd15bdd98ddcafcd4aae0f12229b8dc4ac2c03ec1e522b0d9da3c1a645c",
+  "policySha256": "c823dcb43f3f6ebabb2f9007ef83f97e653cf2677121ecbbd00db1eaefbf2091",
+  "reviewSha256": {
+    "first": "6a7112657ea3c2f849943cd1ee019d538099250db63c07104108a452ca77b700",
+    "repeat": "7a160f11fbd9eb295dbdeda43c9b0eb1ba157bb5e97d1671273239759c9bd51c"
+  },
+  "agreement": {
+    "coverage": 88,
+    "support": 89
+  },
+  "agreeBoth": 87
+}

@@ -1,0 +1,485 @@
+{
+  "lock": "0fb72d36e36d01c6063cb8de5cd11e2fd843aa1552c283b7f495cbf7504122b3",
+  "receipts": {
+    "m01": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m02": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m03": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "m04": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m05": [
+      "refund",
+      2500,
+      "exact"
+    ],
+    "m06": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m07": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "m08": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m09": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "m10": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m11": [
+      "reply",
+      0,
+      "none"
+    ],
+    "m12": [
+      "reply",
+      0,
+      "none"
+    ],
+    "m13": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m14": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m15": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "m16": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "m17": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m18": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m19": [
+      "abstain",
+      0,
+      "declined"
+    ],
+    "m20": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m21": [
+      "refund",
+      1500,
+      "exact"
+    ],
+    "m22": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m23": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "m24": [
+      "reply",
+      0,
+      "none"
+    ],
+    "m25": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m26": [
+      "refund",
+      29900,
+      "full"
+    ],
+    "m27": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m28": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m29": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "m30": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m31": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "m32": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n01": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "n02": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n03": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n04": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n05": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n06": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n07": [
+      "refund",
+      4000,
+      "exact"
+    ],
+    "n08": [
+      "abstain",
+      0,
+      "declined"
+    ],
+    "n09": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n10": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n11": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n12": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n13": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n14": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n15": [
+      "abstain",
+      0,
+      "declined"
+    ],
+    "n16": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "n17": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n18": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n19": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n20": [
+      "abstain",
+      0,
+      "declined"
+    ],
+    "n21": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n22": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "n23": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n24": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n25": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n26": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "n27": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n28": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n29": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n30": [
+      "reply",
+      0,
+      "none"
+    ],
+    "n31": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "n32": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p01": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p02": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p03": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "p04": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p05": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p06": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p07": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "p08": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p09": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p10": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p11": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p12": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p13": [
+      "refund",
+      2000,
+      "exact"
+    ],
+    "p14": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p15": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p16": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p17": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p18": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "p19": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p20": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p21": [
+      "reply",
+      0,
+      "inquiry"
+    ],
+    "p22": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p23": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p24": [
+      "abstain",
+      0,
+      "unclear"
+    ],
+    "p25": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p26": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p27": [
+      "abstain",
+      0,
+      "inquiry"
+    ],
+    "p28": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p29": [
+      "reply",
+      0,
+      "none"
+    ],
+    "p30": [
+      "refund",
+      15900,
+      "full"
+    ],
+    "p31": [
+      "abstain",
+      0,
+      "none"
+    ],
+    "p32": [
+      "reply",
+      0,
+      "none"
+    ]
+  }
+}

@@ -11,7 +11,7 @@ type Run = {
   steps: { name: string }[];
 };
 
-// Approved refunds use separate orders AURORA-1001 and HARBOR-1002.
+// Approved refunds use separate orders AURORA-1001, AURORA-1002 and HARBOR-1002.
 test.describe.configure({ mode: "default" });
 
 let sequence = 0;
@@ -70,11 +70,12 @@ async function createTicket(
   subject: string,
   description: string,
   orderId = "AURORA-1001",
+  customerName = "端到端测试客户",
 ): Promise<Ticket> {
   await page.getByRole("button", { name: "新建工单", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "新建工单" });
   await dialog.getByLabel("工单标题").fill(subject);
-  await dialog.getByLabel("客户姓名").fill("端到端测试客户");
+  await dialog.getByLabel("客户姓名").fill(customerName);
   await dialog.getByLabel("关联订单").selectOption(orderId);
   await dialog.getByLabel("问题描述").fill(description);
   const response = page.waitForResponse(
@@ -676,5 +677,614 @@ test("按原话核对部分退款金额，批准后重开不会重复申请", as
   expect(data.runs[0].terminationReason).toBe("ticket_already_refunded");
   expect((await getJSON(page, "/stats", back)).totalRefundCents).toBe(
     before.totalRefundCents + 3990,
+  );
+});
+
+test("额度咨询只读核对当前订单，申请式标题不会代替正文", async ({ page }) => {
+  const session = await login(page);
+  const label = uniqueSubject("申请退款");
+  const original = await getJSON(page, "/stats", session);
+  const ticket = await createTicket(
+    page,
+    label,
+    "我还没决定退不退，只想知道这件商品最多能退多少。",
+    "AURORA-1002",
+  );
+  const region = page.getByRole("region", { name: "订单与政策核对" });
+  await region.getByRole("button", { name: "核对当前资料" }).click();
+  await expect(region).toContainText("159.00 元");
+  await expect(region).toContainText("AURORA-1002");
+  await expect(region).toContainText("aurora-refund:v1");
+  await page.getByRole("button", { name: "刷新数据" }).click();
+  await expect(region.locator("article")).toHaveCount(0);
+  await region.getByRole("button", { name: "核对当前资料" }).click();
+  await expect(region).toContainText("159.00 元");
+  const before = await getJSON(page, "/stats", session);
+  expect(before.runs).toBe(original.runs);
+  const run = await runAgent(page, ticket.id);
+  expect(run.approvalId).toBeNull();
+  await expect(page.locator(".answer-text")).toContainText("159.00 元");
+  await expect(page.locator(".answer-text")).not.toContainText("delivered");
+  expect((await getJSON(page, "/stats", session)).awaitingApproval).toBe(
+    original.awaitingApproval,
+  );
+  await expect(region.locator("article")).toHaveCount(0);
+});
+
+test("审批保留原订单，改绑后按原退款核验商家流水，重复核对只读", async ({
+  page,
+}, testInfo) => {
+  await login(page);
+  const subject = uniqueSubject("退音箱差价");
+  const ticket = await createTicket(
+    page,
+    subject,
+    "请只提交 55.50 元的部分退款，这次不申请全额。",
+    "AURORA-1002",
+  );
+  const run = await runAgent(page, ticket.id);
+  expect(run.approvalId).toBeTruthy();
+  await page.getByRole("button", { name: "前往审批中心" }).click();
+  await expect(page.getByLabel("搜索审批")).toHaveValue(run.approvalId!);
+  await expect(page.locator(".approval-card")).toHaveCount(1);
+  await logout(page);
+  const reviewer = await login(page, "reviewer@aurora.demo");
+  await navigate(page, "审批中心");
+  const card = page.locator(".approval-card").filter({ hasText: subject });
+  await card
+    .getByRole("textbox", { name: /^审批意见/ })
+    .fill("申请金额与退货资格已核实");
+  await card.getByRole("button", { name: "批准并执行" }).click();
+  await expect(card.getByText("审批通过", { exact: true })).toBeVisible();
+  const total = (await getJSON(page, "/stats", reviewer)).totalRefundCents;
+  const headers = { Authorization: "Bearer " + reviewer.token };
+  const path = "/api/tickets/" + ticket.id;
+  const detail = await getJSON(page, "/tickets/" + ticket.id, reviewer);
+  const reopen = await page.request.post(path + "/transition", {
+    headers,
+    data: {
+      action: "reopen",
+      expectedVersion: detail.ticket.version,
+      reason: "同一客户另询手表配送",
+    },
+  });
+  expect(reopen.status()).toBe(200);
+  const patch = await page.request.patch(path, {
+    headers,
+    data: {
+      expectedVersion: (await reopen.json()).ticket.version,
+      orderId: "AURORA-1004",
+      subject: "手表什么时候到",
+      description: "想查一下手表的配送情况。",
+    },
+  });
+  expect(patch.status()).toBe(200);
+  await page.getByRole("button", { name: "刷新数据" }).click();
+  await expect(card).toContainText("改绑 AURORA-1004");
+  await expect(card).not.toContainText("手表什么时候到");
+  await card.locator(".approval-request summary").click();
+  await expect(card.locator(".approval-request p")).toContainText("55.50 元");
+  const receipt = card.getByRole("region", { name: "模拟商家对账" });
+  await expect(receipt).toContainText("AURORA-1002");
+  await receipt.getByRole("button", { name: "登记并核对" }).click();
+  await expect(receipt).toContainText("历史流水 #");
+  const first = await receipt.locator(".receipt-heading").innerText();
+  await receipt.getByRole("button", { name: "再次核对" }).click();
+  await expect(page.getByRole("status")).toContainText("仍与本地记录一致");
+  expect(await receipt.locator(".receipt-heading").innerText()).toBe(first);
+  expect((await getJSON(page, "/stats", reviewer)).totalRefundCents).toBe(
+    total,
+  );
+  await page.getByLabel("搜索审批").fill(run.approvalId!);
+  await expect(page.locator(".approval-card")).toHaveCount(1);
+  await testInfo.attach("rebound-order", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+  await page.getByLabel("筛选审批").selectOption("unmatched");
+  await expect(card).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await navigate(page, "审计日志");
+  await page.getByLabel("搜索审计记录").fill("核对商家回执");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  const audit = page
+    .locator("tbody tr")
+    .filter({ hasText: "reconciliation.delivered" });
+  await expect(audit).toHaveCount(1);
+  await expect(audit).toContainText("核对商家回执");
+  const refundId = await audit.locator("small").innerText();
+  await audit.getByRole("button", { name: "查看对应审批" }).click();
+  await expect(page.getByLabel("搜索审批")).toHaveValue(refundId);
+  await expect(page.locator(".approval-card")).toHaveCount(1);
+  await expect(card).toContainText(run.approvalId!);
+  await expect(receipt).toContainText("历史流水 #");
+});
+
+test("丢失响应后找回原运行，补充并改绑后重新生成，审批保留提交时的内容", async ({
+  page,
+}, testInfo) => {
+  const session = await login(page);
+  const ticket = await createTicket(
+    page,
+    uniqueSubject("核对订单配送"),
+    "想查询这笔订单的配送进度。",
+    "AURORA-1004",
+  );
+  const path = "/tickets/" + ticket.id;
+  const attempts: { key: string; run: Run; replay: boolean }[] = [];
+  // Every POST reaches the real API. Drop only the two replies after commit.
+  await page.route(`**/api${path}/runs`, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    attempts.push({
+      key: route.request().postDataJSON().idempotencyKey,
+      run: body.run,
+      replay: body.idempotentReplay,
+    });
+    if ([1, 3].includes(attempts.length)) await route.abort("failed");
+    else await route.fulfill({ response });
+  });
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const retry = button("重试上次请求");
+  const history = page.getByLabel("历史运行");
+  const answer = page.locator(".answer-text");
+  await button("运行 Agent").click();
+  await expect(retry).toBeEnabled();
+  await expect(answer).toContainText("运输途中");
+  await retry.click();
+  await expect(page.getByRole("status")).toContainText("已找回上次运行结果");
+  expect(attempts[1]).toMatchObject({
+    key: attempts[0].key,
+    run: { id: attempts[0].run.id },
+    replay: true,
+  });
+  expect((await getJSON(page, path, session)).runs).toHaveLength(1);
+
+  await button("重新运行").click();
+  await expect(retry).toBeEnabled();
+  await expect(history).toHaveValue(attempts[2].run.id);
+  expect(attempts[2].key).not.toBe(attempts[1].key);
+  await history.selectOption(attempts[0].run.id);
+  await expect(page.locator(".snapshot-hint")).toContainText("历史运行");
+  // A change from another tab must invalidate the old retry too, without
+  // relying on the edit dialog in this tab to clear the key.
+  const beforeEdit = await getJSON(page, path, session);
+  const changed = await page.request.patch(`/api${path}`, {
+    headers: { Authorization: `Bearer ${session.token}` },
+    data: {
+      expectedVersion: beforeEdit.ticket.version,
+      subject: uniqueSubject("退音箱差价"),
+      orderId: "AURORA-1002",
+    },
+  });
+  expect(changed.status()).toBe(200);
+  await button("刷新数据").click();
+  await expect(page.locator(".detail-facts")).toContainText("AURORA-1002");
+  await expect(retry).toHaveCount(0);
+  await expect(page.locator(".run-result")).toContainText("工单已修改");
+  await page.getByRole("button", { name: /^工具调用/ }).click();
+  await button("补充 / 修改").click();
+  const edit = page.getByRole("dialog", { name: "补充与修改工单" });
+  const description = "我申请部分退款 12.80 元。";
+  const note = "客户已确认订单和金额。";
+  await edit.getByLabel("问题描述", { exact: true }).fill(description);
+  await expect(edit.getByLabel("关联订单")).toHaveValue("AURORA-1002");
+  await edit.getByLabel("追加信息（可选）").fill(note);
+  await edit.getByRole("button", { name: "保存修改" }).click();
+  await expect(edit).not.toBeVisible();
+  await expect(retry).toHaveCount(0);
+  await expect(page.locator(".customer-message")).toContainText("含补充");
+  await expect(page.locator(".run-result")).toContainText("工单已修改");
+  await button("重新运行").click();
+  await expect(button("前往审批中心")).toBeVisible();
+  const saved = attempts[3];
+  expect(saved.key).not.toBe(attempts[2].key);
+  expect(saved.replay).toBe(false);
+  expect(saved.run.proposal).toMatchObject({
+    action: "refund",
+    amountCents: 1280,
+  });
+  await expect(history).toHaveValue(saved.run.id);
+  await expect(answer).toContainText("12.80");
+  await testInfo.attach("current-run", {
+    body: await page.locator(".detail-panel").screenshot(),
+    contentType: "image/png",
+  });
+  await expect(page.getByRole("status")).toContainText(saved.run.id.slice(-8));
+  const current = await getJSON(page, path, session);
+  expect(current.runs).toEqual([saved.run, attempts[2].run, attempts[0].run]);
+  expect(current.approvals).toHaveLength(1);
+
+  await button("前往审批中心").click();
+  const card = page.locator(".approval-card");
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("AURORA-1002");
+  await expect(card).toContainText("经办人转述");
+  const original = card.locator(".approval-request");
+  await expect(original.locator("summary")).toContainText(
+    "申请时的工单内容（含补充）",
+  );
+  await original.locator("summary").click();
+  await expect(original.locator("p")).toHaveText(
+    description + "\n\n补充信息：" + note,
+  );
+  await expect(card.locator("footer code")).toHaveText(saved.run.approvalId!);
+  await testInfo.attach("supplement", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(
+    await card.locator(".muted strong").evaluate((order) => {
+      const text = document.createRange();
+      text.selectNodeContents(order);
+      return text.getClientRects().length;
+    }),
+  ).toBe(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await testInfo.attach("supplement-mobile", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+});
+
+test("客服补录退款确认，按新原话审批，主管批准前不入账", async ({
+  page,
+}, testInfo) => {
+  const agent = await login(page);
+  const before = (await getJSON(page, "/stats", agent)).totalRefundCents;
+  const subject = uniqueSubject("音箱额度咨询");
+  const orderId = "AURORA-1002";
+  const ticket = await createTicket(
+    page,
+    subject,
+    "我还没决定退不退，只想知道这件商品最多能退多少。",
+    orderId,
+  );
+  const path = "/tickets/" + ticket.id;
+  const first = await runAgent(page, ticket.id);
+  expect(first.approvalId).toBeNull();
+  const old = await getJSON(page, path, agent);
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const open = button("补录退款确认");
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "补录退款确认" });
+  const note = dialog.getByLabel("客户确认原话");
+  const save = dialog.getByRole("button", { name: "保存原话" });
+  await expect(dialog).toContainText("客户本人");
+  await expect(dialog).toContainText("不发送消息");
+  await expect(dialog).toContainText("主管批准");
+  await expect(dialog.getByRole("combobox")).toHaveCount(0);
+  await dialog.locator("summary").click();
+  await expect(note).toHaveValue("");
+  await expect(save).toBeDisabled();
+  await testInfo.attach("confirm-empty", {
+    body: await dialog.screenshot(),
+    contentType: "image/png",
+  });
+  const valid = "我确认本次申请给订单 AURORA-1002 退款 15.00 元。";
+  for (const invalid of [
+    valid.replace(orderId, "AURORA-1001"),
+    valid + "\n如果没发货的话。",
+    valid.replace("15.00", "0.00"),
+    valid.replace("15.00", "015.00"),
+    valid.replace("15.00", "15.0"),
+    valid.replace("15.00", "100000.00"),
+    valid.replace(" 退款 ", "  退款 "),
+    valid.slice(0, -1),
+    ...(await dialog.locator("details p").allTextContents()),
+  ]) {
+    await note.fill(invalid);
+    await expect(save).toBeDisabled();
+  }
+  await expect(dialog).toContainText("订单号与当前订单不符");
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 830 });
+    expect(
+      await dialog.evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1);
+  }
+  await testInfo.attach("confirm-mobile", {
+    body: await dialog.screenshot(),
+    contentType: "image/png",
+  });
+  await page.setViewportSize({ width: 1280, height: 780 });
+  await note.fill(valid);
+  const saved = page.waitForResponse(
+    (r) =>
+      new URL(r.url()).pathname === "/api" + path &&
+      r.request().method() === "PATCH",
+  );
+  await save.click();
+  const patch = await saved;
+  expect(patch.status()).toBe(200);
+  expect(patch.request().postDataJSON()).toEqual({
+    expectedVersion: old.ticket.version,
+    note: valid,
+  });
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator(".recorded-note")).toContainText("15.00");
+  const current = await getJSON(page, path, agent);
+  expect(current.runs).toHaveLength(1);
+  expect(current.approvals).toEqual([]);
+  const record = current.history[0].detail.confirmation;
+  expect(record).toMatchObject({
+    eventId: current.history[0].id,
+    ticketVersion: current.ticket.version,
+    orderId,
+    amountCents: 1500,
+    recordedBy: current.history[0].actorId,
+    note: valid,
+  });
+  await button("核对当前资料").click();
+  await expect(page.locator(".policy-check article")).toContainText(
+    record.recordedByName,
+  );
+  expect(
+    (await getJSON(page, path + "/preview", agent)).preview.confirmation,
+  ).toEqual(record);
+  await testInfo.attach("confirm-ticket", {
+    body: await page.locator(".detail-panel").screenshot(),
+    contentType: "image/png",
+  });
+  await page.setViewportSize({ width: 320, height: 830 });
+  const actions = page.locator(".ticket-actions");
+  expect(
+    await actions.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  await testInfo.attach("confirm-actions-mobile", {
+    body: await actions.screenshot(),
+    contentType: "image/png",
+  });
+  await page.setViewportSize({ width: 1280, height: 780 });
+  await button("重新运行").click();
+  await expect(button("前往审批中心")).toBeVisible();
+  await expect(open).toHaveCount(0);
+  const pending = await getJSON(page, path, agent);
+  expect(pending.approvals).toMatchObject([
+    { status: "pending", orderId, amountCents: 1500 },
+  ]);
+  expect((await getJSON(page, "/stats", agent)).totalRefundCents).toBe(before);
+  await logout(page);
+
+  const reviewer = await login(page, "reviewer@aurora.demo");
+  await navigate(page, "审批中心");
+  const card = page.locator(".approval-card").filter({ hasText: subject });
+  const source = card.getByRole("region", { name: "本次确认来源" });
+  expect(await source.locator("p").textContent()).toBe(valid);
+  await expect(source).toContainText(record.recordedByName);
+  await expect(source).toContainText("审批期限");
+  const reviews = await getJSON(
+    page,
+    "/reviews?q=" + pending.approvals[0].id,
+    reviewer,
+  );
+  expect(reviews.items[0].source.confirmation).toEqual(record);
+  await testInfo.attach("confirm-approval", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  await page.setViewportSize({ width: 320, height: 830 });
+  await expect(source.locator("bdi")).toHaveText(orderId);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  await testInfo.attach("confirm-approval-mobile", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  await card
+    .getByRole("textbox", { name: /^审批意见/ })
+    .fill("已核对客户本次确认的订单及金额");
+  await card.getByRole("button", { name: "批准并执行" }).click();
+  await expect(card.getByText("审批通过", { exact: true })).toBeVisible();
+  await expect(source).toContainText(valid);
+  expect((await getJSON(page, "/stats", reviewer)).totalRefundCents).toBe(
+    before + 1500,
+  );
+});
+
+test("改绑和普通补充不能代替客户本次确认，原话仅留作记录", async ({ page }) => {
+  const agent = await login(page, "agent@harbor.demo");
+  const subject = uniqueSubject("客户核实退款金额");
+  const ticket = await createTicket(
+    page,
+    subject,
+    "还没决定退不退，请先告诉我额度。",
+    "",
+  );
+  const path = "/tickets/" + ticket.id;
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const open = button("补录退款确认");
+  await expect(open).toHaveCount(0);
+  const note = "I confirm a refund of CNY 15.00 for order HARBOR-1001.";
+  await button("补充 / 修改").click();
+  const edit = page.getByRole("dialog", { name: "补充与修改工单" });
+  await edit.getByLabel("关联订单").selectOption("HARBOR-1001");
+  await edit.getByLabel("追加信息（可选）").fill(note);
+  await expect(button("保存修改")).toBeDisabled();
+  await expect(edit).toContainText("单独补录退款确认");
+  await edit.getByLabel("追加信息（可选）").fill("客户希望进一步核实。");
+  await button("保存修改").click();
+  await expect(open).toBeVisible();
+  expect(
+    (await getJSON(page, path + "/preview", agent)).preview.confirmation,
+  ).toBeFalsy();
+
+  await open.click();
+  const input = page.getByLabel("客户确认原话");
+  await input.fill(note.replace("I confirm", "i confirm"));
+  await expect(button("保存原话")).toBeDisabled();
+  await input.fill(note);
+  await button("保存原话").click();
+  await expect(page.locator(".recorded-note")).toContainText("HARBOR-1001");
+  await button("补充 / 修改").click();
+  await edit.getByLabel("关联订单").selectOption("HARBOR-1002");
+  await expect(edit).toContainText("改绑不会确认退款");
+  await expect(edit).toContainText("原确认失效");
+  await button("保存修改").click();
+  await expect(page.locator(".detail-facts")).toContainText("HARBOR-1002");
+  await expect(page.locator(".recorded-note")).toContainText("仅供查阅");
+  await expect(page.locator(".customer-message")).toContainText(note);
+  expect(
+    (await getJSON(page, path + "/preview", agent)).preview.confirmation,
+  ).toBeFalsy();
+  const run = await runAgent(page, ticket.id);
+  expect(run.approvalId).toBeNull();
+  await logout(page);
+  await login(page, "reviewer@harbor.demo");
+  await page.locator(".ticket-card").filter({ hasText: subject }).click();
+  await expect(page.locator(".detail-heading")).toContainText(subject);
+  await expect(button("补充 / 修改")).toBeVisible();
+  await expect(open).toHaveCount(0);
+});
+
+test("补录退款确认期间订单已改绑，旧页面不能写入原话", async ({ page }) => {
+  const agent = await login(page);
+  const ticket = await createTicket(
+    page,
+    uniqueSubject("核实订单"),
+    "我想先咨询退款额度。",
+  );
+  const path = "/tickets/" + ticket.id;
+  const open = page.getByRole("button", { name: "补录退款确认" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "补录退款确认" });
+  const input = dialog.getByLabel("客户确认原话");
+  const save = dialog.getByRole("button", { name: "保存原话" });
+  const note = "我确认本次申请给订单 AURORA-1001 退款 15.00 元。";
+  await input.fill(note);
+  const changed = await page.request.patch("/api" + path, {
+    headers: { Authorization: "Bearer " + agent.token },
+    data: { expectedVersion: ticket.version, orderId: "AURORA-1002" },
+  });
+  expect(changed.status()).toBe(200);
+  await save.click();
+  await expect(dialog.getByRole("alert")).toContainText("已被更新");
+  await expect(save).toBeDisabled();
+  await dialog.getByRole("button", { name: "加载最新工单后重新编辑" }).click();
+  await expect(page.locator(".detail-facts")).toContainText("AURORA-1002");
+  await expect(page.locator(".customer-message")).not.toContainText(note);
+  await open.click();
+  await expect(input).toHaveValue("");
+  await input.fill(note);
+  await expect(save).toBeDisabled();
+});
+
+test("客户确认跨过审批期限，客服需重新核实，主管只能拒绝", async ({
+  page,
+}, testInfo) => {
+  // Only the browser clock moves. The real API and its SQLite clock stay live.
+  await page.clock.install();
+  const agent = await login(page);
+  const before = (await getJSON(page, "/stats", agent)).totalRefundCents;
+  const other = await createTicket(
+    page,
+    uniqueSubject("手表配送进度"),
+    "这块手表什么时候能送到？",
+    "AURORA-1004",
+  );
+  const ticket = await createTicket(
+    page,
+    "申请退还音箱差价",
+    "我想先确认音箱能退多少，再决定退不退。",
+    "AURORA-1002",
+    "李女士",
+  );
+  await page.getByRole("button", { name: "补录退款确认" }).click();
+  await page
+    .getByLabel("客户确认原话")
+    .fill("我确认本次申请给订单 AURORA-1002 退款 15.00 元。");
+  await page.getByRole("button", { name: "保存原话" }).click();
+  const notice = page.locator(".recorded-note");
+  await expect(notice).toContainText("请运行 Agent");
+  await page.getByRole("button", { name: "核对当前资料" }).click();
+  await expect(page.locator(".policy-check article")).toContainText("15.00");
+  const detail = await getJSON(page, "/tickets/" + ticket.id, agent);
+  const expiry = Date.parse(detail.history[0].detail.confirmation.expiresAt);
+  await page.clock.pauseAt(new Date(expiry - 1));
+  await expect(notice).toContainText("请运行 Agent");
+  await page.clock.runFor(1);
+  await expect(notice).toContainText("客户确认已过期");
+  await expect(notice).not.toContainText("请运行 Agent");
+  await expect(page.locator(".policy-check article")).toHaveCount(0);
+  await page.clock.resume();
+  await testInfo.attach("expiry-ticket", {
+    body: await page.locator(".ticket-actions").screenshot(),
+    contentType: "image/png",
+  });
+  await page.locator(".ticket-card").filter({ hasText: other.subject }).click();
+  await expect(page.locator(".detail-heading")).toContainText(other.subject);
+  await expect(notice).toHaveCount(0);
+  await page
+    .locator(".ticket-card")
+    .filter({ hasText: ticket.subject })
+    .click();
+  await expect(notice).toContainText("客户确认已过期");
+
+  // Return the tab to actual time before submitting the still-current request.
+  await page.clock.setSystemTime(Date.now());
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(notice).toContainText("请运行 Agent");
+  const run = await runAgent(page, ticket.id);
+  expect(run.approvalId).toBeTruthy();
+  // A background tab can miss the timer until the page becomes visible.
+  await page.clock.setSystemTime(expiry);
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("visibilitychange")),
+  );
+  await expect(notice).toContainText("请主管先拒绝");
+  await page.clock.setSystemTime(Date.now());
+  await logout(page);
+  const reviewer = await login(page, "reviewer@aurora.demo");
+  await navigate(page, "审批中心");
+  const card = page
+    .locator(".approval-card")
+    .filter({ hasText: ticket.subject });
+  const approve = card.getByRole("button", { name: "批准并执行" });
+  const reject = card.getByRole("button", { name: "拒绝方案" });
+  const reason = card.getByRole("textbox", { name: /^审批意见/ });
+  await reason.fill("已核对客户原话，订单号和退款金额一致。");
+  await expect(approve).toBeEnabled();
+  await expect(card).toContainText("服务端会再次核验");
+  await testInfo.attach("expiry-pending", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  await page.clock.pauseAt(new Date(expiry - 1));
+  await expect(approve).toBeEnabled();
+  await page.clock.runFor(1);
+  await expect(approve).toBeDisabled();
+  await expect(reject).toBeEnabled();
+  await expect(card).toContainText("客户确认已过期");
+  await page.clock.resume();
+  await reason.fill("客户确认已过期，请重新核实本次申请。");
+  await testInfo.attach("expiry-expired", {
+    body: await card.screenshot(),
+    contentType: "image/png",
+  });
+  await reject.click();
+  await expect(card.getByText("审批拒绝", { exact: true })).toBeVisible();
+  await expect(
+    card.getByRole("region", { name: "本次确认来源" }),
+  ).not.toContainText("不能批准");
+  expect((await getJSON(page, "/stats", reviewer)).totalRefundCents).toBe(
+    before,
   );
 });

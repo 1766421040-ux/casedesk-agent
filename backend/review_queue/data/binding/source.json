@@ -1,0 +1,8 @@
+{
+  "assist/amount.py": "c2aaeb38f2794cb0cf50df9aea9612dcf18c9ead844bc8dc70c32f44b21f79dc",
+  "assist/cards.py": "b85c8a54169513ade1d5b0b2cdf51d18397040dfff5a8d2a683a5acb01c5f36d",
+  "assist/catalog.py": "985f21f047ee7446d491b741e0a5694aaf93dac7a9c632e3935c4122a8cd5536",
+  "workbench/db.py": "e230ff5e27a238c20bbb1c65a89c9051f3ee9a90b1be862a98c343c371fed91f",
+  "workbench/reviews.py": "1417e97862746b028b800243310fcf8b456f3e6870f62512a4ae4b8a3aa5ac68",
+  "workbench/routes.py": "2d7e2bb9ed77f40bbdca5dc55d5d3f797daa8f6593e07d89c20e39c24c1e58b4"
+}

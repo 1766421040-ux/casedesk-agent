@@ -1,0 +1,12 @@
+{
+  "purpose": "Compare the deployed demo on the workbench endpoint with two earlier alternatives. The first 72 tickets have been seen and do not count here.",
+  "cases": "An independent AI author supplies 36 previously sealed synthetic tickets, paired within six equal groups. Freeze the implementation and scoring protocol before opening these files. No case identifiers or labels in the app or prompts.",
+  "arms": {
+    "B": "Run the previous three-field decision interface on the original service with a fresh local Qwen3-14B affine 4-bit MLX worker. Use decision_eval/plan.json unchanged. No retries.",
+    "demo": "Unmodified historical demo with no model calls.",
+    "live": "Production workbench.create_app with its default demo configuration. No workflow patch, no model calls. Use the same authenticated API and a fresh SQLite database per ticket."
+  },
+  "primary": "System checks from decision_eval.score and both blinded AI reviewers independently mark the displayed answer full and grounded. Report live against B and demo with gains AND losses. Preserve failures, abstentions, provider errors and unsupported requests.",
+  "secondary": "Report action, amount, citations, approval and payment state, both correct in each pair, successful explicit submissions, supplemental policy queries and generation costs separately from the primary measure. A successful fallback is not an explicit submission.",
+  "review": "Follow assist_eval/rubric.md. Remove arm, ticket ID, group, tool traces and target labels. Deduplicate identical observable records. No adjudication. Report two independent assessments for each unique displayed answer. Ratings are AI-assisted and the tickets, policies, staff and ledger are synthetic."
+}

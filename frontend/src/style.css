@@ -215,14 +215,14 @@ strong {
   padding: 80px 0;
 }
 .login-copy h1 {
-  font-size: 48px;
+  font-size: clamp(32px, 3.12vw, 48px);
   line-height: 1.4;
   font-weight: 550;
   letter-spacing: -2px;
   margin: 22px 0;
 }
 .login-copy p {
-  color: #a5c3b8;
+  color: #c1ddd3;
   font-size: 16px;
   line-height: 2;
 }
@@ -280,7 +280,7 @@ strong {
   flex: 1;
   background: none;
   border: 0;
-  color: #86938a;
+  color: #53695d;
   padding: 9px 0;
   font-size: 12px;
   border-radius: 5px;
@@ -1712,7 +1712,7 @@ strong {
     padding: 35px;
   }
   .login-copy h1 {
-    font-size: 37px;
+    font-size: 30px;
   }
   .story-steps {
     flex-wrap: wrap;
@@ -1776,7 +1776,8 @@ strong {
     padding: 30px 0;
   }
   .login-copy h1 {
-    font-size: 30px;
+    font-size: clamp(22px, 6.5vw, 30px);
+    letter-spacing: -0.6px;
     margin: 13px 0;
   }
   .login-copy p,
@@ -1970,10 +1971,11 @@ strong {
   font-size: 12px;
 }
 .login-hint {
-  color: #788b7d;
+  color: #52685d;
+  font-size: 12px;
 }
 .demo-notice p {
-  color: #708875;
+  color: #52685d;
 }
 .badge {
   font-size: 10px;

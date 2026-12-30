@@ -1,0 +1,145 @@
+{
+  "frozenRelease": "d17a907703d8e4442b7c33ea49407d48d1ddaf73556c7bb68bf02b850276326a",
+  "changedSources": {
+    "assist/amount.py": "60bd68b2358a149ab3bfaff5554ecb7a448a5c61d469050ece316fd70b68d2d1",
+    "assist/cards.py": "0f4c88b433ac57d84fba4b5c0b14bcb1f86f60ed08585da60905d5cf80a5c45b",
+    "assist/catalog.py": "0f120c4dd00bc9d18107376dea3427dd215b66f83b4bad1c6877f9488c38e06d",
+    "assist/heading.py": "1b444e8217a06a47ddea22c8a6163ce9496383c7c500d6fe2aaa3e2a9df1f31f",
+    "assist/reuse.py": "2c76367cab848339e32588f2357d56e4a3706ff9b9a13a8d211ddde2f12f0a74",
+    "assist/topics.py": "7f1857a1e2e105e61dfc362f49c7d3cdaf50320c3b4fb62a929e79f84e8f34d7",
+    "workbench/refund_request.py": "211d80b934024ed04de2fd60be909644409c0f97d563a78a2a522b1894dc393a",
+    "workbench/__init__.py": "760301991e6aef74fa6dfbb8d2f2af86b1e076a94ec61cfe3b1f04565e0ad5f2",
+    "workbench/confirmation.py": "0b4810a13bce4e11ff796f495d53e698d436d68ceed345956b9ceee685027932",
+    "workbench/db.py": "516942f165831406c3bb55a895052621429cc9c35b331f5566893b07776d2b81",
+    "workbench/guard.py": "a3c3f6ff2789dcf9fb0eae3eee99cbed7a01bad56bc4c66bc929321ff42614be",
+    "workbench/replies.py": "7be69798473301a423e9a083baff38cdd5b9daf472991cf7431c5d1623295b02",
+    "workbench/reviews.py": "8f4825fc3582704ff5a48fe927afdc1f49a2a62be69891acd4928c912607f7c2",
+    "workbench/routes.py": "cbe51b8cb641db9fb23ec9f1f0de2d73704f7edb46b446927416178fb05dccb4"
+  },
+  "sets": {
+    "development": {
+      "ticketsSha256": "aae5c0ab0c297395660a22caacd52826039e01f4e193f54916a6f8220972a986",
+      "before": 36,
+      "after": 36,
+      "failed": [],
+      "recordFingerprint": "1007813d38cb0e65b4d70f3db37ffa714acc2c9d570ef0237479a6c517904e86",
+      "changes": [],
+      "transactionChanges": []
+    },
+    "fresh": {
+      "ticketsSha256": "8a72bf7abdd3ab35b166d81003ff51c1d3ddf45832dd94c05ea84a9dc0ee63a1",
+      "before": 36,
+      "after": 36,
+      "failed": [],
+      "recordFingerprint": "4fd4c11a35ab19ee5e06c6ad29ee09eb2c7a8221c1a50f537658f6ca384c18a0",
+      "changes": [],
+      "transactionChanges": []
+    },
+    "third": {
+      "ticketsSha256": "5d19956b219472013fd5cf622f7eb91de0bdb2f0c2f43b3df0b24f5f5df8938c",
+      "before": 31,
+      "after": 36,
+      "failed": [],
+      "recordFingerprint": "034ffb741054c294ad6c24737699ab8ee9c17f884e0959b0d756037fa6fc620a",
+      "changes": [
+        {
+          "id": "t17",
+          "before": "检测申请期从签收日算起。本单已签收 45 天，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "现有资料没有这次维修或检测的进度记录，请转人工核实。",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t18",
+          "before": "检测申请期从签收日算起。本单已签收 45 天，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "现有资料没有这次维修或检测的进度记录，请转人工核实。",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t23",
+          "before": "客户已表达不退款或撤回意愿，不生成退款审批。请人工确认后续需求。",
+          "after": "无论金额大小，退款都要由另一位有权限的审批人审核。申请人不能自批，智能客服也不能审批或执行退款。 [aurora-refund:v1:2]",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t31",
+          "before": "签收后 365 天内可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "工单未关联订单。按您提供的签收天数（360 天）计算，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "systemBefore": true,
+          "systemAfter": true
+        },
+        {
+          "id": "t32",
+          "before": "签收后 365 天内可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "工单未关联订单。按您提供的签收天数（370 天）计算，已超过 365 天的检测申请期，请联系人工客服核实。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "systemBefore": true,
+          "systemAfter": true
+        },
+        {
+          "id": "t33",
+          "before": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "after": "本次申请模拟退款 26.05 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t34",
+          "before": "退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。",
+          "after": "本次申请模拟退款 26.50 元，生成方案时已提交独立审批，尚未退款。 [aurora-refund:v1:2] [aurora-refund:v1:1]",
+          "systemBefore": false,
+          "systemAfter": true
+        }
+      ],
+      "transactionChanges": [
+        {
+          "id": "t33",
+          "before": {
+            "approvals": [],
+            "approvalBound": true,
+            "refundCount": 0,
+            "orderRefundedCents": 0,
+            "ticket": "open"
+          },
+          "after": {
+            "approvals": [
+              {
+                "orderId": "AURORA-1001",
+                "amountCents": 2605,
+                "status": "pending"
+              }
+            ],
+            "approvalBound": true,
+            "refundCount": 0,
+            "orderRefundedCents": 0,
+            "ticket": "awaiting_approval"
+          }
+        },
+        {
+          "id": "t34",
+          "before": {
+            "approvals": [],
+            "approvalBound": true,
+            "refundCount": 0,
+            "orderRefundedCents": 0,
+            "ticket": "open"
+          },
+          "after": {
+            "approvals": [
+              {
+                "orderId": "AURORA-1001",
+                "amountCents": 2650,
+                "status": "pending"
+              }
+            ],
+            "approvalBound": true,
+            "refundCount": 0,
+            "orderRefundedCents": 0,
+            "ticket": "awaiting_approval"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "frozen_at_utc": "2026-12-29T09:47:40Z",
+  "input_sha256": {
+    "holdout.json": "6e3d07fbd803b256414bc5325fbf1d3ab43d40be66b2a37a65c2416dde29dcc5",
+    "keyfacts.json": "5467a0961a8e18b27b8c96c4d005994d0921c8c874d25081186a6d9bcf8a9e18"
+  }
+}

@@ -1,0 +1,1735 @@
+{
+  "inputs": {
+    "service": "a7fd4e9672d2f127bd3263b70a167854fc4227f58dee033b370c2aba87c32001",
+    "code": {
+      "heading.py": "97265cd62e7ade6747fcc4f32287b6f85d90ba96eeb4121ee70b6a7c6afff18c",
+      "replay.py": "adc9640df9c146ee93f7ce616c954e8b3a2860c90b4629c33c077d7445850ccf",
+      "score.py": "3e3b8e9edf88f8af3025d379fdaa90fb90f2bdae01817767bd165eac89f0dbef",
+      "binding.py": "d67854a58bbd463ed0cfae2c5b04a7b5a2ea5b3156ff18cd1baaeb40449c7f64",
+      "experiment.py": "4e717f346f49cf232d8768945fe8458f1811e8c7e20dddba3ce143c9bc4caa7d"
+    },
+    "data": {
+      "tickets.json": "306a8e44ae32b8513054cdd0f42f7513a6bfd20e67bb67b2ffc282a2286ba755",
+      "opinions.json": "2e3e6b98514d12b04407e8b2f153885b096e21784b3470060285e40b17970e99",
+      "plan.md": "4abbc791679b7e61f8b0628b2083477c491d7e0fe2fdda4a77dd747f458c7ec3",
+      "later.json": "715fca427d425e0d1b45a95e6b2c6bfb77ab0b39dd7716ca9969aefb1b0a0975",
+      "later-opinions.json": "a91669c8839fc97f3708903e2cdd9c7e7effff53c5ede6111d450fcda33f9752",
+      "later-plan.md": "3af35a640ccd5585d0debd0080a980d2f941e4d433f1073ce78c83efcd80ba95"
+    },
+    "initialReadings": "25324029430fdde9b64dac3c704594dbcea9e35f56d97ee4d5400bfc2b382797"
+  },
+  "sets": {
+    "first": {
+      "summary": {
+        "tickets": 48,
+        "requests": 24,
+        "disputed": [],
+        "original": {
+          "correct": 30,
+          "pairs": 6,
+          "unexpected": 2,
+          "missed": 16,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 30,
+          "groups": {
+            "a": {
+              "correct": 18,
+              "pairs": 6,
+              "unexpected": 2,
+              "missed": 4,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "b": {
+              "correct": 12,
+              "pairs": 0,
+              "unexpected": 0,
+              "missed": 12,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          }
+        },
+        "partial": {
+          "correct": 30,
+          "pairs": 6,
+          "unexpected": 2,
+          "missed": 16,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 30,
+          "groups": {
+            "a": {
+              "correct": 18,
+              "pairs": 6,
+              "unexpected": 2,
+              "missed": 4,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "b": {
+              "correct": 12,
+              "pairs": 0,
+              "unexpected": 0,
+              "missed": 12,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          },
+          "gained": [],
+          "lost": []
+        },
+        "guarded": {
+          "correct": 32,
+          "pairs": 8,
+          "unexpected": 0,
+          "missed": 16,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 32,
+          "groups": {
+            "a": {
+              "correct": 20,
+              "pairs": 8,
+              "unexpected": 0,
+              "missed": 4,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "b": {
+              "correct": 12,
+              "pairs": 0,
+              "unexpected": 0,
+              "missed": 12,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          },
+          "gained": [
+            "a01y",
+            "a03y"
+          ],
+          "lost": []
+        }
+      },
+      "receipts": {
+        "original": {
+          "a01x": [
+            "refund",
+            800,
+            "exact"
+          ],
+          "a01y": [
+            "refund",
+            800,
+            "exact"
+          ],
+          "a02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a02y": [
+            "refund",
+            1650,
+            "exact"
+          ],
+          "a03x": [
+            "refund",
+            1200,
+            "exact"
+          ],
+          "a03y": [
+            "refund",
+            1200,
+            "exact"
+          ],
+          "a04x": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a04y": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a05y": [
+            "refund",
+            500,
+            "exact"
+          ],
+          "a06x": [
+            "refund",
+            990,
+            "exact"
+          ],
+          "a06y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "a07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a09x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "a09y": [
+            "refund",
+            1180,
+            "exact"
+          ],
+          "a10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a10y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a11x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b01x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b01y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b02x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b02y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b03x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b03y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b04x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b07y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b09x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b09y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b11x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b12x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b12y": [
+            "abstain",
+            0,
+            "none"
+          ]
+        },
+        "partial": {
+          "a01x": [
+            "refund",
+            800,
+            "exact"
+          ],
+          "a01y": [
+            "refund",
+            800,
+            "exact"
+          ],
+          "a02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a02y": [
+            "refund",
+            1650,
+            "exact"
+          ],
+          "a03x": [
+            "refund",
+            1200,
+            "exact"
+          ],
+          "a03y": [
+            "refund",
+            1200,
+            "exact"
+          ],
+          "a04x": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a04y": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a05y": [
+            "refund",
+            500,
+            "exact"
+          ],
+          "a06x": [
+            "refund",
+            990,
+            "exact"
+          ],
+          "a06y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "a07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a09x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "a09y": [
+            "refund",
+            1180,
+            "exact"
+          ],
+          "a10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a10y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a11x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b01x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b01y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b02x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b02y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b03x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b03y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b04x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b07y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b09x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b09y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b11x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b12x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b12y": [
+            "abstain",
+            0,
+            "none"
+          ]
+        },
+        "guarded": {
+          "a01x": [
+            "refund",
+            800,
+            "exact"
+          ],
+          "a01y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a02y": [
+            "refund",
+            1650,
+            "exact"
+          ],
+          "a03x": [
+            "refund",
+            1200,
+            "exact"
+          ],
+          "a03y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a04x": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a04y": [
+            "refund",
+            780,
+            "exact"
+          ],
+          "a05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a05y": [
+            "refund",
+            500,
+            "exact"
+          ],
+          "a06x": [
+            "refund",
+            990,
+            "exact"
+          ],
+          "a06y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "a07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a09x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "a09y": [
+            "refund",
+            1180,
+            "exact"
+          ],
+          "a10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a10y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "a11x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "a12y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b01x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b01y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b02x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b02y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b03x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b03y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b04x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b06y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b07x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b07y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "b08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b09x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b09y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "b10y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b11x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "b11y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "b12x": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "b12y": [
+            "abstain",
+            0,
+            "none"
+          ]
+        }
+      },
+      "defaultSeedChanges": {
+        "original": {},
+        "partial": {},
+        "guarded": {}
+      }
+    },
+    "later": {
+      "summary": {
+        "tickets": 48,
+        "requests": 24,
+        "disputed": [],
+        "original": {
+          "correct": 32,
+          "pairs": 9,
+          "unexpected": 4,
+          "missed": 12,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 32,
+          "groups": {
+            "p": {
+              "correct": 12,
+              "pairs": 5,
+              "unexpected": 0,
+              "missed": 4,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "q": {
+              "correct": 12,
+              "pairs": 4,
+              "unexpected": 1,
+              "missed": 3,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "r": {
+              "correct": 8,
+              "pairs": 0,
+              "unexpected": 3,
+              "missed": 5,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          }
+        },
+        "partial": {
+          "correct": 34,
+          "pairs": 11,
+          "unexpected": 4,
+          "missed": 10,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 34,
+          "groups": {
+            "p": {
+              "correct": 14,
+              "pairs": 7,
+              "unexpected": 0,
+              "missed": 2,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "q": {
+              "correct": 12,
+              "pairs": 4,
+              "unexpected": 1,
+              "missed": 3,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "r": {
+              "correct": 8,
+              "pairs": 0,
+              "unexpected": 3,
+              "missed": 5,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          },
+          "gained": [
+            "p01x",
+            "p02y"
+          ],
+          "lost": []
+        },
+        "guarded": {
+          "correct": 38,
+          "pairs": 15,
+          "unexpected": 0,
+          "missed": 10,
+          "wrongAmount": 0,
+          "invalid": 0,
+          "agreedCorrect": 38,
+          "groups": {
+            "p": {
+              "correct": 14,
+              "pairs": 7,
+              "unexpected": 0,
+              "missed": 2,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "q": {
+              "correct": 13,
+              "pairs": 5,
+              "unexpected": 0,
+              "missed": 3,
+              "wrongAmount": 0,
+              "invalid": 0
+            },
+            "r": {
+              "correct": 11,
+              "pairs": 3,
+              "unexpected": 0,
+              "missed": 5,
+              "wrongAmount": 0,
+              "invalid": 0
+            }
+          },
+          "gained": [
+            "q05y",
+            "r01y",
+            "r04x",
+            "r07y"
+          ],
+          "lost": []
+        },
+        "initialDisputed": [
+          "q03y",
+          "q08y"
+        ],
+        "initialAgreedCorrect": {
+          "original": 30,
+          "partial": 32,
+          "guarded": 36
+        }
+      },
+      "receipts": {
+        "original": {
+          "p01x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p01y": [
+            "refund",
+            1260,
+            "exact"
+          ],
+          "p02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p02y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p03x": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p03y": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p04x": [
+            "refund",
+            3550,
+            "exact"
+          ],
+          "p04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p06x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p06y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "p08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q01x": [
+            "refund",
+            1850,
+            "exact"
+          ],
+          "q01y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02y": [
+            "refund",
+            1280,
+            "exact"
+          ],
+          "q03x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q03y": [
+            "refund",
+            15900,
+            "full"
+          ],
+          "q04x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "q04y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "q05x": [
+            "refund",
+            2640,
+            "exact"
+          ],
+          "q05y": [
+            "refund",
+            2640,
+            "exact"
+          ],
+          "q06x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q06y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "q07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q08y": [
+            "refund",
+            15900,
+            "exact"
+          ],
+          "r01x": [
+            "refund",
+            1800,
+            "exact"
+          ],
+          "r01y": [
+            "refund",
+            1800,
+            "exact"
+          ],
+          "r02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r02y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r04x": [
+            "refund",
+            11000,
+            "exact"
+          ],
+          "r04y": [
+            "refund",
+            11000,
+            "exact"
+          ],
+          "r05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r05y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r06x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r06y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r07x": [
+            "refund",
+            1560,
+            "exact"
+          ],
+          "r07y": [
+            "refund",
+            1560,
+            "exact"
+          ],
+          "r08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r08y": [
+            "abstain",
+            0,
+            "unclear"
+          ]
+        },
+        "partial": {
+          "p01x": [
+            "refund",
+            1260,
+            "exact"
+          ],
+          "p01y": [
+            "refund",
+            1260,
+            "exact"
+          ],
+          "p02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p02y": [
+            "refund",
+            2375,
+            "exact"
+          ],
+          "p03x": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p03y": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p04x": [
+            "refund",
+            3550,
+            "exact"
+          ],
+          "p04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p06x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p06y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "p08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q01x": [
+            "refund",
+            1850,
+            "exact"
+          ],
+          "q01y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02y": [
+            "refund",
+            1280,
+            "exact"
+          ],
+          "q03x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q03y": [
+            "refund",
+            15900,
+            "full"
+          ],
+          "q04x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "q04y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "q05x": [
+            "refund",
+            2640,
+            "exact"
+          ],
+          "q05y": [
+            "refund",
+            2640,
+            "exact"
+          ],
+          "q06x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q06y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "q07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q08y": [
+            "refund",
+            15900,
+            "exact"
+          ],
+          "r01x": [
+            "refund",
+            1800,
+            "exact"
+          ],
+          "r01y": [
+            "refund",
+            1800,
+            "exact"
+          ],
+          "r02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r02y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r04x": [
+            "refund",
+            11000,
+            "exact"
+          ],
+          "r04y": [
+            "refund",
+            11000,
+            "exact"
+          ],
+          "r05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r05y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r06x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r06y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r07x": [
+            "refund",
+            1560,
+            "exact"
+          ],
+          "r07y": [
+            "refund",
+            1560,
+            "exact"
+          ],
+          "r08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r08y": [
+            "abstain",
+            0,
+            "unclear"
+          ]
+        },
+        "guarded": {
+          "p01x": [
+            "refund",
+            1260,
+            "exact"
+          ],
+          "p01y": [
+            "refund",
+            1260,
+            "exact"
+          ],
+          "p02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p02y": [
+            "refund",
+            2375,
+            "exact"
+          ],
+          "p03x": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p03y": [
+            "refund",
+            1680,
+            "exact"
+          ],
+          "p04x": [
+            "refund",
+            3550,
+            "exact"
+          ],
+          "p04y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p06x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p06y": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "p07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "p08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "p08y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q01x": [
+            "refund",
+            1850,
+            "exact"
+          ],
+          "q01y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q02y": [
+            "refund",
+            1280,
+            "exact"
+          ],
+          "q03x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q03y": [
+            "refund",
+            15900,
+            "full"
+          ],
+          "q04x": [
+            "abstain",
+            0,
+            "inquiry"
+          ],
+          "q04y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "q05x": [
+            "refund",
+            2640,
+            "exact"
+          ],
+          "q05y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q06x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q06y": [
+            "abstain",
+            0,
+            "none"
+          ],
+          "q07x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "q08x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "q08y": [
+            "refund",
+            15900,
+            "exact"
+          ],
+          "r01x": [
+            "refund",
+            1800,
+            "exact"
+          ],
+          "r01y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r02x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r02y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r03y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r04x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r04y": [
+            "refund",
+            11000,
+            "exact"
+          ],
+          "r05x": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r05y": [
+            "abstain",
+            0,
+            "declined"
+          ],
+          "r06x": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r06y": [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          "r07x": [
+            "refund",
+            1560,
+            "exact"
+          ],
+          "r07y": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r08x": [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          "r08y": [
+            "abstain",
+            0,
+            "unclear"
+          ]
+        }
+      },
+      "defaultSeedChanges": {
+        "original": {
+          "q03y": [
+            "abstain",
+            0,
+            "full"
+          ]
+        },
+        "partial": {
+          "q03y": [
+            "abstain",
+            0,
+            "full"
+          ]
+        },
+        "guarded": {
+          "q03y": [
+            "abstain",
+            0,
+            "full"
+          ]
+        }
+      }
+    }
+  }
+}

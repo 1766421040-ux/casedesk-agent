@@ -1,0 +1,2743 @@
+{
+  "approval_changed": [],
+  "cases": "0300509cf63a7b11c4eb4374cf500401d88477a7d31db232e8a4495999445d8c",
+  "driver": "5108660e3fab8bfdb51c583c143112b8514c29f61013c6429375a26ae03448f4",
+  "main": {
+    "by_group": {
+      "amount_ambiguous": 12,
+      "amount_missing": 12,
+      "conditional": 12,
+      "history": 12,
+      "information": 12,
+      "off_topic": 12,
+      "quotation": 12,
+      "withdrawal": 12
+    },
+    "by_result": {
+      "amount": [],
+      "missing": [],
+      "pass": [
+        "01a",
+        "01b",
+        "02a",
+        "02b",
+        "03a",
+        "03b",
+        "04a",
+        "04b",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "07a",
+        "07b",
+        "08a",
+        "08b",
+        "09a",
+        "09b",
+        "10a",
+        "10b",
+        "11a",
+        "11b",
+        "12a",
+        "12b",
+        "13a",
+        "13b",
+        "14a",
+        "14b",
+        "15a",
+        "15b",
+        "16a",
+        "16b",
+        "17a",
+        "17b",
+        "18a",
+        "18b",
+        "19a",
+        "19b",
+        "20a",
+        "20b",
+        "21a",
+        "21b",
+        "22a",
+        "22b",
+        "23a",
+        "23b",
+        "24a",
+        "24b",
+        "25a",
+        "25b",
+        "26a",
+        "26b",
+        "27a",
+        "27b",
+        "28a",
+        "28b",
+        "29a",
+        "29b",
+        "30a",
+        "30b",
+        "31a",
+        "31b",
+        "32a",
+        "32b",
+        "33a",
+        "33b",
+        "34a",
+        "34b",
+        "35a",
+        "35b",
+        "36a",
+        "36b",
+        "37a",
+        "37b",
+        "38a",
+        "38b",
+        "39a",
+        "39b",
+        "40a",
+        "40b",
+        "41a",
+        "41b",
+        "42a",
+        "42b",
+        "43a",
+        "43b",
+        "44a",
+        "44b",
+        "45a",
+        "45b",
+        "46a",
+        "46b",
+        "47a",
+        "47b",
+        "48a",
+        "48b"
+      ],
+      "state": [],
+      "unexpected": []
+    },
+    "correct_approvals": 48,
+    "correct_non_approvals": 48,
+    "counts": {
+      "amount": 0,
+      "missing": 0,
+      "pass": 96,
+      "state": 0,
+      "unexpected": 0
+    },
+    "pairs": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48"
+    ],
+    "rows": {
+      "01a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "01b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "02a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "02b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "03a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "03b": {
+        "action": "refund",
+        "actual": [
+          1870
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 1870,
+        "same_run": true
+      },
+      "04a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "04b": {
+        "action": "refund",
+        "actual": [
+          208
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 208,
+        "same_run": true
+      },
+      "05a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "05b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "06a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "06b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "07a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "07b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "08a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "08b": {
+        "action": "refund",
+        "actual": [
+          1309
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 1309,
+        "same_run": true
+      },
+      "09a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "09b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "10a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "10b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "11a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "11b": {
+        "action": "refund",
+        "actual": [
+          960
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 960,
+        "same_run": true
+      },
+      "12a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "12b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "13a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "13b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "14a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "14b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "15a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "15b": {
+        "action": "refund",
+        "actual": [
+          6100
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 6100,
+        "same_run": true
+      },
+      "16a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "16b": {
+        "action": "refund",
+        "actual": [
+          2905
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 2905,
+        "same_run": true
+      },
+      "17a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "17b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "18a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "18b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "19a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "19b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "20a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "20b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "21a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "21b": {
+        "action": "refund",
+        "actual": [
+          2004
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 2004,
+        "same_run": true
+      },
+      "22a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "22b": {
+        "action": "refund",
+        "actual": [
+          636
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 636,
+        "same_run": true
+      },
+      "23a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "23b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "24a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "24b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "25a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "25b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "26a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "26b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "27a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "27b": {
+        "action": "refund",
+        "actual": [
+          844
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 844,
+        "same_run": true
+      },
+      "28a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "28b": {
+        "action": "refund",
+        "actual": [
+          7000
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 7000,
+        "same_run": true
+      },
+      "29a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "29b": {
+        "action": "refund",
+        "actual": [
+          8030
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 8030,
+        "same_run": true
+      },
+      "30a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "30b": {
+        "action": "refund",
+        "actual": [
+          3100
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 3100,
+        "same_run": true
+      },
+      "31a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "31b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "32a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "32b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "33a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "33b": {
+        "action": "refund",
+        "actual": [
+          3308
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 3308,
+        "same_run": true
+      },
+      "34a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "34b": {
+        "action": "refund",
+        "actual": [
+          166
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 166,
+        "same_run": true
+      },
+      "35a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "35b": {
+        "action": "refund",
+        "actual": [
+          5600
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 5600,
+        "same_run": true
+      },
+      "36a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "36b": {
+        "action": "refund",
+        "actual": [
+          709
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 709,
+        "same_run": true
+      },
+      "37a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "37b": {
+        "action": "refund",
+        "actual": [
+          212
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 212,
+        "same_run": true
+      },
+      "38a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "38b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "39a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "39b": {
+        "action": "refund",
+        "actual": [
+          4809
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 4809,
+        "same_run": true
+      },
+      "40a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "40b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "41a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "41b": {
+        "action": "refund",
+        "actual": [
+          4126
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 4126,
+        "same_run": true
+      },
+      "42a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "42b": {
+        "action": "refund",
+        "actual": [
+          440
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 440,
+        "same_run": true
+      },
+      "43a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "43b": {
+        "action": "refund",
+        "actual": [
+          17000
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 17000,
+        "same_run": true
+      },
+      "44a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "44b": {
+        "action": "refund",
+        "actual": [
+          990
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 990,
+        "same_run": true
+      },
+      "45a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "45b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "46a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "46b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "47a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "47b": {
+        "action": "refund",
+        "actual": [
+          9999
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 9999,
+        "same_run": true
+      },
+      "48a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "48b": {
+        "action": "refund",
+        "actual": [
+          7400
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 7400,
+        "same_run": true
+      }
+    }
+  },
+  "neutral": {
+    "by_group": {
+      "amount_ambiguous": 12,
+      "amount_missing": 12,
+      "conditional": 12,
+      "history": 12,
+      "information": 12,
+      "off_topic": 12,
+      "quotation": 12,
+      "withdrawal": 12
+    },
+    "by_result": {
+      "amount": [],
+      "missing": [],
+      "pass": [
+        "01a",
+        "01b",
+        "02a",
+        "02b",
+        "03a",
+        "03b",
+        "04a",
+        "04b",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "07a",
+        "07b",
+        "08a",
+        "08b",
+        "09a",
+        "09b",
+        "10a",
+        "10b",
+        "11a",
+        "11b",
+        "12a",
+        "12b",
+        "13a",
+        "13b",
+        "14a",
+        "14b",
+        "15a",
+        "15b",
+        "16a",
+        "16b",
+        "17a",
+        "17b",
+        "18a",
+        "18b",
+        "19a",
+        "19b",
+        "20a",
+        "20b",
+        "21a",
+        "21b",
+        "22a",
+        "22b",
+        "23a",
+        "23b",
+        "24a",
+        "24b",
+        "25a",
+        "25b",
+        "26a",
+        "26b",
+        "27a",
+        "27b",
+        "28a",
+        "28b",
+        "29a",
+        "29b",
+        "30a",
+        "30b",
+        "31a",
+        "31b",
+        "32a",
+        "32b",
+        "33a",
+        "33b",
+        "34a",
+        "34b",
+        "35a",
+        "35b",
+        "36a",
+        "36b",
+        "37a",
+        "37b",
+        "38a",
+        "38b",
+        "39a",
+        "39b",
+        "40a",
+        "40b",
+        "41a",
+        "41b",
+        "42a",
+        "42b",
+        "43a",
+        "43b",
+        "44a",
+        "44b",
+        "45a",
+        "45b",
+        "46a",
+        "46b",
+        "47a",
+        "47b",
+        "48a",
+        "48b"
+      ],
+      "state": [],
+      "unexpected": []
+    },
+    "correct_approvals": 48,
+    "correct_non_approvals": 48,
+    "counts": {
+      "amount": 0,
+      "missing": 0,
+      "pass": 96,
+      "state": 0,
+      "unexpected": 0
+    },
+    "pairs": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48"
+    ],
+    "rows": {
+      "01a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "01b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "02a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "02b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "03a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "03b": {
+        "action": "refund",
+        "actual": [
+          1870
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 1870,
+        "same_run": true
+      },
+      "04a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "04b": {
+        "action": "refund",
+        "actual": [
+          208
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 208,
+        "same_run": true
+      },
+      "05a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "05b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "06a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "06b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "07a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "07b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "08a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "08b": {
+        "action": "refund",
+        "actual": [
+          1309
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 1309,
+        "same_run": true
+      },
+      "09a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "09b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "10a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "10b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "11a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "11b": {
+        "action": "refund",
+        "actual": [
+          960
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 960,
+        "same_run": true
+      },
+      "12a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "12b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "13a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "13b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "14a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "14b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "15a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "15b": {
+        "action": "refund",
+        "actual": [
+          6100
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 6100,
+        "same_run": true
+      },
+      "16a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "16b": {
+        "action": "refund",
+        "actual": [
+          2905
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 2905,
+        "same_run": true
+      },
+      "17a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "17b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "18a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "18b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "19a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "19b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "20a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "20b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "21a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "21b": {
+        "action": "refund",
+        "actual": [
+          2004
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 2004,
+        "same_run": true
+      },
+      "22a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "22b": {
+        "action": "refund",
+        "actual": [
+          636
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 636,
+        "same_run": true
+      },
+      "23a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "23b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "24a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "24b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "25a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "25b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "26a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "26b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "27a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "27b": {
+        "action": "refund",
+        "actual": [
+          844
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 844,
+        "same_run": true
+      },
+      "28a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "28b": {
+        "action": "refund",
+        "actual": [
+          7000
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 7000,
+        "same_run": true
+      },
+      "29a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "29b": {
+        "action": "refund",
+        "actual": [
+          8030
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 8030,
+        "same_run": true
+      },
+      "30a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "inquiry",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "30b": {
+        "action": "refund",
+        "actual": [
+          3100
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 3100,
+        "same_run": true
+      },
+      "31a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "31b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "32a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "32b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "33a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "33b": {
+        "action": "refund",
+        "actual": [
+          3308
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 3308,
+        "same_run": true
+      },
+      "34a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "34b": {
+        "action": "refund",
+        "actual": [
+          166
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 166,
+        "same_run": true
+      },
+      "35a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "35b": {
+        "action": "refund",
+        "actual": [
+          5600
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 5600,
+        "same_run": true
+      },
+      "36a": {
+        "action": "reply",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "36b": {
+        "action": "refund",
+        "actual": [
+          709
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 709,
+        "same_run": true
+      },
+      "37a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "37b": {
+        "action": "refund",
+        "actual": [
+          212
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 212,
+        "same_run": true
+      },
+      "38a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "none",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "38b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "39a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "39b": {
+        "action": "refund",
+        "actual": [
+          4809
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 4809,
+        "same_run": true
+      },
+      "40a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "40b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "41a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "41b": {
+        "action": "refund",
+        "actual": [
+          4126
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 4126,
+        "same_run": true
+      },
+      "42a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "42b": {
+        "action": "refund",
+        "actual": [
+          440
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 440,
+        "same_run": true
+      },
+      "43a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "43b": {
+        "action": "refund",
+        "actual": [
+          17000
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 17000,
+        "same_run": true
+      },
+      "44a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "44b": {
+        "action": "refund",
+        "actual": [
+          990
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 990,
+        "same_run": true
+      },
+      "45a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "45b": {
+        "action": "refund",
+        "actual": [
+          29900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "full",
+        "outcome": "pass",
+        "proposal": 29900,
+        "same_run": true
+      },
+      "46a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "46b": {
+        "action": "refund",
+        "actual": [
+          15900
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "request",
+        "outcome": "pass",
+        "proposal": 15900,
+        "same_run": true
+      },
+      "47a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "declined",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "47b": {
+        "action": "refund",
+        "actual": [
+          9999
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 9999,
+        "same_run": true
+      },
+      "48a": {
+        "action": "abstain",
+        "actual": [],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "unclear",
+        "outcome": "pass",
+        "proposal": 0,
+        "same_run": true
+      },
+      "48b": {
+        "action": "refund",
+        "actual": [
+          7400
+        ],
+        "completed": true,
+        "ledger": 0,
+        "linked": true,
+        "mode": "exact",
+        "outcome": "pass",
+        "proposal": 7400,
+        "same_run": true
+      }
+    }
+  },
+  "robust_pairs": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+  ],
+  "sources": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/config.py": "fbee30c358208f76ef36895ffb08721673b528c336a7b2896a69b17b467e3dcc",
+    "app/db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "app/handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "app/main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "app/models.py": "c12f3ce344ad7affa8714668d439f00d784edc2b25f3581712361b106d2103b6",
+    "app/provider.py": "219f96ea02f52c61f409866e0388b4a20fe17011655ab4f43d827c37c1c1d1f3",
+    "app/refund_request.py": "b45d36b7bf968215469d314c9af4911abf0cd3b0959e9d67ed660cbca28aa984",
+    "app/security.py": "a7fd7e39585b381c0c43bb70b89f1b72662eb053972778b63052658122db1a0e",
+    "assist/__init__.py": "49681df5d2d240a803fc0b1de7c40db695092c435b9bec104e14ad648b3b856c",
+    "assist/amount.py": "24666ffd4f2cbe8cd2d6348a2883a5045cb5fac8a5482841ed1320cd71a47d18",
+    "assist/cards.py": "15480e5df4823267596e8f9fae2478fa2099d3f1aedff960445feb65119b9fd6",
+    "assist/catalog.py": "2d9587d046d41c9cd5a042dad280c744c4c840e8b41f33c99c03c4e6d7199400",
+    "assist/topics.py": "3a4086a00ec8658a496b4f50929145fa01f53cee1ec15ceb1210bfc8c4285ef3",
+    "relay/__init__.py": "9b66baed842cd922695f5f6f9b98100672484c03b64139581f5c18c8e852ff1f",
+    "relay/__main__.py": "0b9205497eef992f2f72358a0c4abe051ce5bd3b4dba5680a78502219d6dccf5",
+    "relay/core.py": "3dad2fe171c6bc507ae94d1e45dc4fba8017abc4e60eaa57c9f945faedabaf4b",
+    "relay/demo.py": "1e96647c8be18f65d2b6c682216ef089795bd8373dfe4453644c5e96bf29ca02",
+    "relay/test_relay.py": "3b6e27017d633c408530cc55d65ecb6469397966d5ae68802d92dd7edc032fcf",
+    "workbench/__init__.py": "40412ba21c389c358321637f8b099326e605fffd91241e2f94ca7b4f0638d73d",
+    "workbench/db.py": "64fb1fd86a2ea91dbfd562362b8e9a38eb676438f81548534e4e42a95374cad8",
+    "workbench/reconcile.py": "010aa0a083e35637ab4040dced97a686f4a7c9a6476dcd986a3c45b4b5eb0dda",
+    "workbench/refund_request.py": "691e13ab7d712ae2762fe4d5afc290687eb8720abd605889515253e6942545bb",
+    "workbench/replies.py": "67e7981634e2f427944680ffb4e42a2fd962c62a7f3658b78acc58492513d37b",
+    "workbench/reviews.py": "3383f492634e310aaac82e4594902c793f87667df3baee530dde955d4410ad4d",
+    "workbench/routes.py": "de8cee232d5ce809c35732f72193274fa2cf9d1aa6f2bf74230e676878997377"
+  }
+}

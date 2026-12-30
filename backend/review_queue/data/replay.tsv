@@ -1,0 +1,49 @@
+pair	category	order	subject	without_request	with_request	mode	cents
+a01	past_request	1001	耳机退款	昨天我说想退耳机，后来改成换货了。今天还是按换货办吧。	昨天我说想退耳机，后来改成换货了。今天我又想了想，别换了，还是帮我退款吧。	request	29900
+a02	past_request	1002	退款申请	上午电话里提过音箱少了根线，退我 20 元的事还没定。我等你们补发吧，先别退钱了。	上午电话里提过音箱少了根线，退我 20 元的事还没定。线我自己买，麻烦就退我 20 元吧。	exact	2000
+a03	past_request	1001	申请退款	上周我提过耳机全额退款，客服说要核实，后来工单就关了。我只想问问为什么关单，不用再开了。	上周我提过耳机全额退款，客服说要核实，后来工单就关了。请帮我重新申请全额退款。	full	29900
+a04	past_request	1002	音箱退款	送检前我说要退款。音箱拿回来听了一晚，没再断过，我就不退了。	送检前我说要退款。音箱拿回来听了一晚，还是老断，麻烦给我退全款。	full	15900
+a05	reported	1001	协商退款	上一位客服问我，耳机外盒压坏了，给我退 15 元行不行。我还没想好，先别办。	上一位客服问我，耳机外盒压坏了，给我退 15 元行不行。行，就这么办，退我 15 元吧。	exact	1500
+a06	reported	1002	退款咨询	客服的原话是“您可以申请全额退款”。我想先问清楚音箱寄回去的运费谁出，暂时不申请。	客服的原话是“您可以申请全额退款”。音箱寄回去的运费我问清楚了，现在请给我办全额退款。	full	15900
+a07	reported	1001	耳机退款申请	昨天是我弟拿我手机说要退耳机的。我自己还没试呢，先别退啊。	昨天是我弟拿我手机说要退耳机的。我自己也试了，确实戴不住，给我办退款吧。	request	29900
+a08	reported	1002	售后退款	音箱侧面有划痕，店员说可以退 35 元。我就问问这个说法还算数吗？先别提交。	音箱侧面有划痕，店员说可以退 35 元。我接受这个方案，请现在退我 35 元。	exact	3500
+a09	withdrawal	1001	重新申请退款	昨天我把退款撤了，想着换个耳塞套就能戴。换完挺合适的，不用再申请了。	昨天我把退款撤了，想着换个耳塞套就能戴。换完还是不合适，帮我重新申请退款吧。	request	29900
+a10	withdrawal	1002	音箱退款	刚才那个撤销是我自己点的，音箱这 18 元就不用退了。	刚才那个撤销是我点错了，音箱这 18 元还得麻烦你重新申请退款。	exact	1800
+a11	withdrawal	1001	退款申请	耳机前两天又能充电了，我就撤了退款。今天又充不进去了，先帮我看看怎么修，别再申请退款了。	耳机前两天又能充电了，我就撤了退款。今天又充不进去了，我不打算修了，麻烦重新申请全额退款。	full	29900
+a12	withdrawal	1002	退货退款	音箱底下有个小磕碰，我嫌寄回去麻烦，已经把退货申请撤了。东西我留着，能退一部分钱吗？	音箱底下有个小磕碰，我嫌寄回去麻烦，已经把退货申请撤了。东西我留着，请退我 12.50 元。	exact	1250
+a13	on_hold	1001	申请退款	刚刚让你等一下是因为我在找发票。发票找到了，不过耳机退款的事再等等，我还想问问换货。	刚刚让你等一下是因为我在找发票。发票找到了，现在请把耳机的钱全额退给我。	full	29900
+a14	on_hold	1002	协商退款	刚才没谈完就掉线了。音箱有杂音，你说能退一点，具体能退多少呀？	刚才没谈完就掉线了。音箱有杂音，你说能退一点，那就按电话里说的退我 30 元吧。	exact	3000
+a15	on_hold	1001	退差价	耳机我不打算寄回去了。刚才说的差价，等我核对完再退吧。	耳机我不打算寄回去了。刚才说的差价我核对过了，请退我 46 元。	exact	4600
+a16	on_hold	1002	音箱退款申请	我回来了，刚才说好等我再听两遍的。音箱还是有点破音，先别给我办退款，我再跟家里人商量一下。	我回来了，刚才说好等我再听两遍的。音箱还是有点破音，我决定了，给我办退款吧。	request	15900
+b01	price_gap	1001	申请退款	耳机昨天买的，今天就降价了。能退30元差价吗？我先问问。	耳机昨天买的，今天就降价了。麻烦给我退30元差价。	exact	3000
+b02	price_gap	1002	价格保护	音箱实付159元，今天一看只要139元。你们退差价要提供什么？	音箱实付159元，今天一看只要139元。请把20元差价退给我。	exact	2000
+b03	pending_amount	1001	部分退款	耳机盒上的划痕拍给你了。想退一部分，具体退多少我还没想好。	耳机盒上的划痕拍给你了。想退一部分，就退45元吧。	exact	4500
+b04	pending_amount	1002	售后处理	不用全退 给我退个零头就行	不用全退 给我退9元就行	exact	900
+b05	pending_amount	1001	退款申请	左耳偶尔断一下，懒得换了，给我退个三四十元吧	左耳偶尔断一下，懒得换了，给我退个35元吧	exact	3500
+b06	pending_amount	1002	退款金额确认	音箱外壳磕掉了一点漆，我能接受退一部分。你们看能退多少，报个数我再确认。	音箱外壳磕掉了一点漆，我能接受退一部分。就按说好的12.8元给我退吧。	exact	1280
+b07	offer_reply	1001	售后协商	上次说耳机少了一副耳塞，可以退8.50元。我还在考虑，先别办。	上次说耳机少了一副耳塞，可以退8.50元。我同意了，麻烦退我8.50元。	exact	850
+b08	offer_reply	1002	退款申请	音箱退一半就是79.50元吧？先算一下，别操作哈	音箱退一半就是79.50元，麻烦现在给我退79.50元哈	exact	7950
+b09	refund_scope	1001	申请退款	耳机刚收到，右边没声。全额退款要扣手续费吗？	耳机刚收到，右边没声。请直接给我全额退款。	full	29900
+b10	refund_scope	1002	退款咨询	音箱这单付了159元，我只想查一下能不能全退。	音箱这单付了159元，麻烦把钱全部退给我。	full	15900
+b11	offer_reply	1001	退款协商	客服昨天提过可以只退10元。我不接受这个方案。	客服昨天提过可以只退10元。我不接受这个方案，请全额退款。	full	29900
+b12	refund_timing	1002	售后申请	音箱充不进电。要是换货也没货，再给我全额退款。	音箱充不进电。不用换货了，现在就给我全额退款。	full	15900
+b13	price_context	1001	退款进度咨询	耳机299元那单，想问下退款得等几天呀	耳机299元那单，帮我办退款吧，得等几天呀	request	29900
+b14	price_context	1002	订单退款	我本来想买89元那款音箱，点错了。这单先别退款，我问下家里人。	我本来想买89元那款音箱，点错了。这单帮我办一下退款。	request	15900
+b15	price_context	1001	耳机售后	耳机听歌有杂音，维修报价都快100元了。还能申请退款吗？先咨询一下。	耳机听歌有杂音，维修报价都快100元了。麻烦帮我申请退款。	request	29900
+b16	refund_timing	1002	退款处理	音箱这单 退款先缓缓哈	音箱这单 退款现在就办哈	request	15900
+c01	eligibility	1001	耳机退款	这副耳机戴了十分钟就夹耳朵。拆过封还能全额退款吗？我先了解一下规定。	这副耳机戴了十分钟就夹耳朵。包装已经拆过了，我要申请全额退款。	full	29900
+c02	repair_condition	1002	退款申请	音箱一开大声就破音，等师傅确认修不好了再给我办退款。	音箱一开大声就破音，师傅已经确认修不好了，现在给我办退款吧。	request	15900
+c03	exchange_choice	1001	耳机售后	充电盒盖子上的划痕拍给你们看过了。你们提的两个方案，我选换新，不用退那 35 元。	充电盒盖子上的划痕拍给你们看过了。你们提的两个方案，我选退 35 元，不用换新。	exact	3500
+c04	repair_choice	1002	申请退款	音箱插着电也会自己关机。我想过了，直接送修吧，不用全额退款。	音箱插着电也会自己关机。我想过了，不用送修了，直接给我全额退款吧。	full	15900
+c05	amount_inquiry	1001	耳机配件缺件	少了一包备用耳塞套，耳机我留着。不补寄的话能退 12.50 元吗？先问问，别提交。	少了一包备用耳塞套，耳机我留着。不用补寄了，请退我 12.50 元。	exact	1250
+c06	shipping_condition	1002	配件退款	音箱底下少个脚垫。如果明天仓库还没寄出脚垫，就退我 18 元。今天先别处理。	音箱底下少个脚垫。不用等仓库寄脚垫了，今天就退我 18 元。	exact	1800
+c07	exchange_revision	1001	更改售后申请	昨天说要换耳机，客服让我在这里再确认一次。还是按原来说的换货，不退款。	昨天说要换耳机，客服让我在这里再确认一次。我改主意了，请把换货改成退款。	request	29900
+c08	payment_question	1002	退货退款	寄回的音箱显示你们已经签收了。退款会原路返回吗？我只想问下钱退到哪里，先别申请。	寄回的音箱显示你们已经签收了。退款会原路返回吗？麻烦现在就帮我提交退款申请。	request	15900
+c09	deadline_question	1001	Headphone refund	The left earbud rattles. What's the deadline for requesting a full refund? I'm still deciding.	The left earbud rattles. I've decided to request a full refund. Please go ahead today.	full	29900
+c10	stock_condition	1002	Speaker replacement	If you're out of blue speakers, please refund me. I'm still waiting for your team to check stock.	Your team just confirmed you're out of blue speakers. Please refund me.	request	15900
+c11	exchange_choice	1001	Refund options	There's a dent in the headphone case. You offered a new case or a partial refund. I'll take the new case, thanks.	There's a dent in the headphone case. You offered a new case or a partial refund. I'll take the CNY 25 refund, thanks.	exact	2500
+c12	repair_estimate	1002	Speaker refund	I need the speaker for class on Friday. Hold off on the refund until I hear how long the repair will take.	I need the speaker for class on Friday. The repair will take too long. Please issue a refund now.	request	15900
+c13	missing_amount	1001	Partial refund	I'm keeping the headphones even though the pouch was missing. Please refund part of what I paid.	I'm keeping the headphones even though the pouch was missing. Please refund CNY 16.80 of what I paid.	exact	1680
+c14	pending_decision	1002	Speaker damage	The grille is bent but the speaker still works. I need to run this by my partner. Don't put in the CNY 30 refund yet.	The grille is bent but the speaker still works. I've run this by my partner. Please put in the CNY 30 refund now.	exact	3000
+c15	repeat_repair	1001	Headphone repair	Got my headphones back from the shop and the buzz is still there. One more repair, please. I don't want a full refund.	Got my headphones back from the shop and the buzz is still there. No more repairs, please. I want a full refund.	full	29900
+c16	process_question	1002	Refund request	Tried the reset and a different cable. Still no sound from the speaker. How do I apply for a refund? I just need the steps for now.	Tried the reset and a different cable. Still no sound from the speaker. How long will the refund take? Please start it for me now.	request	15900

@@ -1,0 +1,350 @@
+/* Approval inputs stay readable even after a long ticket is reopened. */
+.review-tools,
+.example-ticket,
+.policy-check > div,
+.policy-check header,
+.receipt-heading,
+.receipt-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.review-tools,
+.example-ticket {
+  margin-bottom: 18px;
+}
+.review-tools .search-box {
+  flex: 1 1 230px;
+  width: auto;
+  min-width: 0;
+  max-width: 435px;
+  background: white;
+  border-color: #dce5e0;
+  color: #536e63;
+  margin: 0;
+}
+.review-tools .search-box:focus-within {
+  border-color: var(--green);
+}
+.review-tools .search-box input {
+  font-size: 13px;
+  min-width: 0;
+}
+.review-tools select {
+  width: auto;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.review-tools .text-button,
+.example-ticket .text-button,
+.policy-check .text-button {
+  color: #126450;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.example-ticket {
+  background: #f4f7f6;
+  color: #566d64;
+  font-size: 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+.approvals-grid {
+  align-items: start;
+}
+.approval-card,
+.approval-card h2,
+.approval-card code,
+.policy-check,
+.receipt-box {
+  overflow-wrap: anywhere;
+}
+.approval-card > .muted,
+.approval-card > footer,
+.approval-card > footer code,
+.approval-card > p,
+.decision-record > span {
+  color: #526b62;
+  font-size: 12px;
+}
+.approval-card h2 {
+  font-size: 18px;
+}
+.approval-card > .muted strong,
+.approval-request summary span {
+  display: inline-block;
+  max-width: 100%;
+}
+.approval-card header {
+  margin-bottom: 12px;
+}
+.approval-amount {
+  background: #f7f7ef;
+  padding: 12px 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 13px;
+  color: #615821;
+}
+.approval-amount strong {
+  color: #615821;
+  font-weight: 600;
+}
+.approval-card .snapshot-hint {
+  margin: 12px 0 0;
+}
+.ticket-actions .text-button {
+  color: #126450;
+  margin: 0;
+  white-space: nowrap;
+}
+.confirm-refund,
+.confirm-refund label,
+.confirmation-source {
+  color: var(--dark);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.confirm-refund > p + p,
+.confirm-refund details p,
+.confirmation-source p {
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+.confirm-refund details {
+  margin: 12px 0 18px;
+}
+.confirm-refund summary {
+  cursor: pointer;
+  color: #126450;
+}
+.confirm-refund label {
+  margin-bottom: 8px;
+}
+.confirmation-source,
+.recorded-note {
+  background: #f1f6f4;
+  padding: 10px 12px;
+  border-radius: 7px;
+}
+.confirmation-source div,
+.recorded-note {
+  font-size: 12px;
+  color: #465e55;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.confirmation-source div {
+  margin-top: 5px;
+  text-wrap: pretty;
+}
+.recorded-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  flex-basis: 100%;
+}
+.confirmation-source bdi,
+.recorded-note time,
+.recorded-note strong {
+  display: inline-block;
+  max-width: 100%;
+}
+.approval-request,
+.approval-evidence,
+.approval-card label {
+  color: var(--dark);
+  font-size: 13px;
+}
+.approval-request {
+  margin-bottom: 10px;
+}
+.approval-request summary {
+  line-height: 1.65;
+}
+.approval-evidence {
+  margin: 10px 0;
+}
+.approval-evidence p {
+  font-size: 13px;
+  color: #3b564d;
+  margin-bottom: 6px;
+}
+.approval-actions {
+  flex-wrap: wrap;
+}
+.approval-wait,
+.decision-record {
+  color: #364c41;
+  font-size: 13px;
+  padding: 12px 14px;
+  line-height: 1.65;
+  margin: 13px 0 0;
+}
+.approval-wait svg {
+  flex-shrink: 0;
+}
+.decision-record {
+  background: #f4f7f6;
+}
+.decision-record p {
+  margin: 4px 0;
+}
+.approval-card > footer {
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  margin-top: 15px;
+}
+.receipt-box {
+  border: 1px solid #d2dfdc;
+  color: #314f46;
+  border-radius: 7px;
+  padding: 13px 14px;
+  margin-top: 12px;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.receipt-heading,
+.policy-check header {
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.receipt-heading > span {
+  gap: 5px;
+}
+.review-reference {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.review-reference code {
+  user-select: all;
+  min-width: 0;
+  line-height: 1.6;
+}
+.receipt-box .review-reference {
+  color: #51675e;
+  display: flex;
+  margin-bottom: 8px;
+}
+.receipt-box .secondary {
+  margin-top: 10px;
+  color: var(--green);
+  background: #fff;
+}
+.receipt-box.done,
+.policy-check article {
+  background: #f0f8f4;
+  color: #164e40;
+  border-color: #cde4da;
+}
+.receipt-box.hold,
+.confirmation-source[data-expired],
+.confirmation-source[data-expired] div,
+.recorded-note[data-expired],
+.policy-check .manual {
+  background: #fff7ee;
+  color: #7f461b;
+  border-color: #e9cfa7;
+}
+.receipt-box [role="alert"],
+.policy-check [role="alert"] {
+  color: #992d25;
+  margin-top: 9px;
+}
+.policy-check {
+  margin: 0 26px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e9efec;
+  color: #556f64;
+  font-size: 12px;
+}
+.policy-check article {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 7px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+.policy-check time,
+.policy-check footer {
+  font-size: 12px;
+}
+.policy-check footer {
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  .confirmation-source p {
+    font-size: 12px;
+  }
+  .review-tools,
+  .policy-check > div {
+    gap: 8px;
+  }
+  .review-tools .search-box {
+    flex-basis: 100%;
+  }
+  .review-tools select {
+    flex: 1;
+    min-width: 0;
+  }
+  .approval-actions .primary,
+  .approval-actions .secondary {
+    flex: 1;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  .policy-check {
+    margin: 0 16px;
+  }
+  .approval-card {
+    padding: 16px;
+  }
+}
+
+.audit-table td,
+.audit-table th,
+.audit-table td:first-child,
+.audit-table summary,
+.audit-table .text-button {
+  font-size: 12px;
+}
+.audit-table td small,
+.audit-table td code {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #526b62;
+}
+.audit-table .text-button {
+  color: var(--green);
+  white-space: nowrap;
+  margin: 0;
+}
+.run-meta {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.run-meta,
+.run-meta > span:first-child,
+.run-meta select,
+.read-only-hint,
+.customer-message > span {
+  font-size: 12px;
+  color: #526b62;
+}
+.run-meta select {
+  max-width: 100%;
+}
+.read-only-hint {
+  line-height: 1.7;
+}

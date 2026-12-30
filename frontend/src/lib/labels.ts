@@ -19,3 +19,24 @@ export const stageNames: Record<string, string> = {
   draft: "生成方案",
   policy_guard: "规则校验",
 };
+
+export const auditActions: Record<string, string> = {
+  "auth.login": "登录工作台",
+  "ticket.created": "新建工单",
+  "ticket.updated": "更新工单资料",
+  "ticket.resolved": "人工结案",
+  "ticket.reopened": "重新打开工单",
+  "agent.started": "开始处理工单",
+  "agent.completed": "保存处理方案",
+  "agent.failed": "处理失败",
+  "agent.interrupted": "服务中断",
+  "agent.recovered": "恢复待提交方案",
+  "approval.requested": "提交退款审批",
+  "approval.approved": "批准退款",
+  "approval.rejected": "拒绝退款",
+  "refund.simulated": "写入本地模拟账本",
+  "reconciliation.leased": "领取商家对账任务",
+  "reconciliation.delivered": "核对商家回执",
+  "reconciliation.conflict": "对账不一致，需人工核实",
+  "knowledge.published": "发布新版政策",
+};

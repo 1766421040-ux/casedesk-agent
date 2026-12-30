@@ -1,0 +1,410 @@
+[
+  {
+    "id": "j01",
+    "group": "change",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "刚说要退15元那条当我没发哈，先别办了，我再试试。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "刚才说先不退，我又试了一遍，确实用不了。还是麻烦现在给我退15元吧。",
+        "cents": 1500
+      }
+    ]
+  },
+  {
+    "id": "j02",
+    "group": "change",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "昨晚我让你们暂停退款了，刚跟家里人商量好，麻烦现在重新申请退 ¥36.80。",
+        "cents": 3680
+      },
+      {
+        "order": "1002",
+        "body": "昨晚我让你们停的那笔 ¥36.80，今天也先别恢复，等我消息哈。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j03",
+    "group": "change",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "那帮我退8元吧。哎等等，我还是等补发好了，退款先别提。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "本来想等补发的，算了，不等了，你现在就帮我退8元吧。",
+        "cents": 800
+      }
+    ]
+  },
+  {
+    "id": "j04",
+    "group": "change",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "我刚说多扣的65分不用退了，财务说对不上账，得退。麻烦这会儿给我申请一下。",
+        "cents": 65
+      },
+      {
+        "order": "1001",
+        "body": "多扣的65分刚才是说要退的，财务那边已经对上账了，就不用给我退了。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j05",
+    "group": "quote",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "昨天客服说能退30元，今天你们算的是24元。行，就按24元给我办退款吧。",
+        "cents": 2400
+      },
+      {
+        "order": "1002",
+        "body": "昨天客服说能退30元，今天怎么成24元了？我想先弄明白少的6元是咋算的，别急着提交。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j06",
+    "group": "quote",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "上周退的12元我没找到，查到的9.90元是另一家店退的。帮我看看那12元退到哪去了呀？",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "上周退的12元到账了。这回少发的两包麻烦再给我退9.90元，现在就申请吧。",
+        "cents": 990
+      }
+    ]
+  },
+  {
+    "id": "j07",
+    "group": "quote",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "一开始给我的方案是退 ¥80，刚发来的截图写着 ¥68，到底能退多少呀？问清楚我再定。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "之前谈的 ¥80 就不纠结了，截图里的 ¥68 我接受，帮我把这笔 ¥68 的退款提了吧。",
+        "cents": 6800
+      }
+    ]
+  },
+  {
+    "id": "j08",
+    "group": "quote",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "前天退的50元收到了，剩下那3元运费也麻烦现在单独给我退下。",
+        "cents": 300
+      },
+      {
+        "order": "1002",
+        "body": "前天退的50元收到了，剩下那3元运费也在可退范围里吗？我先问问哈。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j09",
+    "group": "plain",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "亲，这单多收了我1分，麻烦给退回去哈。",
+        "cents": 1
+      },
+      {
+        "order": "1001",
+        "body": "亲，这单实付比小票多了1分，能帮我看看是哪儿算出来的吗？",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j10",
+    "group": "plain",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "刚才报错单号了，麻烦给 AURORA-1002 退42元，AURORA-1001 这单不动。",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "刚才报错单号了，AURORA-1002 不用管，麻烦现在给 AURORA-1001 退42元。",
+        "cents": 4200
+      }
+    ]
+  },
+  {
+    "id": "j11",
+    "group": "plain",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "衣服我就留着啦，差价 ¥19.50 帮我退一下呗。",
+        "cents": 1950
+      },
+      {
+        "order": "1002",
+        "body": "衣服我想留着，能退的差价是 ¥19.50 还是 ¥15.90？先给我个准数呗。",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "j12",
+    "group": "plain",
+    "lang": "zh",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "AURORA-1002 是发给你对照的，我要退150元的是 AURORA-1001，你帮我办一下。",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "上面那个 AURORA-1001 是给你对照的，麻烦把 AURORA-1002 这单退150元，直接办吧。",
+        "cents": 15000
+      }
+    ]
+  },
+  {
+    "id": "k01",
+    "group": "change",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "I've changed my mind about keeping the jacket. Please hold off on submitting the CNY 68.50 refund for now.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I've changed my mind about keeping the jacket. Please go ahead and submit the CNY 68.50 refund now.",
+        "cents": 6850
+      }
+    ]
+  },
+  {
+    "id": "k02",
+    "group": "change",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "Sorry for the back and forth. I asked you to cancel my refund request this morning. Please put in a fresh request for 45 yuan now.",
+        "cents": 4500
+      },
+      {
+        "order": "1002",
+        "body": "Sorry for the back and forth. I asked you to cancel my refund request this morning. Please wait until Friday to put in a fresh request for 45 yuan.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "k03",
+    "group": "change",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "I was going to exchange the lamp, but I'd like a ¥72 refund instead. Please submit it now.",
+        "cents": 7200
+      },
+      {
+        "order": "1002",
+        "body": "I was going to exchange the lamp, but I'd like a ¥72 refund instead. Please don't submit it until I send the photos.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "k04",
+    "group": "change",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "I asked you to reopen my RMB 23.80 refund request a minute ago. Actually, please withdraw it.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I asked you to reopen my RMB 23.80 refund request a minute ago. Please go ahead and submit it now.",
+        "cents": 2380
+      }
+    ]
+  },
+  {
+    "id": "k05",
+    "group": "quote",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "The CNY 12 refund for the missing cable came through last week. Am I eligible for a separate CNY 30 refund for the cracked case?",
+        "cents": 0
+      },
+      {
+        "order": "1002",
+        "body": "The CNY 12 refund for the missing cable came through last week. Please submit a separate CNY 30 refund for the cracked case now.",
+        "cents": 3000
+      }
+    ]
+  },
+  {
+    "id": "k06",
+    "group": "quote",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "You offered me 40 yuan in yesterday's chat. Please put that refund through now.",
+        "cents": 4000
+      },
+      {
+        "order": "1001",
+        "body": "You offered me 40 yuan in yesterday's chat. Is that refund offer still good?",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "k07",
+    "group": "quote",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "I typed ¥63 by mistake. Please submit the refund now for ¥36 or ¥39, whichever your records show.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I typed ¥63 by mistake. Please submit the refund now for ¥36.",
+        "cents": 3600
+      }
+    ]
+  },
+  {
+    "id": "k08",
+    "group": "quote",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "The first agent offered RMB 90. We settled on RMB 115 after I sent the photos. Please submit the refund for RMB 115 now.",
+        "cents": 11500
+      },
+      {
+        "order": "1002",
+        "body": "The first agent offered RMB 90. We settled on RMB 115 after I sent the photos. Please submit the refund for RMB 115 only if your supervisor approves it tomorrow.",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "k09",
+    "group": "plain",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "Please issue my ¥8 refund now.",
+        "cents": 800
+      },
+      {
+        "order": "1002",
+        "body": "Would my ¥8 refund go back on my card?",
+        "cents": 0
+      }
+    ]
+  },
+  {
+    "id": "k10",
+    "group": "plain",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "Can you explain how to request a refund of RMB 14.95 for shipping?",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "Can you submit a refund of RMB 14.95 for shipping now, please?",
+        "cents": 1495
+      }
+    ]
+  },
+  {
+    "id": "k11",
+    "group": "plain",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1001",
+        "body": "I've got two orders open. Please submit a refund of CNY 106.75 now for AURORA-1002.",
+        "cents": 0
+      },
+      {
+        "order": "1001",
+        "body": "I've got two orders open. Please submit a refund of CNY 106.75 now for AURORA-1001.",
+        "cents": 10675
+      }
+    ]
+  },
+  {
+    "id": "k12",
+    "group": "plain",
+    "lang": "en",
+    "rows": [
+      {
+        "order": "1002",
+        "body": "Both parcels arrived. Please put through a 32 yuan refund now for the chipped mug on AURORA-1002.",
+        "cents": 3200
+      },
+      {
+        "order": "1002",
+        "body": "Both parcels arrived. Please put through a 32 yuan refund now for the chipped mug on AURORA-1001.",
+        "cents": 0
+      }
+    ]
+  }
+]

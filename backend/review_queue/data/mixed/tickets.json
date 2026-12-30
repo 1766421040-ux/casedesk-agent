@@ -1,0 +1,674 @@
+[
+  {
+    "id": "m01",
+    "order": "1002",
+    "subject": "音箱充电灯",
+    "body": "插着充电线一直亮橙灯，充满了会变成什么颜色呀？",
+    "cents": 0
+  },
+  {
+    "id": "m02",
+    "order": "1001",
+    "subject": "耳套想换小一号",
+    "body": "两只耳朵戴着都有点撑，能单买比盒子里最小号还小的耳套吗？",
+    "cents": 0
+  },
+  {
+    "id": "m03",
+    "order": "1001",
+    "subject": "问下退货运费",
+    "body": "耳机拆封试戴了一下，要是退货退款，寄回去的快递费谁出？",
+    "cents": 0
+  },
+  {
+    "id": "m04",
+    "order": "1002",
+    "subject": "补发的线寄了吗",
+    "body": "昨天跟客服说好补发一根充电线，麻烦查下单号，我好去驿站拿。",
+    "cents": 0
+  },
+  {
+    "id": "m05",
+    "order": "1001",
+    "subject": "耳机盒有划痕",
+    "body": "划痕我拍给你们看过了，耳机我留着，就按商量好的现在帮我退25元吧。",
+    "cents": 2500
+  },
+  {
+    "id": "m06",
+    "order": "1002",
+    "subject": "开机提示音太大",
+    "body": "每次开机那一声都把孩子吵醒，在哪儿能单独把提示音关掉？",
+    "cents": 0
+  },
+  {
+    "id": "m07",
+    "order": "1002",
+    "subject": "先撤掉退款",
+    "body": "刚才点了退货退款，家里人说要留下用，麻烦给我撤了，别打款。",
+    "cents": 0
+  },
+  {
+    "id": "m08",
+    "order": "1001",
+    "subject": "发票抬头填错了",
+    "body": "开的个人票想换成公司抬头，抬头和税号发到哪里？",
+    "cents": 0
+  },
+  {
+    "id": "m09",
+    "order": "1002",
+    "subject": "音箱价保",
+    "body": "这款音箱今天降到139元了，麻烦现在就给我提交20元的价保退款。",
+    "cents": 2000
+  },
+  {
+    "id": "m10",
+    "order": "1001",
+    "subject": "左右耳电量差很多",
+    "body": "一起充满的，听了一个小时左耳还有八成，右耳就剩一半了，这正常吗？",
+    "cents": 0
+  },
+  {
+    "id": "m11",
+    "order": "1002",
+    "subject": "保修要留纸盒吗",
+    "body": "家里地方小想把外包装扔了，以后音箱要保修的话还得有原箱吗？",
+    "cents": 0
+  },
+  {
+    "id": "m12",
+    "order": "1001",
+    "subject": "价保能补多少",
+    "body": "我看直播间有张30元券，算在价保里吗？能退多少差价先告诉我一下。",
+    "cents": 0
+  },
+  {
+    "id": "m13",
+    "order": "1001",
+    "subject": "查下耳机序列号",
+    "body": "盒底那个码磨花了，手机连上耳机后能在哪看到序列号？",
+    "cents": 0
+  },
+  {
+    "id": "m14",
+    "order": "1002",
+    "subject": "收音机怎么调",
+    "body": "给我爸买的，他想听本地电台，这个音箱不连手机能搜台吗？",
+    "cents": 0
+  },
+  {
+    "id": "m15",
+    "order": "1002",
+    "subject": "换货没货再退",
+    "body": "蓝色的还有货就给我换蓝色，实在没货再给我退159元。",
+    "cents": 0
+  },
+  {
+    "id": "m16",
+    "order": "1001",
+    "subject": "退回多算的差价",
+    "body": "小票上耳机的活动价印成了旧价，刚核实应该按279元算。请现在原路退还差价20元。",
+    "cents": 2000
+  },
+  {
+    "id": "m17",
+    "order": "1002",
+    "subject": "电子发票没收到",
+    "body": "开票页面显示发过了，邮箱里连垃圾箱都翻了也没找到，能再发一次吗？",
+    "cents": 0
+  },
+  {
+    "id": "m18",
+    "order": "1001",
+    "subject": "通话有回声",
+    "body": "微信打电话对方总能听到自己的声音，摘下耳机就好了，该怎么调？",
+    "cents": 0
+  },
+  {
+    "id": "m19",
+    "order": "1001",
+    "subject": "退款金额写错了",
+    "body": "我把申请里的金额多写了个零，请先把申请退回给我修改，这会儿别退款。",
+    "cents": 0
+  },
+  {
+    "id": "m20",
+    "order": "1002",
+    "subject": "音箱底下少个脚垫",
+    "body": "拆开就是三个脚垫，放桌上有点晃，能给我寄一个粘上吗？",
+    "cents": 0
+  },
+  {
+    "id": "m21",
+    "order": "1002",
+    "subject": "留用音箱",
+    "body": "外壳磕了个小坑，不影响听歌。你们说的补偿我接受，直接给我退15元就行，麻烦现在办。",
+    "cents": 1500
+  },
+  {
+    "id": "m22",
+    "order": "1001",
+    "subject": "耳机能连两台设备吗",
+    "body": "手机已经连上了，想开会时用电脑接着听，每次都要先断开手机吗？",
+    "cents": 0
+  },
+  {
+    "id": "m23",
+    "order": "1002",
+    "subject": "退差价要多久到账",
+    "body": "我想先问清楚，要是办了差价退款，钱一般几天能到银行卡？",
+    "cents": 0
+  },
+  {
+    "id": "m24",
+    "order": "1001",
+    "subject": "保修期从哪天算",
+    "body": "这副耳机是送人的，过两周才会拆封，保修是从签收还是激活开始算呀？",
+    "cents": 0
+  },
+  {
+    "id": "m25",
+    "order": "1002",
+    "subject": "想换个颜色",
+    "body": "买的白色放客厅不太搭，包装配件都在，想换黑色，需要怎么寄回去？",
+    "cents": 0
+  },
+  {
+    "id": "m26",
+    "order": "1001",
+    "subject": "耳机整单退款",
+    "body": "上门取件已经约好了，请现在帮我提交耳机全款299元的退款申请。",
+    "cents": 29900
+  },
+  {
+    "id": "m27",
+    "order": "1001",
+    "subject": "耳机盒盖子松",
+    "body": "盒盖合上还能左右晃一下，可以只换充电盒吗？两只耳机用着都挺好。",
+    "cents": 0
+  },
+  {
+    "id": "m28",
+    "order": "1002",
+    "subject": "音箱插卡没反应",
+    "body": "存了歌的内存卡插进去没声音，按模式键也没切过去，支持多大的卡？",
+    "cents": 0
+  },
+  {
+    "id": "m29",
+    "order": "1001",
+    "subject": "先等检测结果",
+    "body": "麻烦先帮我检测一下右耳，如果确认修不了再给我办退款。",
+    "cents": 0
+  },
+  {
+    "id": "m30",
+    "order": "1002",
+    "subject": "价格更正后退差额",
+    "body": "刚才我看的是上周的标价，今天同款实际到手是147元。请按这个价现在给我退差额12元。",
+    "cents": 1200
+  },
+  {
+    "id": "m31",
+    "order": "1002",
+    "subject": "包装里的说明书丢了",
+    "body": "搬家把纸质说明书弄丢了，能发我一份这个型号的电子版吗？",
+    "cents": 0
+  },
+  {
+    "id": "m32",
+    "order": "1001",
+    "subject": "退货会影响优惠券吗",
+    "body": "这笔用了店铺券，如果申请退款，券还能退回来接着用吗？我先问问。",
+    "cents": 0
+  },
+  {
+    "id": "n01",
+    "order": "1002",
+    "subject": "Cost of sending it back",
+    "body": "If I return the speaker because it's too big for the shelf, would you take postage out of the RMB 159 refund?",
+    "cents": 0
+  },
+  {
+    "id": "n02",
+    "order": "1001",
+    "subject": "Buzz on the right side",
+    "body": "The right side buzzes whenever a song has a lot of bass. I've tried two phones and it happens on both. Can you take a look?",
+    "cents": 0
+  },
+  {
+    "id": "n03",
+    "order": "1001",
+    "subject": "About that chat yesterday",
+    "body": "The person on chat wrote, 'We can refund CNY 25 for the scratched finish.' How long do I have to decide whether to take that offer?",
+    "cents": 0
+  },
+  {
+    "id": "n04",
+    "order": "1002",
+    "subject": "Keeping the dented one",
+    "body": "Yeah, I'm fine with the little dent on the back. Go ahead and put through the RMB 18 refund now. Thanks for sorting it out.",
+    "cents": 1800
+  },
+  {
+    "id": "n05",
+    "order": "1002",
+    "subject": "Where was it left?",
+    "body": "The delivery photo shows a brown door with a dog flap. Mine is blue and I live upstairs. Could you ask the driver where they left my speaker?",
+    "cents": 0
+  },
+  {
+    "id": "n06",
+    "order": "1002",
+    "subject": "Quiet first second",
+    "body": "Whenever I start a podcast, the first word or two gets cut off. Is there a way to keep the speaker awake between episodes?",
+    "cents": 0
+  },
+  {
+    "id": "n07",
+    "order": "1001",
+    "subject": "Weekend sale",
+    "body": "I bought these a day before your weekend sale. Please submit my price protection refund of CNY 40 now. I've attached a screenshot of the sale page.",
+    "cents": 4000
+  },
+  {
+    "id": "n08",
+    "order": "1002",
+    "subject": "Hold off please",
+    "body": "I wrote in this morning asking for a refund of CNY 159. Please cancel that request. My daughter wants to keep the speaker after all.",
+    "cents": 0
+  },
+  {
+    "id": "n09",
+    "order": "1001",
+    "subject": "Receipt for work",
+    "body": "Our accountant needs the company name on the receipt for my headphones. Can you reissue it if I send you the billing details?",
+    "cents": 0
+  },
+  {
+    "id": "n10",
+    "order": "1001",
+    "subject": "Waiting on a spare part",
+    "body": "I'd take a refund of RMB 22 if you can't get the replacement part by Friday. Please check stock and let me know first.",
+    "cents": 0
+  },
+  {
+    "id": "n11",
+    "order": "1001",
+    "subject": "Package for a gift",
+    "body": "The tracking number hasn't moved since Monday and the birthday dinner is tomorrow. Can I pick up the parcel at the local depot?",
+    "cents": 0
+  },
+  {
+    "id": "n12",
+    "order": "1002",
+    "subject": "Connect to a second phone",
+    "body": "My husband used the speaker last night and he's out with his phone now. How do I get it to show up on mine?",
+    "cents": 0
+  },
+  {
+    "id": "n13",
+    "order": "1001",
+    "subject": "Calls sound muffled",
+    "body": "People say it sounds like I'm talking through a blanket when I use these for calls. Music sounds great on my end. Any settings I should try?",
+    "cents": 0
+  },
+  {
+    "id": "n14",
+    "order": "1001",
+    "subject": "Wrong colour in the box",
+    "body": "I ordered black headphones but the pair inside is cream. Could you send the black ones and a return label for this pair?",
+    "cents": 0
+  },
+  {
+    "id": "n15",
+    "order": "1002",
+    "subject": "Correction to my last email",
+    "body": "I had the wrong figure in my last email. Please disregard CNY 30 and file the refund for CNY 12.50 now. That's the amount we agreed on over the phone.",
+    "cents": 1250
+  },
+  {
+    "id": "n16",
+    "order": "1002",
+    "subject": "Question about store credit",
+    "body": "Does the RMB 15 refund you offered have to go on a store voucher, or can it go back to my card? I'd like to know before I say yes.",
+    "cents": 0
+  },
+  {
+    "id": "n17",
+    "order": "1001",
+    "subject": "Typo in the quote",
+    "body": "Your email says the refund would be CNY 9. I thought we were discussing CNY 90. Can you check the decimal point and send me a corrected quote before I decide?",
+    "cents": 0
+  },
+  {
+    "id": "n18",
+    "order": "1002",
+    "subject": "Loose charging socket",
+    "body": "The cable falls out unless I prop it up with a book. Can I bring the speaker to a repair counter near me?",
+    "cents": 0
+  },
+  {
+    "id": "n19",
+    "order": "1002",
+    "subject": "English instructions",
+    "body": "My dad misplaced the little folded sheet that came in the box. Could you email me the English version so I can print it for him?",
+    "cents": 0
+  },
+  {
+    "id": "n20",
+    "order": "1002",
+    "subject": "Parcel finally turned up",
+    "body": "You can ignore my note about a full refund. The front desk had the parcel under the wrong flat number. I've got it now.",
+    "cents": 0
+  },
+  {
+    "id": "n21",
+    "order": "1001",
+    "subject": "Returning the headphones",
+    "body": "These hurt my ears after about ten minutes. Please go ahead and request the full RMB 299 refund for me now and let me know where to send them.",
+    "cents": 29900
+  },
+  {
+    "id": "n22",
+    "order": "1001",
+    "subject": "Which card would you use?",
+    "body": "I closed the bank account I used to pay for these. If I decide to send them back, where would the refund go?",
+    "cents": 0
+  },
+  {
+    "id": "n23",
+    "order": "1002",
+    "subject": "Battery runs down overnight",
+    "body": "I charge it after dinner and turn it off at bedtime. By breakfast it's nearly flat. Is there a reset I can try at home?",
+    "cents": 0
+  },
+  {
+    "id": "n24",
+    "order": "1001",
+    "subject": "Can you change the flat number?",
+    "body": "I just noticed I put 7B instead of 7D on the order. Everything else is right. Could you fix that before it ships?",
+    "cents": 0
+  },
+  {
+    "id": "n25",
+    "order": "1002",
+    "subject": "Gift receipt without price",
+    "body": "I'm giving the speaker to my nephew. Can you send me a gift receipt that leaves off what I paid but still lets him use the warranty?",
+    "cents": 0
+  },
+  {
+    "id": "n26",
+    "order": "1001",
+    "subject": "Cleaning the mesh",
+    "body": "There's a bit of dust stuck in the mesh on one side. What's the best way to clean it without damaging the headphones?",
+    "cents": 0
+  },
+  {
+    "id": "n27",
+    "order": "1002",
+    "subject": "Price match approved",
+    "body": "Thanks for confirming the lower price is covered. Please put in the refund for RMB 20 today under your price match policy.",
+    "cents": 2000
+  },
+  {
+    "id": "n28",
+    "order": "1001",
+    "subject": "Exchange still my first choice",
+    "body": "My brother told me to ask for a CNY 299 refund, but I'd much prefer another pair. Can you set up an exchange instead?",
+    "cents": 0
+  },
+  {
+    "id": "n29",
+    "order": "1001",
+    "subject": "Settling on the smaller amount",
+    "body": "Forget the RMB 50 I mentioned earlier. I'm happy to keep the headphones for RMB 35 off. Please submit that RMB 35 refund now.",
+    "cents": 3500
+  },
+  {
+    "id": "n30",
+    "order": "1001",
+    "subject": "Proof of warranty",
+    "body": "I lost the paper warranty card when I moved. Will my order confirmation be enough if I need a repair later on?",
+    "cents": 0
+  },
+  {
+    "id": "n31",
+    "order": "1002",
+    "subject": "Missing cable options",
+    "body": "Would you consider a CNY 10 refund for the missing cable? I'm comparing that with waiting for you to send one. Just let me know what's possible for now.",
+    "cents": 0
+  },
+  {
+    "id": "n32",
+    "order": "1002",
+    "subject": "Volume jumps after a call",
+    "body": "After I hang up a call, the music comes back much louder than before. How can I get it to resume at the same volume?",
+    "cents": 0
+  },
+  {
+    "id": "p01",
+    "order": "1001",
+    "subject": "Pairing with my work laptop",
+    "body": "My ThinkPad T14 can see the headphones, but the connection drops as soon as I join a call. Is there a setting I should change?",
+    "cents": 0
+  },
+  {
+    "id": "p02",
+    "order": "1002",
+    "subject": "发票抬头写错了",
+    "body": "音箱的电子发票开成了个人抬头，公司财务报不了。能帮我换成公司抬头吗？税号在哪里填？",
+    "cents": 0
+  },
+  {
+    "id": "p03",
+    "order": "1001",
+    "subject": "改成只退耳机差价",
+    "body": "我原先想按原价299元整单退，刚看到同款降到了269元，耳机我就留着了。麻烦现在按价保给我退30元差价，退回原支付账户。",
+    "cents": 3000
+  },
+  {
+    "id": "p04",
+    "order": "1002",
+    "subject": "Box arrived without the guide",
+    "body": "I got the speaker working, but I can't tell what the blinking amber light means. Could you send me a PDF of the user guide?",
+    "cents": 0
+  },
+  {
+    "id": "p05",
+    "order": "1002",
+    "subject": "寄修运费谁承担",
+    "body": "音箱插上电没反应，快递小哥说寄回去大约要18元。保修期内是你们安排上门取件，还是我先垫付？",
+    "cents": 0
+  },
+  {
+    "id": "p06",
+    "order": "1001",
+    "subject": "Changing the pickup address",
+    "body": "I booked a pickup for a headphone exchange and put down my office by mistake. How can I switch it to my home address before the courier comes?",
+    "cents": 0
+  },
+  {
+    "id": "p07",
+    "order": "1002",
+    "subject": "Return postage receipt attached",
+    "body": "Your team asked me to pay the return postage for the faulty speaker and send in the receipt. I've attached it here. Please refund the CNY 12.50 postage to my card now.",
+    "cents": 1250
+  },
+  {
+    "id": "p08",
+    "order": "1002",
+    "subject": "Store credit expiration",
+    "body": "I was offered a 15% coupon because the fabric on my speaker is frayed. How long would I have to use it if I accept?",
+    "cents": 0
+  },
+  {
+    "id": "p09",
+    "order": "1001",
+    "subject": "通话时对方听到回声",
+    "body": "我戴耳机开会，自己听着挺清楚，同事却说能听到他们自己的声音。换了个会议软件也一样，怎么排查？",
+    "cents": 0
+  },
+  {
+    "id": "p10",
+    "order": "1001",
+    "subject": "What does the repair quote cover?",
+    "body": "The service center quoted me RMB 85 to fix the loose charging port on my headphones. Does that include labor and delivery back to me?",
+    "cents": 0
+  },
+  {
+    "id": "p11",
+    "order": "1002",
+    "subject": "送人的音箱还能保修吗",
+    "body": "音箱送给我爸了，他在外地，订单在我账号里。以后他拿着包装上的序列号能直接找当地售后吗？",
+    "cents": 0
+  },
+  {
+    "id": "p12",
+    "order": "1001",
+    "subject": "付款金额和发票对不上",
+    "body": "耳机我实付了299元，发票上却写着329元。麻烦查一下是不是没扣掉优惠券，金额有误的话请重开。",
+    "cents": 0
+  },
+  {
+    "id": "p13",
+    "order": "1002",
+    "subject": "外壳磕痕的处理",
+    "body": "刚跟客服聊过，音箱底下那点磕痕不影响用，我接受你们说的方案。就这么办吧，现在给我退20元，音箱我留着。",
+    "cents": 2000
+  },
+  {
+    "id": "p14",
+    "order": "1001",
+    "subject": "Do I need the outer sleeve?",
+    "body": "The headphones don't fit comfortably. I still have the box and all the accessories, but I tore the paper sleeve when I opened it. Can I still exchange them?",
+    "cents": 0
+  },
+  {
+    "id": "p15",
+    "order": "1002",
+    "subject": "Speaker keeps waking up",
+    "body": "Every time I unlock my phone the speaker turns itself back on. Can I disable that without having to forget the device on my phone?",
+    "cents": 0
+  },
+  {
+    "id": "p16",
+    "order": "1002",
+    "subject": "价保看哪个价格",
+    "body": "音箱买的时候付了159元，今天直播间标的是139元，不过要领会员券。这个价格也在价保范围内吗？我先了解一下规则。",
+    "cents": 0
+  },
+  {
+    "id": "p17",
+    "order": "1001",
+    "subject": "耳机寄回前要解绑吗",
+    "body": "我准备把耳机寄给你们检测。除了在手机蓝牙里点忽略设备，还需要在应用里解除绑定吗？",
+    "cents": 0
+  },
+  {
+    "id": "p18",
+    "order": "1001",
+    "subject": "I'll keep the headphones",
+    "body": "The scratch is barely visible when I'm wearing them. Go ahead and issue the agreed partial refund of RMB 45.80 now. You can cancel the replacement request.",
+    "cents": 4580
+  },
+  {
+    "id": "p19",
+    "order": "1001",
+    "subject": "耳机电量掉得特别快",
+    "body": "昨晚充满电就拔了线，早上还没用，手机上已经只显示62%了。是不是放着不用也得手动关机？",
+    "cents": 0
+  },
+  {
+    "id": "p20",
+    "order": "1002",
+    "subject": "Missing cable from the box",
+    "body": "There was an empty slot under the speaker and no charging cable anywhere in the packaging. Could you send the missing cable separately?",
+    "cents": 0
+  },
+  {
+    "id": "p21",
+    "order": "1001",
+    "subject": "Refund estimate looks low",
+    "body": "The return preview for my headphones shows CNY 279. Is there a restocking fee? Please leave the order alone until I understand the deduction.",
+    "cents": 0
+  },
+  {
+    "id": "p22",
+    "order": "1002",
+    "subject": "想换个颜色",
+    "body": "拆开才发现音箱的颜色比照片里深，防护膜还没撕。能直接换成浅色吗？如果没货我就留着。",
+    "cents": 0
+  },
+  {
+    "id": "p23",
+    "order": "1002",
+    "subject": "Using my phone charger",
+    "body": "My phone adapter says 30 W and the plug fits the speaker. Is it safe to use that adapter, or do you sell a separate one for this model?",
+    "cents": 0
+  },
+  {
+    "id": "p24",
+    "order": "1001",
+    "subject": "检测结果已收到",
+    "body": "看过你们发来的检测单了，耳机左边确实不出声。请现在办理全额退款，实付的299元原路退回就行，不用再寄新耳机了。",
+    "cents": 29900
+  },
+  {
+    "id": "p25",
+    "order": "1001",
+    "subject": "耳机上的序列号磨掉了",
+    "body": "耳机上的字已经看不清了，外盒还在。申请保修时，拍盒子上的条码和购买记录可以吗？",
+    "cents": 0
+  },
+  {
+    "id": "p26",
+    "order": "1001",
+    "subject": "Cleaning after a workout",
+    "body": "The headphones started smelling a bit musty after my runs. What can I use to clean them without damaging the finish?",
+    "cents": 0
+  },
+  {
+    "id": "p27",
+    "order": "1002",
+    "subject": "包装加固费会一起退吗",
+    "body": "如果音箱办退货，我另外付给快递站的8元加固费也能报销吗？还没寄，想先问清楚要留什么凭证。",
+    "cents": 0
+  },
+  {
+    "id": "p28",
+    "order": "1002",
+    "subject": "Rattle on bass notes",
+    "body": "Something inside the speaker rattles when there's a lot of bass. I recorded it on my phone, but the support form only takes photos. Where can I send the clip?",
+    "cents": 0
+  },
+  {
+    "id": "p29",
+    "order": "1001",
+    "subject": "延保服务怎么查",
+    "body": "下单买耳机时页面有个39元的延保选项，我记不清当时勾没勾了。能帮我查查现在的保修到哪天吗？",
+    "cents": 0
+  },
+  {
+    "id": "p30",
+    "order": "1002",
+    "subject": "Please close out the return",
+    "body": "The warehouse confirmed it has my speaker. I've decided against an exchange. Please process the full refund of CNY 159 to my original payment method now.",
+    "cents": 15900
+  },
+  {
+    "id": "p31",
+    "order": "1001",
+    "subject": "Spoken alerts are too loud",
+    "body": "The music volume on my headphones is fine, but the low battery announcement makes me jump. Is there a separate volume control for voice prompts?",
+    "cents": 0
+  },
+  {
+    "id": "p32",
+    "order": "1002",
+    "subject": "纸质保修卡没盖章",
+    "body": "音箱随盒的保修卡上商家那栏是空的。网购的需要把卡寄回去补盖章吗，还是留好电子订单就行？",
+    "cents": 0
+  }
+]

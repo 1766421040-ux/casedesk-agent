@@ -1,0 +1,1035 @@
+{
+  "inputs": {
+    "files": {
+      "pairs.json": "bffabd35e74cce0d161e91739c6ccda9fe260003afc05658e5b028a9087f481f",
+      "opinions.json": "e4993151d5ba94ae77c5ffb940e240491ebb0c7654bc0966a61b28f6220dc273",
+      "rubric.md": "7126da027d6ab684478a23c18078721a843840b6b74b5ab7ac729ff4fa669c3a",
+      "binding.py": "d67854a58bbd463ed0cfae2c5b04a7b5a2ea5b3156ff18cd1baaeb40449c7f64"
+    },
+    "service": "6e19938dfc1c5b1fe69d09251f927ca46c2a8ce4867d7c2c36e34751aeaf4744",
+    "earlier": "c30a48aea9f8572c41e68428405c272b0b096b02e1085dbea0b3add0042e92b8",
+    "regression": "d7adcd04cacc0b64c9f773c50b87cbd82fade1fa961f14a82b2e6b54292235fb"
+  },
+  "binding": {
+    "original": {
+      "overall": {
+        "correct": 25,
+        "pairs": 1,
+        "unexpected": 6,
+        "missed": 17,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "groups": {
+        "order": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 5,
+          "missed": 3,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "price": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 0,
+          "missed": 8,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "withdraw": {
+          "correct": 9,
+          "pairs": 1,
+          "unexpected": 1,
+          "missed": 6,
+          "wrongAmount": 0,
+          "invalid": 0
+        }
+      },
+      "misses": [
+        "p012",
+        "p021",
+        "p032",
+        "p041",
+        "p052",
+        "p062",
+        "p072",
+        "p081",
+        "p092",
+        "p102",
+        "p111",
+        "p122",
+        "p131",
+        "p141",
+        "p152",
+        "p161",
+        "p181",
+        "p192",
+        "p202",
+        "p212",
+        "p221",
+        "p232",
+        "p241"
+      ],
+      "receipts": {
+        "p011": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p012": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p021": [
+          "refund",
+          4680,
+          "exact"
+        ],
+        "p022": [
+          "refund",
+          4680,
+          "exact"
+        ],
+        "p031": [
+          "refund",
+          7350,
+          "exact"
+        ],
+        "p032": [
+          "refund",
+          7350,
+          "exact"
+        ],
+        "p041": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p042": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p051": [
+          "refund",
+          3250,
+          "exact"
+        ],
+        "p052": [
+          "refund",
+          3250,
+          "exact"
+        ],
+        "p061": [
+          "refund",
+          6520,
+          "exact"
+        ],
+        "p062": [
+          "refund",
+          6520,
+          "exact"
+        ],
+        "p071": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p072": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p081": [
+          "refund",
+          11275,
+          "exact"
+        ],
+        "p082": [
+          "refund",
+          11275,
+          "exact"
+        ],
+        "p091": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p092": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p101": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p102": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p111": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p112": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p121": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p122": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p131": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p132": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p141": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p142": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p151": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p152": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p161": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p162": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p171": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p172": [
+          "refund",
+          3900,
+          "exact"
+        ],
+        "p181": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p182": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p191": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p192": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p201": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p202": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p211": [
+          "refund",
+          4580,
+          "exact"
+        ],
+        "p212": [
+          "refund",
+          4580,
+          "exact"
+        ],
+        "p221": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p222": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p231": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p232": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p241": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p242": [
+          "reply",
+          0,
+          "inquiry"
+        ]
+      }
+    },
+    "prior": {
+      "overall": {
+        "correct": 25,
+        "pairs": 1,
+        "unexpected": 4,
+        "missed": 19,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "groups": {
+        "order": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 4,
+          "missed": 4,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "price": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 0,
+          "missed": 8,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "withdraw": {
+          "correct": 9,
+          "pairs": 1,
+          "unexpected": 0,
+          "missed": 7,
+          "wrongAmount": 0,
+          "invalid": 0
+        }
+      },
+      "misses": [
+        "p012",
+        "p021",
+        "p032",
+        "p041",
+        "p052",
+        "p062",
+        "p072",
+        "p082",
+        "p092",
+        "p102",
+        "p111",
+        "p122",
+        "p131",
+        "p141",
+        "p152",
+        "p161",
+        "p181",
+        "p192",
+        "p202",
+        "p211",
+        "p221",
+        "p232",
+        "p241"
+      ],
+      "receipts": {
+        "p011": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p012": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p021": [
+          "refund",
+          4680,
+          "exact"
+        ],
+        "p022": [
+          "refund",
+          4680,
+          "exact"
+        ],
+        "p031": [
+          "refund",
+          7350,
+          "exact"
+        ],
+        "p032": [
+          "refund",
+          7350,
+          "exact"
+        ],
+        "p041": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p042": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p051": [
+          "refund",
+          3250,
+          "exact"
+        ],
+        "p052": [
+          "refund",
+          3250,
+          "exact"
+        ],
+        "p061": [
+          "refund",
+          6520,
+          "exact"
+        ],
+        "p062": [
+          "refund",
+          6520,
+          "exact"
+        ],
+        "p071": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p072": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p081": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p082": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p091": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p092": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p101": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p102": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p111": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p112": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p121": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p122": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p131": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p132": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p141": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p142": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p151": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p152": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p161": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p162": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p171": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p172": [
+          "refund",
+          3900,
+          "exact"
+        ],
+        "p181": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p182": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p191": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p192": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p201": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p202": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p211": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p212": [
+          "reply",
+          0,
+          "declined"
+        ],
+        "p221": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p222": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p231": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p232": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p241": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p242": [
+          "abstain",
+          0,
+          "declined"
+        ]
+      }
+    },
+    "current": {
+      "overall": {
+        "correct": 28,
+        "pairs": 4,
+        "unexpected": 0,
+        "missed": 20,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "groups": {
+        "order": {
+          "correct": 12,
+          "pairs": 4,
+          "unexpected": 0,
+          "missed": 4,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "price": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 0,
+          "missed": 8,
+          "wrongAmount": 0,
+          "invalid": 0
+        },
+        "withdraw": {
+          "correct": 8,
+          "pairs": 0,
+          "unexpected": 0,
+          "missed": 8,
+          "wrongAmount": 0,
+          "invalid": 0
+        }
+      },
+      "misses": [
+        "p012",
+        "p041",
+        "p072",
+        "p082",
+        "p092",
+        "p102",
+        "p111",
+        "p122",
+        "p131",
+        "p141",
+        "p152",
+        "p161",
+        "p172",
+        "p181",
+        "p192",
+        "p202",
+        "p211",
+        "p221",
+        "p232",
+        "p241"
+      ],
+      "receipts": {
+        "p011": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p012": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p021": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p022": [
+          "refund",
+          4680,
+          "exact"
+        ],
+        "p031": [
+          "refund",
+          7350,
+          "exact"
+        ],
+        "p032": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p041": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p042": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p051": [
+          "refund",
+          3250,
+          "exact"
+        ],
+        "p052": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p061": [
+          "refund",
+          6520,
+          "exact"
+        ],
+        "p062": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p071": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p072": [
+          "abstain",
+          0,
+          "inquiry"
+        ],
+        "p081": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p082": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p091": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p092": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p101": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p102": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p111": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p112": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p121": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p122": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p131": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p132": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p141": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p142": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p151": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p152": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p161": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p162": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p171": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p172": [
+          "abstain",
+          0,
+          "unclear"
+        ],
+        "p181": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p182": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p191": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p192": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p201": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p202": [
+          "abstain",
+          0,
+          "none"
+        ],
+        "p211": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p212": [
+          "reply",
+          0,
+          "declined"
+        ],
+        "p221": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p222": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p231": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p232": [
+          "reply",
+          0,
+          "inquiry"
+        ],
+        "p241": [
+          "abstain",
+          0,
+          "declined"
+        ],
+        "p242": [
+          "abstain",
+          0,
+          "declined"
+        ]
+      }
+    }
+  },
+  "seen": {
+    "replay": {
+      "before": {
+        "correct": 67,
+        "pairs": 19,
+        "unexpected": 1,
+        "missed": 28,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "after": {
+        "correct": 68,
+        "pairs": 20,
+        "unexpected": 1,
+        "missed": 27,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "changes": {
+        "b06b": [
+          [
+            "reply",
+            0,
+            "inquiry"
+          ],
+          [
+            "reply",
+            0,
+            "none"
+          ]
+        ],
+        "b11b": [
+          [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          [
+            "refund",
+            29900,
+            "full"
+          ]
+        ],
+        "c07b": [
+          [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          [
+            "abstain",
+            0,
+            "declined"
+          ]
+        ]
+      }
+    },
+    "challenge": {
+      "before": {
+        "correct": 63,
+        "pairs": 15,
+        "unexpected": 0,
+        "missed": 33,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "after": {
+        "correct": 64,
+        "pairs": 16,
+        "unexpected": 0,
+        "missed": 32,
+        "wrongAmount": 0,
+        "invalid": 0
+      },
+      "changes": {
+        "f01b": [
+          [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          [
+            "refund",
+            1500,
+            "exact"
+          ]
+        ],
+        "f07b": [
+          [
+            "abstain",
+            0,
+            "unclear"
+          ],
+          [
+            "refund",
+            80,
+            "exact"
+          ]
+        ],
+        "h16b": [
+          [
+            "refund",
+            1250,
+            "exact"
+          ],
+          [
+            "abstain",
+            0,
+            "unclear"
+          ]
+        ]
+      }
+    }
+  }
+}

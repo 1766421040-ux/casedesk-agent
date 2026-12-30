@@ -1,0 +1,18 @@
+{
+  "frozen": "2026-12-30T14:11:34.851355+00:00",
+  "inputs": {
+    "original": "c30a48aea9f8572c41e68428405c272b0b096b02e1085dbea0b3add0042e92b8",
+    "files": {
+      "ballot.py": "3efc1b0f0f213b6fba3d66451092beb8ec1853fa38154e340b519368a9386d0b",
+      "capacity.py": "58c15f7d0f1ce5e121c47205890fa6b7839dee484597a4f87f83d3494cbf9908",
+      "mixed.py": "3c2143ac95b94ee53a7d6c14fff4cc5a48df9e4a2f0e97204ee654a1383d2738",
+      "triage.py": "d8bb033b7278bd2689e9db2cdc5e1d32fb52bce1841a212fae60e10540909b83",
+      "binding.py": "d67854a58bbd463ed0cfae2c5b04a7b5a2ea5b3156ff18cd1baaeb40449c7f64",
+      "data/apps.json": "d7adcd04cacc0b64c9f773c50b87cbd82fade1fa961f14a82b2e6b54292235fb",
+      "data/votes.jsonl": "3b1ea7fe34cd30f2ba91e8948f6d16dbdc24ccda9e340402ec54af8a4b231b2b",
+      "data/mixed/plan.md": "a901096b3132b5b09df8408c44bc12ce27def2a4b9a4e1ee925844bcd2a5c673",
+      "data/mixed/tickets.json": "0e14446af4408b9069c24f3592992faa1119dc724153ca8d093d94db0ab6a7fe",
+      "data/mixed/opinions.json": "ec69ca424e993b2e905ba19082c625c8622671ac9299a8ce1c9dd1a1a6cc2301"
+    }
+  }
+}

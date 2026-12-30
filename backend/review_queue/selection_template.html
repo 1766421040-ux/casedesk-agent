@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>CaseDesk · 抽查名额怎么分</title>
+<style>
+:root{font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;
+  --ink:#172e45;--muted:#53667a;--line:#d6e0ea;--teal:#006953;--blue:#214ca3;--paper:#f4f7fa;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0}
+main{max-width:1080px;margin:auto;padding:22px}
+header,.flex,label,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:13px;color:var(--blue);font-weight:650}
+h1{font-size:clamp(22px,3.4vw,33px);margin:9px 0 4px;line-height:1.3}
+h2{font-size:17px;margin:0 0 8px}
+p{margin:6px 0 0}
+button,select{color:var(--ink);background:white;font:inherit;border:1px solid #b7c6d4;border-radius:7px;cursor:pointer}
+button{padding:5px 12px}
+button:hover,button:focus-visible{background:#eef4ff}
+input,select{width:100%;accent-color:var(--blue);cursor:pointer;margin:0}
+input{height:32px;display:block}
+select{padding:7px 6px;min-height:40px}
+:focus-visible{outline:3px solid #dc8215;outline-offset:2px}
+section,article{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}
+.controls{display:grid;grid-template-columns:1fr 1.28fr 1fr 1fr;gap:12px 20px;margin-top:16px}
+label{font-size:14px;font-weight:600;margin-bottom:5px}
+output{font-size:17px;color:var(--blue);font-weight:700}
+.numbers,.columns{display:grid;gap:14px;margin-top:14px}
+.numbers{grid-template-columns:repeat(3,1fr)}
+.numbers h2{font-size:14px;font-weight:600;margin-bottom:0}
+.numbers strong{font-size:clamp(26px,3.7vw,38px);line-height:1.35;color:var(--ink);letter-spacing:-.03em}
+.numbers article:first-child{background:#e2f6ef;border-color:#b2e0d4;color:var(--teal)}
+#found{color:var(--teal)}
+#bias{color:#914311}
+small,.note,.numbers p,footer{font-size:13px;color:var(--muted)}
+.columns{grid-template-columns:1fr 1fr}
+#compare{display:grid;gap:3px}
+#compare button{display:grid;grid-template-columns:9.6em 1fr 3.3em;align-items:center;gap:9px;
+  padding:7px;font-size:14px;text-align:left;border-color:transparent}
+#compare button[aria-pressed=true]{border-color:#8db0eb;color:var(--blue);background:#edf4ff}
+.track{display:block;background:#ebf0f5;height:9px;border-radius:3px}
+.bar{display:block;background:#7094bc;border-radius:3px;height:100%}
+[aria-pressed=true] .bar{background:var(--blue)}
+#compare b{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 3px;border-bottom:1px solid #e2e9f0}
+th{color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:last-child{font-weight:650;color:var(--teal)}
+#explain{margin-top:14px;border-left:3px solid var(--teal);padding-left:12px}
+details{margin:14px 0 0;border:1px solid var(--line);border-radius:9px;background:white;padding:13px 16px}
+summary{cursor:pointer;font-weight:600}
+footer{align-items:start;margin:13px 0 0;flex-wrap:wrap;gap:5px}
+@media(max-width:800px){
+  main{padding:16px}.controls{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}
+  .numbers{gap:8px}article{padding:12px}
+}
+@media(max-width:550px){
+  main{padding:12px}section,article,details{padding:13px}.controls{gap:10px 13px}
+  .numbers{grid-template-columns:1fr}.numbers article{display:grid;grid-template-columns:1fr auto;align-items:center;
+    column-gap:10px;padding:9px 13px}.numbers strong{text-align:right}.numbers p{grid-column:1/-1;margin:0}
+  #compare button{font-size:13px;grid-template-columns:9em 1fr 3.2em;gap:6px;padding:6px 4px}
+  select,table{font-size:13px}.flex{align-items:flex-start;flex-direction:column;gap:0}
+  header{font-size:12px}td,th{padding:6px 2px}
+}
+@media(max-width:390px){.controls{grid-template-columns:1fr}input{height:24px}label{margin-bottom:2px}.numbers strong{font-size:23px}.numbers h2{font-size:13px}#formats table{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>CaseDesk　/　退款复核</span><button type="button" id="reset">回到示例</button></header>
+<h1>抽查 <span id="k">8</span> 张，能找到多少漏单？</h1>
+<p id="context"></p>
+<section class="controls" aria-label="分配额外复核名额">
+<div><label for="split">工单批次</label><select id="split">
+  <option value="mixed">混合售后</option><option value="replay">第一组 · 开发</option><option value="challenge">第二组 · 新编</option>
+</select></div>
+<div><label for="policy">排序依据</label><select id="policy"></select></div>
+<div><label for="slots">额外名额 <output id="budget" for="slots"></output></label>
+  <input type="range" id="slots" min="1" max="16" value="8"></div>
+<div><label for="reserve">留给随机抽查 <output id="random" for="reserve"></output></label>
+  <input type="range" id="reserve" min="0" max="8" value="0"></div>
+</section>
+<div class="numbers" aria-live="polite">
+<article><h2>预计找到的漏单（张）</h2><strong id="found"></strong><p id="allocation"></p></article>
+<article><h2>直接按比例外推的偏差（张）</h2><strong id="bias"></strong><p id="naive"></p></article>
+<article><h2>加权估计的均方根误差（张）</h2><strong id="rmse"></strong><p id="precision"></p></article>
+</div>
+<div class="columns">
+<section>
+<div class="flex"><h2>同一预算，换个排序试试</h2><small>预计查出的张数</small></div>
+<div id="compare"></div>
+<p class="note">点击任一行切换。模型只读工单正文。第二次把菜单选项倒过来问，最多生成 1 个或 4 个词元。</p>
+</section>
+<section>
+<h2>看哪些工单</h2>
+<table><thead><tr><th>按顺序抽查</th><th>工单</th><th>漏单</th><th>优先抽取</th></tr></thead><tbody id="tiers"></tbody></table>
+<p id="explain"></p>
+<p class="note">同档随机打散。留出的随机名额从全部余下工单中抽取，不重复。漏单数来自事后核对，排序时不可见。</p>
+</section>
+</div>
+<details open><summary>合并两次判断后，要复查几张？</summary>
+<div id="formats"></div>
+<p class="note">每张问两次，含已建审批的工单。有效和无效按回答次数计，复查按工单数计。若任一次输出无效，该工单会被提示复查。最后一列按覆盖的错误数和全部错误数计，含误建审批。</p>
+</details>
+<details><summary>怎样从样本估算整批漏了多少张？</summary>
+<p>先核实优先抽到的工单，其中有 a 张漏单。还剩 M 张工单，再等概率抽 r 张，发现 b 张漏单。用 a + M × b ÷ r 估算总数。先查到的漏单按实际张数计，只有随机部分需要放大。</p>
+<p>这里用全批已知的参考答案计算不同抽法的长期平均表现。偏差是平均估计与实际漏单总数之差。均方根误差还会受到抽样波动影响。它不能作为某一次抽查的误差上限。</p>
+</details>
+<footer><span>三批工单均为合成数据，结果只适用于这些样本。</span><span>离线复盘，不建审批，不执行支付。</span></footer>
+</main>
+<script id="records" type="application/json">__QUEUES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("records").textContent);
+const names={"double-1":"问两次 · 1 词元","single-1":"问一次 · 1 词元","double-4":"问两次 · 4 词元",
+             "single-4":"问一次 · 4 词元",rules:"正文规则",price:"有金额优先",random:"全部随机"};
+const tiers={double:["两次建议申请","一次建议申请","有判断不明","均未建议申请"],
+  single:["建议申请","判断不明","未建议申请"],rules:["明确申请","范围待核","条件未定","无当前申请"],
+  price:["有候选金额","无候选金额"],random:["所有工单"]};
+function add(parent,tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  parent.append(node);
+  return node;
+}
+const buttons={};
+for(const [key,title] of Object.entries(names)){
+  $("policy").add(new Option(title,key));
+  const btn=add($("compare"),"button");
+  btn.onclick=()=>{$("policy").value=key;draw()};
+  add(btn,"span",title);
+  buttons[key]={btn,bar:add(add(btn,"span",undefined,"track"),"span",undefined,"bar"),label:add(btn,"b")};
+}
+function formats(batch){
+  const el=$("formats");
+  el.replaceChildren();
+  const table=add(el,"table"), head=add(add(table,"thead"),"tr");
+  for(const h of ["上限","有效","无效","需复查","覆盖错误"])add(head,"th",h);
+  const body=add(table,"tbody");
+  for(const cap of [4,1]){
+    const tr=add(body,"tr"), v=batch.valid[cap], f=batch.flags[cap];
+    for(const cell of [cap+" 词元",v,batch.messages*2-v,f.check,f.caught+" / "+f.errors])add(tr,"td",cell);
+  }
+}
+function draw(){
+  const k=+$("slots").value, batch=data[$("split").value], key=$("policy").value;
+  $("reserve").max=k;
+  const r=+$("reserve").value, policy=batch.policies[key];
+  const [found,bias,rmse]=policy.results[k][r];
+  $("k").textContent=k;
+  $("budget").value=k;
+  $("random").value=r;
+  $("context").textContent=`${batch.messages} 张工单中有 ${batch.messages-batch.pool} 张已交主管。其余 ${batch.pool} 张里有 ${batch.missed} 张应建审批却漏了。`;
+  $("found").textContent=found;
+  $("bias").textContent=bias;
+  $("rmse").textContent=rmse;
+  $("allocation").textContent=(key==="random"||r===k) ? `全部随机抽 ${k} 张。` :
+    r ? `优先抽 ${k-r} 张，剩余随机抽 ${r} 张。` : `按优先级抽 ${k} 张，同档随机选。`;
+  $("naive").textContent=`平均会报 ${(batch.missed+Number(bias)).toFixed(2)} 张，实际 ${batch.missed} 张。`;
+  $("precision").textContent=r?"用随机部分推算余下工单。":"未留随机名额，按约定不估算。";
+  for(const [name,b] of Object.entries(buttons)){
+    const v=batch.policies[name].results[k][r][0];
+    b.label.textContent=v;
+    b.btn.setAttribute("aria-pressed",String(key===name));
+    b.bar.style.width=(100*Number(v)/Math.min(k,batch.missed))+"%";
+  }
+  const rows=$("tiers");
+  rows.replaceChildren();
+  let needed=k-r;
+  for(const [i,n,t] of policy.tiers){
+    const tr=add(rows,"tr"), take=Math.min(needed,n);
+    for(const cell of [tiers[key.split("-")[0]][i],n,t,take])add(tr,"td",cell);
+    needed-=take;
+  }
+  const [,n,t]=policy.tiers[0];
+  const random=batch.policies.random.results[k][r][0];
+  $("explain").textContent=(!r && k<=n) ?
+    `首档 ${n} 张中有 ${t} 张漏单。抽 ${k} 张，预计找到 ${k} × ${t} ÷ ${n} ≈ ${found} 张。` :
+    `全部随机抽 ${k} 张，预计找到 ${random} 张。按当前分配，预计找到 ${found} 张。`;
+  formats(batch);
+}
+for(const id of ["split","policy","slots","reserve"]){$(id).oninput=draw;$(id).onchange=draw}
+$("reset").onclick=()=>{
+  $("split").value="mixed";$("policy").value="double-1";
+  $("slots").value=8;$("reserve").value=0;draw();
+};
+$("reset").click();
+</script>
+</body>
+</html>

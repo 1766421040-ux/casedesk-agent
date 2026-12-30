@@ -1,0 +1,29 @@
+{
+  "frozen": "2026-12-30T13:30:14.041794+00:00",
+  "files": {
+    "local_eval/run.py": "cf91ef931e09a660a59dbe3cb55c15efd61b9783adf6696f73d10b4ee209bc1d",
+    "local_eval/trial.py": "2c3a6d2cb178974acd4bbbb6b8862a698b55261a55f5adf128999be2f49df7ce",
+    "local_eval/worker.py": "a7a8b1d18256213e54ad4d0dddf562395ac24e399be84a746ceb6259c4627335",
+    "local_eval/evidence/manifest.json": "023983fa926fd774f3b0a611c7661716507e9034a652e624bf6e13079cf99297",
+    "app/refund_request.py": "b45d36b7bf968215469d314c9af4911abf0cd3b0959e9d67ed660cbca28aa984",
+    "assist/amount.py": "24666ffd4f2cbe8cd2d6348a2883a5045cb5fac8a5482841ed1320cd71a47d18",
+    "workbench/refund_request.py": "691e13ab7d712ae2762fe4d5afc290687eb8720abd605889515253e6942545bb",
+    "assist_eval/deployment/lock.json": "d17a907703d8e4442b7c33ea49407d48d1ddaf73556c7bb68bf02b850276326a",
+    "app/db.py": "01016be1f529b7f484abcf06ed34a3349b36018884af3c58f36b7909d3a19dce",
+    "app/agent.py": "d7f041377bb63caa6a562995ee331386fe8f4de801297b237288794b8edd19ba",
+    "app/agent_tools.py": "49799a0f43bdfacf8c2e5d6b47463bf92ff88189bd92708f3ffcf4f7c2e1fa24",
+    "app/main.py": "391860be44f002e58a5c5a56dc4187eeee0b12e48e84b9ac411b9a5434deb191",
+    "app/handoff.py": "e84f94b684dd64aed6849b36dee37dfedd061c367ed3669e8013306f91dad371",
+    "workbench/__init__.py": "40412ba21c389c358321637f8b099326e605fffd91241e2f94ca7b4f0638d73d",
+    "workbench/routes.py": "de8cee232d5ce809c35732f72193274fa2cf9d1aa6f2bf74230e676878997377",
+    "review_queue/intent.py": "e948e71b74ea261ef9cf9ca7546d2381d9eb774737ff5d5b91b47e8e75c40959",
+    "review_queue/experiment.py": "4e717f346f49cf232d8768945fe8458f1811e8c7e20dddba3ce143c9bc4caa7d",
+    "review_queue/score.py": "3e3b8e9edf88f8af3025d379fdaa90fb90f2bdae01817767bd165eac89f0dbef",
+    "review_queue/replay.py": "adc9640df9c146ee93f7ce616c954e8b3a2860c90b4629c33c077d7445850ccf",
+    "review_queue/plan.md": "0e0e01ca2b71d784b8368b8ff6d94e0959e54f5374e4dd3cd1539cfb1dd81050",
+    "review_queue/rubric.md": "5558eef51bc9d4a24eb912f1462dc710471ef4c0b3ba9fad27a9d4ccdd4e9a0b",
+    "review_queue/data/opinions.json": "99e6d52d2ee75823b1c6ee6ff7c0b6dca4312ffebd27227516aa5f47af74bcb2",
+    "review_queue/data/replay.tsv": "97df309da1107eba95b654a459bd26514ab9833a23f6e844988b825d3d220dcb",
+    "review_queue/data/challenge.tsv": "1e8a47c5a942dd4638bc2949786f0b493d61413ff8f7478205bf838a18194591"
+  }
+}

@@ -38,14 +38,19 @@ with urllib.request.urlopen(base, timeout=10) as response:
 login = request("/api/auth/login", {"email": "agent@harbor.demo", "password": "DemoPass!2026"})
 token = login["token"]
 try:
+    page = request("/api/reviews?limit=1", token=token)
+    assert page["limit"] == 1 and len(page["items"]) <= 1
     if args.verify:
         saved = json.loads(Path(args.state).read_text())
         result = request(f"/api/tickets/{saved['ticketId']}", token=token)
         assert result["ticket"]["subject"] == saved["subject"]
+        check = request(f"/api/tickets/{saved['ticketId']}/preview", token=token)
+        assert check["ticketVersion"] == result["ticket"]["version"]
+        assert check["preview"]["orderId"] == "HARBOR-1004"
         assert result["runs"][0]["id"] == saved["runId"]
         assert result["runs"][0]["status"] == "completed"
         assert len(result["history"]) >= 3
-        print("PASS: frontend, proxy, saved ticket, run and history survived backend restart")
+        print("PASS: frontend, proxy, workbench, saved ticket, run and history survived backend restart")
     else:
         subject = "Container persistence " + uuid.uuid4().hex[:8]
         ticket = request("/api/tickets", {"subject": subject, "description": "请查询物流配送状态并提供当前政策说明。", "customerName": "CI demo", "orderId": "HARBOR-1004"}, token)["ticket"]

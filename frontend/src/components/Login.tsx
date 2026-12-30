@@ -39,43 +39,43 @@ export function Login({ onLogin }: { onLogin: (s: Session) => void }) {
           CaseDesk<span className="brand-beta">LAB</span>
         </div>
         <div className="login-copy">
-          <span className="eyebrow light">SUPPORT, WITH EVIDENCE.</span>
+          <span className="eyebrow light">售后工单演示</span>
           <h1>
-            让每一次处理，
+            耳机实付 299 元，
             <br />
-            都有据可循。
+            申请退差价 55.50 元。
           </h1>
           <p>
-            从客户问题到可执行方案。
-            <br />让 Agent 负责查证，让人掌握决定。
+            同一张工单上，可以对照客户原话、审批金额和商家回执。
+            <br />
+            用客服账号试填退差价工单，再换主管账号审批。
           </p>
           <div className="story-steps">
             <span>
               <BookOpen size={17} />
-              检索依据
+              查订单与政策
             </span>
             <ArrowRight size={16} />
             <span>
               <Sparkles size={17} />
-              形成方案
+              提交 55.50 元
             </span>
             <ArrowRight size={16} />
             <span>
               <ShieldCheck size={17} />
-              审批执行
+              审批与对账
             </span>
           </div>
         </div>
         <div className="story-footer">
-          <span>01 / CASE OPERATIONS</span>
-          <span>可审计的售后 Agent</span>
+          <span>极光数码 · 售后服务</span>
+          <span>仅使用合成数据</span>
         </div>
       </section>
       <section className="login-panel">
         <div className="login-card">
-          <span className="eyebrow">WORKSPACE ACCESS</span>
           <h2>进入工作台</h2>
-          <p className="muted">选择一个演示身份，体验完整的工单处理流程。</p>
+          <p className="muted">选客服查看工单，或选主管处理待审批的退款。</p>
           <div className="account-tabs">
             <button
               className={email.startsWith("agent@aurora") ? "active" : ""}
@@ -138,14 +138,14 @@ export function Login({ onLogin }: { onLogin: (s: Session) => void }) {
             <div>
               <strong>本地演示环境</strong>
               <p>
-                使用合成工单与模拟退款，不涉及真实客户或资金。默认模型为确定性演示模式。
+                默认使用本地规则处理合成工单。退款只在两个模拟账本之间核对。
               </p>
             </div>
           </div>
           <p className="login-hint">
             演示密码：DemoPass!2026
             <br />
-            客服提出方案，主管审批；两个租户的数据彼此隔离。
+            切换租户后只能看到对应商家的工单。
           </p>
         </div>
       </section>

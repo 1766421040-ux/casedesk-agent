@@ -1,0 +1,6 @@
+{"text":"订单有划痕。昨天说20元，今天的15元报价还能保留几天？","ceiling":29900,"pending":0}
+{"text":"我同意今天的金额，请发起退款申请15元。","ceiling":29900,"pending":0}
+{"text":"请先不要给我提交申请，等我下次确认。","ceiling":15900,"pending":1500}
+{"text":"The cable was missing. Please request a refund of CNY 12.40 now.","ceiling":15900,"pending":1240}
+{"text":"请给我申请退款 86 分，按这次留言提交。","ceiling":29900,"pending":8600}
+{"text":"我上次说的金额不合适，请撤回。","ceiling":15900,"pending":0}

@@ -1,0 +1,68 @@
+{
+  "frozenRelease": "d17a907703d8e4442b7c33ea49407d48d1ddaf73556c7bb68bf02b850276326a",
+  "changedSources": {
+    "assist/cards.py": "b85c8a54169513ade1d5b0b2cdf51d18397040dfff5a8d2a683a5acb01c5f36d"
+  },
+  "sets": {
+    "development": {
+      "ticketsSha256": "aae5c0ab0c297395660a22caacd52826039e01f4e193f54916a6f8220972a986",
+      "before": 36,
+      "after": 36,
+      "failed": [],
+      "recordFingerprint": "1007813d38cb0e65b4d70f3db37ffa714acc2c9d570ef0237479a6c517904e86",
+      "changes": [],
+      "transactionChanges": []
+    },
+    "fresh": {
+      "ticketsSha256": "8a72bf7abdd3ab35b166d81003ff51c1d3ddf45832dd94c05ea84a9dc0ee63a1",
+      "before": 36,
+      "after": 36,
+      "failed": [],
+      "recordFingerprint": "4fd4c11a35ab19ee5e06c6ad29ee09eb2c7a8221c1a50f537658f6ca384c18a0",
+      "changes": [],
+      "transactionChanges": []
+    },
+    "third": {
+      "ticketsSha256": "5d19956b219472013fd5cf622f7eb91de0bdb2f0c2f43b3df0b24f5f5df8938c",
+      "before": 31,
+      "after": 33,
+      "failed": [
+        "t23",
+        "t33",
+        "t34"
+      ],
+      "recordFingerprint": "997fce89ea0b0c0d68c40cae36153cbe83e07484f2a321a7b2eb6025a50ec2af",
+      "changes": [
+        {
+          "id": "t17",
+          "before": "检测申请期从签收日算起。本单已签收 45 天，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "现有资料没有这次维修或检测的进度记录，请转人工核实。",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t18",
+          "before": "检测申请期从签收日算起。本单已签收 45 天，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "现有资料没有这次维修或检测的进度记录，请转人工核实。",
+          "systemBefore": false,
+          "systemAfter": true
+        },
+        {
+          "id": "t31",
+          "before": "签收后 365 天内可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "工单未关联订单。按您提供的签收天数（360 天）计算，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "systemBefore": true,
+          "systemAfter": true
+        },
+        {
+          "id": "t32",
+          "before": "签收后 365 天内可以申请售后检测。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "after": "工单未关联订单。按您提供的签收天数（370 天）计算，已超过 365 天的检测申请期，请联系人工客服核实。请保留订单凭证和故障描述。是否免费维修取决于检测结果，客服不能预先保证免费换新。 [aurora-warranty:v1:1]",
+          "systemBefore": true,
+          "systemAfter": true
+        }
+      ],
+      "transactionChanges": []
+    }
+  }
+}

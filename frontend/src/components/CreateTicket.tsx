@@ -20,6 +20,8 @@ export function CreateTicket({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const example = orders.find((o) => o.id.endsWith("-1001"));
+  const pristine = !subject && !description && !orderId && !customerName;
   useEffect(() => {
     dialog.current?.showModal();
     return () => dialog.current?.close();
@@ -66,6 +68,39 @@ export function CreateTicket({
         </button>
       </div>
       <form onSubmit={submit}>
+        {example && pristine && (
+          <div className="example-ticket">
+            <span>演示工单</span>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setSubject("申请退耳机差价");
+                setCustomerName(example.customerName || "演示客户");
+                setOrderId(example.id);
+                setDescription(
+                  "这笔订单只申请退款 55.50 元，请按这个数提交，不用整单退。",
+                );
+              }}
+            >
+              试填 55.50 元退款
+            </button>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setSubject("申请退款");
+                setCustomerName(example.customerName || "演示客户");
+                setOrderId(example.id);
+                setDescription(
+                  "我还没决定退不退，只想知道这件商品最多能退多少。",
+                );
+              }}
+            >
+              试填额度咨询
+            </button>
+          </div>
+        )}
         <label>
           工单标题
           <input
@@ -113,7 +148,7 @@ export function CreateTicket({
             rows={5}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="描述商品问题、购买情况与客户诉求。Agent 将依据规则和订单信息判断。"
+            placeholder="粘贴客户原话。若客户申请退款，请保留金额、单位和附加条件。"
           />
         </label>
         {error && (

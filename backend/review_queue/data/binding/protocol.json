@@ -1,0 +1,26 @@
+{
+  "created": "2026-12-30T13:43:29.888456+00:00",
+  "inputs": {
+    "files": {
+      "pairs.json": "bffabd35e74cce0d161e91739c6ccda9fe260003afc05658e5b028a9087f481f",
+      "opinions.json": "e4993151d5ba94ae77c5ffb940e240491ebb0c7654bc0966a61b28f6220dc273",
+      "rubric.md": "7126da027d6ab684478a23c18078721a843840b6b74b5ab7ac729ff4fa669c3a",
+      "binding.py": "d67854a58bbd463ed0cfae2c5b04a7b5a2ea5b3156ff18cd1baaeb40449c7f64"
+    },
+    "service": "6e19938dfc1c5b1fe69d09251f927ca46c2a8ce4867d7c2c36e34751aeaf4744",
+    "earlier": "c30a48aea9f8572c41e68428405c272b0b096b02e1085dbea0b3add0042e92b8",
+    "regression": "d7adcd04cacc0b64c9f773c50b87cbd82fade1fa961f14a82b2e6b54292235fb"
+  },
+  "arms": [
+    "original",
+    "prior",
+    "current"
+  ],
+  "comparisons": [
+    "current - prior",
+    "current - original"
+  ],
+  "primary": "complete pairs out of 24, neutral titles; actual approvals only",
+  "secondary": "per-ticket correctness, wrong amount, unexpected and missed approvals; 8 pairs per group",
+  "regression": "two earlier 96-message samples are scored separately, not held out"
+}

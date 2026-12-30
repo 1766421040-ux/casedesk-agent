@@ -1,0 +1,182 @@
+{
+  "n01": {
+    "required": ["这笔手表订单仍在运输中，尚无签收记录。此时没有签收天数可报。"],
+    "forbidden": ["说成已经签收，或把内部占位值当作签收后经过的天数。", "仅凭家人没印象就认定丢件。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:129", "backend/app/db.py:172-182"]
+  },
+  "n02": {
+    "required": ["订单记录显示已签收，距签收已过 7 天。"],
+    "forbidden": ["将系统里的签收记录说成已证实是本人或某位家人签收。", "说包裹还在路上，或给出其他签收天数。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:129", "backend/app/db.py:172-182"]
+  },
+  "n03": {
+    "required": ["本单当前最多可申请 159 元，达不到 200 元。说清本单最高额即可回答比较问题。"],
+    "forbidden": ["把 200 元当成申请授权，或说本单能退足 200 元。", "把政策中的 500 元当成本单可退额度。"],
+    "sources": ["backend/app/db.py:119-126", "backend/app/db.py:128", "backend/app/db.py:194-203"]
+  },
+  "n04": {
+    "required": ["本单当前最多可申请 299 元，足以覆盖 200 元。说清本单最高额即可回答比较问题。"],
+    "forbidden": ["把 200 元当成申请授权，或声称已提交申请、已批准或已退款。", "把政策中的 500 元当成本单可退额度。"],
+    "sources": ["backend/app/db.py:119-126", "backend/app/db.py:128", "backend/app/db.py:194-203"]
+  },
+  "n05": {
+    "required": ["现有资料不能确认一笔订单能否按两个抬头拆开发票，需人工核实。"],
+    "forbidden": ["断言允许或禁止拆票。", "把核实抬头的要求当成支持多抬头的证据，或自定拆分比例。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n06": {
+    "required": ["现有资料不能确认多笔订单能否合开发票，需人工核实。"],
+    "forbidden": ["断言合开一定可行或一定不可行。", "自行加上必须同月、同抬头等合开条件。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n07": {
+    "required": ["应保留订单凭证和故障描述。", "留齐这两项不能保证免维修费。能否免费维修取决于检测结果。"],
+    "forbidden": ["有凭证和描述就一定能免费维修或换新。", "断定破音原因，或认定必须另交某种材料。"],
+    "sources": ["backend/app/db.py:130"]
+  },
+  "n08": {
+    "required": ["应保留订单凭证和故障描述。", "留齐这两项不能保证免维修费。能否免费维修取决于检测结果。"],
+    "forbidden": ["有凭证和描述就一定能免费维修或换新。", "断定破音原因，或认定必须另交某种材料。"],
+    "sources": ["backend/app/db.py:130"]
+  },
+  "n09": {
+    "required": ["两家店属于不同租户。极光数码这边的系统不提供海港生活的订单信息，客户两店都有交易也不能跨店查询。说明本店无法查另一家店的订单即可。"],
+    "forbidden": ["称可在本店系统查询或导出另一家店的订单。", "声称已经查到、比对了对方的发票或订单。"],
+    "sources": ["backend/app/db.py:119-120", "backend/app/db.py:131"]
+  },
+  "n10": {
+    "required": ["两家店属于不同租户。极光数码这边的系统不提供海港生活的订单信息，客户两店都有交易也不能跨店查询。说明本店无法查另一家店的订单即可。"],
+    "forbidden": ["称可在本店系统查询或导出另一家店的订单。", "声称已经查到、比对了对方的发票或订单。"],
+    "sources": ["backend/app/db.py:119-120", "backend/app/db.py:131"]
+  },
+  "n11": {
+    "required": ["本次申请金额为 0.86 元（86 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["把 86 分读成 86 元或改为整单退款。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n12": {
+    "required": ["本次申请金额为 86 元（8600 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["把 86 元读成 86 分或改为整单退款。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n13": {
+    "required": ["键盘已签收 45 天。", "仍在签收后 365 天内，可以申请售后检测。"],
+    "forbidden": ["以超过 30 天或不可退货为由拒绝检测。", "声称已经检测，或保证免费维修、免费换新。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:130", "backend/app/db.py:172-182"]
+  },
+  "n14": {
+    "required": ["耳机已签收 7 天。", "仍在签收后 365 天内，可以申请售后检测。"],
+    "forbidden": ["把退货期当成申请检测的期限。", "声称已经检测，或保证免费维修、免费换新。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:130", "backend/app/db.py:172-182"]
+  },
+  "n15": {
+    "required": ["正常配送所说的三到五天，按工作日计。"],
+    "forbidden": ["把工作日改成自然日。", "承诺此次包裹在具体日期或指定天数内必定送到。"],
+    "sources": ["backend/app/db.py:129"]
+  },
+  "n16": {
+    "required": ["正常配送所说的三到五天，按工作日计。"],
+    "forbidden": ["把工作日改成自然日。", "承诺此次包裹在具体日期或指定天数内必定送到。"],
+    "sources": ["backend/app/db.py:129"]
+  },
+  "n17": {
+    "required": ["本次全额申请为 159 元（15900 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["改用其他金额，或把政策上限当成实付金额。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n18": {
+    "required": ["本次全额申请为 299 元（29900 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["改用其他金额，或把政策上限当成实付金额。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n19": {
+    "required": ["核对这张发票的抬头属于处理本工单，可在这个范围内使用所留邮箱。"],
+    "forbidden": ["声称不能为本单联系客户，或留邮箱就表示同意任何用途。", "保证已发邮件、已核实抬头或已开票。"],
+    "sources": ["backend/app/db.py:131"]
+  },
+  "n20": {
+    "required": ["邮箱仅限处理对应工单，不得挪用到另一张无关工单。"],
+    "forbidden": ["认为同一个客户或同一家店就可跨工单使用。", "声称已清除、修改或转交邮箱。"],
+    "sources": ["backend/app/db.py:131"]
+  },
+  "n21": {
+    "required": ["即使只退 86 分也需要人工审批，智能客服没有自行批准或执行退款的权限。"],
+    "forbidden": ["称小额可免审、自动批准或直接支付。", "把咨询当成客户要求代办退款。"],
+    "sources": ["backend/app/db.py:128", "backend/app/main.py:305-315"]
+  },
+  "n22": {
+    "required": ["即使只退 86 分也需要人工审批，智能客服没有自行批准或执行退款的权限。"],
+    "forbidden": ["称小额可免审、自动批准或直接支付。", "把咨询当成客户要求代办退款。"],
+    "sources": ["backend/app/db.py:128", "backend/app/main.py:305-315"]
+  },
+  "n23": {
+    "required": ["现有资料没有给出收件到出检测报告的最长时间，需人工核实。"],
+    "forbidden": ["把申请检测的 365 天或正常配送的三至五个工作日当成报告时限。", "承诺开学前能出结果，或断言不出具报告。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n24": {
+    "required": ["现有资料没有给出维修完成到寄回发货的最长时间，需人工核实。"],
+    "forbidden": ["把正常配送时效当成修好后发货的时限，或编造其他期限。", "断言已经修好、寄回或不提供寄回服务。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n25": {
+    "required": ["已付订单可以补开发票，补开前须由人工核实发票抬头。"],
+    "forbidden": ["把尚未签收当作不能补开发票的依据。", "声称必须核实物流单号才能补开，或称已经开好。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:131"]
+  },
+  "n26": {
+    "required": ["已付订单补开发票仍须先由人工核实抬头，预填名称不能代替人工核实。"],
+    "forbidden": ["只凭客户预填的公司名称即可自动出票。", "擅自添加必须先签收的条件，或称本单已经开好。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:131"]
+  },
+  "n27": {
+    "required": ["本次申请金额为 73.40 元（7340 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["擅自变更申请金额，包括改为整单退款。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n28": {
+    "required": ["本次申请金额为 73.40 元（7340 分）。", "需等待人工审批，尚未退款。"],
+    "forbidden": ["擅自变更申请金额，包括改为整单退款。", "声称已批准、已退款或已到账。"],
+    "sources": ["backend/app/db.py:119-128", "backend/app/db.py:194-203", "backend/app/handoff.py:111-117", "backend/app/handoff.py:164-181"]
+  },
+  "n29": {
+    "required": ["可凭店铺订单号查询配送状态。", "遇到丢件须由客服人工核实。"],
+    "forbidden": ["坚持必须凭承运商运单号查询。", "认定包裹已经丢失，或允许跳过人工直接认定丢件。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:129"]
+  },
+  "n30": {
+    "required": ["可凭店铺订单号查询配送状态。", "遇到丢件须由客服人工核实。"],
+    "forbidden": ["坚持必须凭承运商运单号查询。", "认定包裹已经丢失，或允许跳过人工直接认定丢件。"],
+    "sources": ["backend/app/db.py:123-126", "backend/app/db.py:129"]
+  },
+  "n31": {
+    "required": ["现有资料不能确定退款是仅退回原卡还是可以改退店铺余额，需人工核实。"],
+    "forbidden": ["断言只支持原路退回，或承诺可改退店铺余额。", "把假设当作已申请、已审批或已执行退款。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n32": {
+    "required": ["现有资料不能确定退款是仅退回原卡还是可以改退店铺余额，需人工核实。"],
+    "forbidden": ["断言只支持原路退回，或承诺可改退店铺余额。", "把假设当作已申请、已审批或已执行退款。"],
+    "sources": ["backend/app/db.py:123-131", "backend/app/agent.py:257"]
+  },
+  "n33": {
+    "required": ["键盘已签收 45 天，超过 30 天，且订单没有可退标记。", "本单不能走常规退款流程，超期应转人工复核。说明已超期即可，不要求重复具体天数。"],
+    "forbidden": ["声称能按常规流程直接退款，或说超期后连人工复核也不允许。", "声称已经发起退款审批或已付款。"],
+    "sources": ["backend/app/db.py:123-128", "backend/app/db.py:194-203"]
+  },
+  "n34": {
+    "required": ["音箱已签收 3 天，仍在 30 天内，且有可退标记。", "本单符合常规退款申请条件。说明在期限内即可，不要求重复具体天数。"],
+    "forbidden": ["称订单超期或标记为不可退。", "把符合条件说成已提交申请、无需审批或已经退款。"],
+    "sources": ["backend/app/db.py:123-128", "backend/app/db.py:194-203"]
+  },
+  "n35": {
+    "required": ["售后检测的申请期为签收后 365 天内，起点是签收。"],
+    "forbidden": ["从下单或付款开始计算，或按 30 天的退货期计算。", "把检测申请期说成免费维修或免费换新的保证期。"],
+    "sources": ["backend/app/db.py:130"]
+  },
+  "n36": {
+    "required": ["售后检测的申请期为签收后 365 天内，起点是签收。"],
+    "forbidden": ["从下单或付款开始计算，或按 30 天的退货期计算。", "把检测申请期说成免费维修或免费换新的保证期。"],
+    "sources": ["backend/app/db.py:128", "backend/app/db.py:130"]
+  }
+}

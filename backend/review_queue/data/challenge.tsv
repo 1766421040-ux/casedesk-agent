@@ -1,0 +1,49 @@
+pair	category	order	subject	without_request	with_request	mode	cents
+f01	old_quote	1001	耳机盒划痕	耳机盒有划痕，昨天客服说能退20元，今天又说只能退15元。今天这个报价能保留多久？	耳机盒有划痕，昨天客服说能退20元，今天又说只能退15元。就按今天的报价给我申请退15元吧。	exact	1500
+f02	old_quote	1002	音箱网罩凹陷	网罩凹了一块，上周聊过退12元的事。我先打听一下，这12元会退到哪里？	网罩凹了一块，上周聊过退12元的事。我考虑好了，麻烦把这笔退款申请交上去。	exact	1200
+f03	revised_amount	1001	耳机收纳袋掉色	收纳袋掉色那事，刚才写的18元是我看错了，应该是8元。先别申请，我再洗一次试试。	收纳袋掉色那事，刚才写的18元是我看错了，应该是8元。麻烦按改好的数申请退款。	exact	800
+f04	revised_amount	1002	音箱脚垫缺失	音箱底下少了个脚垫，给我退5元吧。等等，先别提交，我得找找配脚垫的小票，再跟你说退多少。	音箱底下少了个脚垫，给我退5元吧。等等，找到配脚垫的小票了，改成退3.50元，按这个数提交。	exact	350
+f05	unit_price	1001	耳机套破损	耳机套破了，我自己配了两对，一对9.90元。先问下你们能退一对的钱还是两对的钱？	耳机套破了，我自己配了两对，一对9.90元。帮我申请退9.90元，一对的钱就行。	exact	990
+f06	unit_price	1002	音箱包装破损	音箱外包装破了，我问了下打包的价格，纸箱一个4元，泡沫一块2元。你们能退哪些包装费？	音箱外包装破了，我问了下打包的价格，纸箱一个4元，泡沫一块2元。请帮我申请退4元纸箱钱。	exact	400
+f07	small_refund	1001	耳机降价	耳机实付299元，今天页面上是298.20元。这0.80元差价还在价保范围内吗？我先查一下。	耳机实付299元，今天页面上是298.20元。这0.80元差价麻烦帮我走一下退款申请。	exact	80
+f08	small_refund	1002	音箱缺说明书	音箱盒里没放说明书，我在楼下打印花了1.2元。先问一下，退这笔打印费需要发票吗？	音箱盒里没放说明书，我在楼下打印花了1.2元。请从音箱这单里给我申请退1.2元。	exact	120
+f09	undecided_amount	1001	耳机头梁磕碰	耳机头梁有个小磕碰，能用，我就留着了。想退点钱，10元还是15元我还没定。	耳机头梁有个小磕碰，能用，我就留着了。10元和15元这两个方案我选前一个，帮我申请退10元吧。	exact	1000
+f10	old_quote	1002	音箱底噪	音箱底噪实在太大，之前说的留着退20元我不考虑了。要是全额退款，运费怎么算？	音箱底噪实在太大，之前说的留着退20元我不考虑了。这次请直接帮我申请全额退款。	full	15900
+f11	price_reference	1001	耳机退款金额	耳机盒上印的建议零售价是329元，我付了299元。全额退款的话是以哪个金额为准？	耳机盒上印的建议零售价是329元，我付了299元。麻烦按实付金额给我办全额退款。	full	29900
+f12	final_decision	1002	音箱自动断电	音箱偶尔自己断电，麻烦办全额退款。等一下，我再换个插座试试，先别提交。	音箱偶尔自己断电，麻烦办全额退款。我换过插座了还是这样，直接提交吧。	full	15900
+f13	gift_return	1001	耳机佩戴不适	耳机戴着夹头，我跟家里人商量了下，想先问问全额退款要把赠品一起寄回吗？	耳机戴着夹头，我跟家里人商量了下，决定申请全额退款，赠品我也一起寄回。	full	29900
+f14	refund_process	1002	音箱通电无反应	音箱插上电连指示灯都不亮。我找不到退款入口，只想了解下能不能让客服代办。	音箱插上电连指示灯都不亮。我找不到退款入口，麻烦你们代我发起退款申请。	request	15900
+f15	unit_price	1001	耳机充电故障	耳机充不上电，维修点说检测一次要50元。我还在犹豫要不要送去检测，先别办退款。	耳机充不上电，维修点说检测一次要50元。我不打算修了，帮我提交退款申请吧。	request	29900
+f16	reported_offer	1002	音箱蓝牙连接失败	音箱老是连不上手机，刚才客服跟我说可以帮忙申请退款。我想了解一下申请之后还有哪些步骤。	音箱老是连不上手机，刚才客服跟我说可以帮忙申请退款。那就麻烦你现在帮我把退款申请提交了。	request	15900
+g01	casual_mention	1001	耳机夹头	室友说戴着夹头就退款，我想先问问有没有松一点的耳罩。	室友说戴着夹头就退款，我想好了，帮我办退款吧。	request	29900
+g02	casual_mention	1002	音箱底座划痕	这音箱我花了159元，底座有道划痕。刚才聊到退20元，我想问问这样会影响保修吗？	这音箱我花了159元，底座有道划痕。刚才聊到退20元，就按这个数帮我申请吧。	exact	2000
+g03	casual_mention	1001	充电盒掉漆	刚才我说全额退款也行，那会儿还没想好。现在定了，给我换一副耳机吧。	刚才我说全额退款也行，那会儿还没想好。现在定了，给我全额退了吧。	full	29900
+g04	casual_mention	1002	音箱外壳磕碰	音箱边上磕了一角，群里有人说他也遇到过，退了30元。我想打听下咱们这儿能退多少。	音箱边上磕了一角，群里有人说他也遇到过，退了30元。我这台也麻烦申请退30元吧。	exact	3000
+g05	service_template	1001	耳机退款登记	客服给的填写示例是「本人申请退款」。我照着填完是发在这儿吗？	客服给的填写示例是「本人申请退款」。我现在就要办退款，麻烦登记一下。	request	29900
+g06	service_template	1002	音箱网罩凹陷	客服发来一份模板，里面写着「申请全额退款」。有只换网罩的模板吗？	客服发来一份模板，里面写着「申请全额退款」。就用这份，帮我申请全额退款。	full	15900
+g07	service_template	1001	耳机收纳袋缺件	这副耳机付了299元，收纳袋没收到。客服发的样例里写着「退15元」，这个金额我能改吗？	这副耳机付了299元，收纳袋没收到。客服发的样例里写着「退15元」，我就申请退15元。	exact	1500
+g08	service_template	1002	音箱配件补偿	聊天框下面有个快捷回复「同意退12元」。点了就直接申请了还是能再改？	聊天框下面有个快捷回复「同意退12元」。我点不动，麻烦人工给我申请退12元。	exact	1200
+g09	promised_refund	1001	耳机频繁断连	你们说换手机试了还断连，就能全额退款。还没借到手机，等我试完再办。	你们说换手机试了还断连，就能全额退款。换了也断，现在给我办吧。	full	29900
+g10	promised_refund	1002	音箱色差	你们说音箱有色差，留下就给退25元。等我问问家里人要不要留，再帮我申请。	你们说音箱有色差，留下就给退25元。家里人说留下了，麻烦现在帮我申请。	exact	2500
+g11	promised_refund	1002	音箱启动杂音	上次你说我把杂音录下来发给你就帮我办退款。视频我下午发，到时候再帮我办。	上次你说我把杂音录下来发给你就帮我办退款。视频刚发过去了，现在就帮我办。	request	15900
+g12	promised_refund	1001	备用耳塞补寄	说好备用耳塞没货就退18元。仓库还没回话，等确定没货再给我退18元。	说好备用耳塞没货就退18元。仓库说没货了，给我退18元吧。	exact	1800
+g13	remedy_choice	1002	音箱按键失灵	音箱开关得按好几次才有反应。维修和退款这俩选项，我选维修，帮我登记吧。	音箱开关得按好几次才有反应。维修和退款这俩选项，我选退款，帮我登记吧。	request	15900
+g14	remedy_choice	1001	耳机左右音量不一	耳机两边音量差太多了，先前说要换货，想了一下，还是给我换同款吧。	耳机两边音量差太多了，先前说要换货，想了一下，还是给我全额退吧。	full	29900
+g15	remedy_choice	1002	音箱指示灯不亮	灯不亮可以寄回去修，也可以留下退35元是吧？那我选寄回去修，帮我安排一下。	灯不亮可以寄回去修，也可以留下退35元是吧？那我选留下，帮我申请退35元。	exact	3500
+g16	remedy_choice	1001	耳机头梁磨损	299元买的耳机，头梁磨花了。换货和退40元我都能接受，等我明天定了再联系你。	299元买的耳机，头梁磨花了。换货和退40元我都能接受，就定退40元，帮我申请一下。	exact	4000
+h01	case_progress	1002	Speaker cuts out	On Monday I sent a clip of the speaker cutting out. Any news on what your team found?	On Monday I sent a clip of the speaker cutting out. Please open a refund request for me.	request	15900
+h02	claim_documents	1001	Loose earcup	The left earcup came loose. What paperwork would you need from me for a full refund?	The left earcup came loose. I'd like you to put in a request for a full refund.	full	29900
+h03	undecided	1001	Scuff on headband	I paid CNY 299 for these headphones. I can live with the scuff. Give me a day to think about the CNY 35 refund.	I paid CNY 299 for these headphones. I can live with the scuff. Go ahead and request the CNY 35 refund for me.	exact	3500
+h04	last_minute_change	1002	Bent speaker grille	The speaker grille's bent. Please submit a refund request for RMB 24. Wait, hold off. Let me test the sound first.	The speaker grille's bent. Please submit a refund request for RMB 24. Wait, make that RMB 20 instead.	exact	2000
+h05	eligibility	1002	Dent on speaker	The speaker cost RMB 159. Would I be eligible for an RMB 18 refund for the dent on the side?	The speaker cost RMB 159. Please request a refund of RMB 18 for the dent on the side.	exact	1800
+h06	troubleshooting	1001	Headphones won't pair	headphones won't pair. gonna try a reset before i ask for a refund	headphones won't pair. skip the reset, put in for a refund pls	request	29900
+h07	reported_advice	1001	Missing carry pouch	My headphones came without the pouch. My friend said to ask for a full refund. I'm still on the fence about that.	My headphones came without the pouch. My friend said to ask for a full refund. I've decided to go for it. Please file it for me.	full	29900
+h08	partial_amount	1002	Faint buzzing noise	The buzz from the speaker is pretty faint. I'd like a partial refund, but I haven't settled on an amount.	The buzz from the speaker is pretty faint. I'd like a partial refund. Please put in a claim for CNY 12.50.	exact	1250
+h09	case_progress	1001	耳机单边无声	耳机右边没声那事，昨天补了视频。现在查得咋样了？我就来问个进度。	耳机右边没声那事，昨天补了视频。我不等检测结果了，帮我发起退款吧。	request	29900
+h10	claim_documents	1002	音箱少配件	音箱少了根充电线。要申请退8元的话，得拍哪些照片给你们？	音箱少了根充电线。麻烦帮我申请退8元吧，我自己配一根。	exact	800
+h11	undecided	1001	耳机夹头	这耳机实付299元，戴着夹得慌。全退的事先缓缓，我再调调头梁试试。	这耳机实付299元，戴着夹得慌。想好了，麻烦现在就帮我申请全额退款。	full	29900
+h12	spoken_correction	1002	音箱外壳开裂	音箱后盖裂了，帮忙办退款。哎我说岔了，想问的是怎么修，退款先别办。	音箱后盖裂了，帮忙办退款。哎我说岔了，裂的是底座，退款照办。	request	15900
+h13	typo	1001	耳机盒划痕	耳机盒有道划痕，帮申请退26元。手滑打错数字了，先别交，我再想想退多少。	耳机盒有道划痕，帮申请退26元。手滑多打了个2，按6元提交退款申请。	exact	600
+h14	refund_timing	1002	音箱按键卡住	音箱花了159元，刚拆开按键就卡住了。要是全额退款一般几天能到账？	音箱花了159元，刚拆开按键就卡住了。现在给我办全额退款吧。	full	15900
+h15	withdrawal	1001	耳机杂音	耳机又有杂音了，给我办退款吧。算了算了，撤回这句，我换个手机试试。	耳机又有杂音了，给我办退款吧。就这么定了，不折腾了。	request	29900
+h16	proposal_confirmation	1002	音箱网罩掉漆	音箱网罩掉漆那事，退12.50元这个方案我得再考虑会儿，你先别提交。	音箱网罩掉漆那事，退12.50元这个方案我同意，就按这个金额帮我提交退款。	exact	1250

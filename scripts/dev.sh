@@ -13,7 +13,7 @@ cleanup() {
   [[ -z "$FRONTEND_PID" ]] || kill "$FRONTEND_PID" 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
-(cd backend && exec "$ROOT_DIR/.venv/bin/python" -m uvicorn app.main:app --host 127.0.0.1 --port 8000) &
+(cd backend && exec "$ROOT_DIR/.venv/bin/python" -m uvicorn workbench:app --host 127.0.0.1 --port 8000) &
 BACKEND_PID=$!
 (cd frontend && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort) &
 FRONTEND_PID=$!

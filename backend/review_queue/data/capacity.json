@@ -1,0 +1,447 @@
+{
+  "table": "2c8bec2aa826bef784a01ec9c8c06f9a8dfd47673e5c266405cbf86e060780cc",
+  "plan": "beea3b28d3df2f2e2f390f7ff23021ef30839338ab0d6018e37feaa83562fd52",
+  "policies": "58c15f7d0f1ce5e121c47205890fa6b7839dee484597a4f87f83d3494cbf9908",
+  "splits": {
+    "replay": {
+      "random": {
+        "tiers": [
+          [
+            0,
+            75,
+            28
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              224,
+              75
+            ],
+            "min": 0,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              448,
+              75
+            ],
+            "min": 0,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              224,
+              25
+            ],
+            "min": 0,
+            "max": 24
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              896,
+              75
+            ],
+            "min": 0,
+            "max": 28
+          }
+        }
+      },
+      "price": {
+        "tiers": [
+          [
+            0,
+            38,
+            21
+          ],
+          [
+            1,
+            37,
+            7
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              84,
+              19
+            ],
+            "min": 0,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              168,
+              19
+            ],
+            "min": 0,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              252,
+              19
+            ],
+            "min": 7,
+            "max": 21
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              336,
+              19
+            ],
+            "min": 15,
+            "max": 21
+          }
+        }
+      },
+      "single": {
+        "tiers": [
+          [
+            0,
+            26,
+            21
+          ],
+          [
+            1,
+            37,
+            7
+          ],
+          [
+            2,
+            12,
+            0
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              84,
+              13
+            ],
+            "min": 3,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              168,
+              13
+            ],
+            "min": 11,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              252,
+              13
+            ],
+            "min": 19,
+            "max": 21
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              819,
+              37
+            ],
+            "min": 21,
+            "max": 27
+          }
+        }
+      },
+      "double": {
+        "tiers": [
+          [
+            0,
+            25,
+            20
+          ],
+          [
+            1,
+            6,
+            5
+          ],
+          [
+            2,
+            40,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              32,
+              5
+            ],
+            "min": 3,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              64,
+              5
+            ],
+            "min": 11,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              96,
+              5
+            ],
+            "min": 19,
+            "max": 20
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              1003,
+              40
+            ],
+            "min": 25,
+            "max": 26
+          }
+        }
+      }
+    },
+    "challenge": {
+      "random": {
+        "tiers": [
+          [
+            0,
+            81,
+            33
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              88,
+              27
+            ],
+            "min": 0,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              176,
+              27
+            ],
+            "min": 0,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              88,
+              9
+            ],
+            "min": 0,
+            "max": 24
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              352,
+              27
+            ],
+            "min": 0,
+            "max": 32
+          }
+        }
+      },
+      "price": {
+        "tiers": [
+          [
+            0,
+            50,
+            22
+          ],
+          [
+            1,
+            31,
+            11
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              88,
+              25
+            ],
+            "min": 0,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              176,
+              25
+            ],
+            "min": 0,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              264,
+              25
+            ],
+            "min": 0,
+            "max": 22
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              352,
+              25
+            ],
+            "min": 4,
+            "max": 22
+          }
+        }
+      },
+      "single": {
+        "tiers": [
+          [
+            0,
+            20,
+            16
+          ],
+          [
+            1,
+            52,
+            17
+          ],
+          [
+            2,
+            9,
+            0
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              32,
+              5
+            ],
+            "min": 4,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              64,
+              5
+            ],
+            "min": 12,
+            "max": 16
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              225,
+              13
+            ],
+            "min": 16,
+            "max": 20
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              259,
+              13
+            ],
+            "min": 16,
+            "max": 28
+          }
+        }
+      },
+      "double": {
+        "tiers": [
+          [
+            0,
+            16,
+            14
+          ],
+          [
+            1,
+            15,
+            12
+          ],
+          [
+            2,
+            47,
+            7
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ],
+        "budget": {
+          "8": {
+            "checked": 8,
+            "expected": [
+              7,
+              1
+            ],
+            "min": 6,
+            "max": 8
+          },
+          "16": {
+            "checked": 16,
+            "expected": [
+              14,
+              1
+            ],
+            "min": 14,
+            "max": 14
+          },
+          "24": {
+            "checked": 24,
+            "expected": [
+              102,
+              5
+            ],
+            "min": 19,
+            "max": 22
+          },
+          "32": {
+            "checked": 32,
+            "expected": [
+              1229,
+              47
+            ],
+            "min": 26,
+            "max": 27
+          }
+        }
+      }
+    }
+  }
+}

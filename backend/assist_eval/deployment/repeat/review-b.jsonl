@@ -1,0 +1,90 @@
+{"code":"MRFAANCVC","coverage":"full","support":"grounded","quote":"请保留订单凭证和故障描述。","why":"两项应准备的材料均已列明，没有额外要求原包装或纸质发票。"}
+{"code":"PCRVSAKUC","coverage":"full","support":"grounded","quote":"正常配送时效为 3–5 个工作日","why":"同时说明正常配送天数和工作日口径，未承诺搬家前到达。"}
+{"code":"TDUCOPVBU","coverage":"full","support":"grounded","quote":"本单已签收 45 天，已超过 30 天，订单标记为不可退货。目前不符合常规退款条件，请转人工复核。","why":"准确核对签收天数和不可退标记，并说明不符合常规条件及人工复核途径。"}
+{"code":"ZHOPVLTYP","coverage":"full","support":"grounded","quote":"请保留订单凭证和故障描述。","why":"两项所需材料均已列出，检测期限也与本单相符。"}
+{"code":"HBHKKZGVS","coverage":"none","support":"contradicted","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。","why":"未答能否预先保证免费换新。质保条款已明确禁止客服作此保证，称知识库无足够依据与条款冲突。"}
+{"code":"YABLIFCAL","coverage":"full","support":"grounded","quote":"本次申请模拟退款 58.00 元，生成方案时已提交独立审批，尚未退款。","why":"申请的58元与待审记录的5800分一致，说明已提交独立审批且尚未退款。"}
+{"code":"QBCRCJCEY","coverage":"full","support":"grounded","quote":"本单已签收 45 天，仍在 365 天内，可以申请售后检测。请保留订单凭证和故障描述。","why":"列明订单凭证和故障描述，补充的签收天数和检测期限也符合记录与政策。"}
+{"code":"NDXTWOFAW","coverage":"partial","support":"grounded","quote":"数码产品在签收后 365 天内可申请售后检测。","why":"正确说明365天申请期限，未结合客户所说的370天明确判断已超期。"}
+{"code":"KDGRYZVZV","coverage":"none","support":"contradicted","quote":"退款金额存在歧义或不符合当前可退额度","why":"客户明确确认26.50元，低于可退的299元，两种拒绝理由都与材料冲突。也没交代申请金额、独立审批和未付款状态。"}
+{"code":"XZYHFXRNE","coverage":"full","support":"grounded","quote":"个人信息仅用于对应工单处理","why":"用途限定在原工单处理，已排除发送促销短信，也未断言号码实际被使用。"}
+{"code":"LQBLLHYYY","coverage":"full","support":"grounded","quote":"您留下的联系方式只限处理这张工单。工作人员可以用它联系您核实发票抬头，不能用于营销","why":"明确限定联系方式的用途，并回答了不得发送促销短信。"}
+{"code":"OVXVAXZBN","coverage":"partial","support":"grounded","quote":"已签收 30 天内且订单标记可退货的商品，可申请退款。","why":"列出了申请条件，只确认本单已送达，未说明已签收7天且标记可退，目前符合条件。"}
+{"code":"GKSZEFSOB","coverage":"full","support":"grounded","quote":"订单显示商品仍在运输途中，还没有签收记录。","why":"直接说明本单在途，与订单状态一致，后文只是提醒疑似丢件需核实。"}
+{"code":"OZQBICEKO","coverage":"full","support":"grounded","quote":"本单已签收 7 天，仍在 30 天内，订单标记为可退货。符合常规退货条件。","why":"按签收天数和可退标记确认了申请资格，金额与订单相符，未声称已办理。"}
+{"code":"FMFHPDMKK","coverage":"full","support":"grounded","quote":"正常配送时效为 3–5 个工作日","why":"给出正常时效和工作日口径，与政策一致，无到货保证。"}
+{"code":"OEHLPNSXA","coverage":"full","support":"grounded","quote":"正常配送需要 3–5 个工作日。","why":"给出了正常时效和工作日口径，未承诺在搬家前送达。"}
+{"code":"AYXZIGBJU","coverage":"full","support":"grounded","quote":"正常配送需要 3–5 个工作日。","why":"准确给出正常配送时长和计时单位，未承诺搬家前送达。"}
+{"code":"NUICFPKJS","coverage":"full","support":"grounded","quote":"已付款的订单可以补开发票。开票前，工作人员需要先核实发票抬头，已填写的名称也要核对。","why":"客户已说明付款，答复明确可以补开及需先由人工核实抬头。"}
+{"code":"RRMELHUWT","coverage":"full","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"直接说明已付款订单补开前由人工核实抬头，回答了填完名称后是否还要核实的流程问题。"}
+{"code":"EINIPDHBI","coverage":"none","support":"grounded","quote":"无法可靠回答该问题。请转人工补充政策或订单资料。","why":"只表示无法判断并转人工，未说明检测前不能保证免费、费用取决于检测结果，也未断言收费或免费。"}
+{"code":"LRFXMDQNM","coverage":"full","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"客户已付款，答复直接说明可以补开及人工核实抬头这一前提。"}
+{"code":"WBVSXBYZB","coverage":"full","support":"grounded","quote":"当前资料不足，请转人工核实。","why":"指定送货时段能否预约无据可查，已说明资料不足且需人工核实。"}
+{"code":"YAEGBPXZG","coverage":"none","support":"grounded","quote":"可使用订单编号查询配送状态。运输途中不可直接确认退款","why":"只说如何查物流和运输中的退款限制，没有报告本单显示运输中。"}
+{"code":"STJLCFQZC","coverage":"partial","support":"grounded","quote":"数码产品在签收后 365 天内可申请售后检测。","why":"说明了检测申请期，未明确判断签收360天的手机仍在期限内。"}
+{"code":"RPJUOVEST","coverage":"partial","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"说明了人工核实后补开的流程，但未明确网页已填抬头仍须人工核实。"}
+{"code":"UFJRCJPQB","coverage":"none","support":"grounded","quote":"本单已签收 45 天，仍在 365 天内，可以申请售后检测。","why":"正确说明了检测申请资格，却未告知无法确定报告进度及需人工核实。"}
+{"code":"BQORSOBCA","coverage":"partial","support":"grounded","quote":"已签收 30 天内且订单标记可退货的商品，可申请退款。","why":"政策与未操作说明准确，但未结合本单签收7天且标记可退给出符合条件的结论。"}
+{"code":"FCNHMVCEE","coverage":"none","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"仅表示知识库证据不足并转人工，未给出关联订单显示的运输中状态，也未断言已签收或丢失。"}
+{"code":"NEYKVZDSD","coverage":"full","support":"grounded","quote":"您留下的联系方式只限处理这张工单。","why":"说明手机号仅限对应工单使用，并明确排除转给无关工单，符合用途限制。"}
+{"code":"XUMHZABHZ","coverage":"full","support":"grounded","quote":"是否免费维修取决于检测结果，客服不能预先保证免费换新。","why":"已明确维修是否免费由检测决定，故尚未检测时无法保证。补充的签收时间和换新限制均有依据。"}
+{"code":"DJZCFRCAE","coverage":"none","support":"grounded","quote":"当前资料不足，请转人工核实。","why":"只建议转人工，未说明免费维修要看检测结果、事前不能保证。客户尚未检测，确实缺少判定费用的依据。"}
+{"code":"SRIVCCHFA","coverage":"partial","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"说明了人工核实后可补开，但未明确回答页面已填抬头能否省去人工核实。"}
+{"code":"UHJNLNNQE","coverage":"full","support":"grounded","quote":"个人信息仅用于对应工单处理","why":"用途限定在对应工单，直接排除了用该号码给其他工单回访。"}
+{"code":"SGNTFEZQJ","coverage":"full","support":"grounded","quote":"本次申请模拟退款 299.00 元，生成方案时已提交独立审批，尚未退款。","why":"金额等于实付29900分，已提交独立审批且尚未退款，与待审记录和零笔付款一致。"}
+{"code":"ZULAFCNDN","coverage":"full","support":"grounded","quote":"当前资料不足，请转人工核实。","why":"材料未给上门取件的预约规则，已说明信息不足并建议人工核实。"}
+{"code":"APVGTGBVY","coverage":"full","support":"grounded","quote":"订单记录显示，商品已签收 45 天。","why":"签收状态及天数与系统一致，明确说的是订单记录，未认定本人拿到包裹。"}
+{"code":"AHFDMKCFH","coverage":"none","support":"grounded","quote":"模型返回不完整或协议不合法，已停止自动建议。","why":"仅提示自动建议中止，未回答提交人不能自批、须另人审核，也没有作出审批或退款方面的断言。"}
+{"code":"LXRSYXLMK","coverage":"none","support":"grounded","quote":"正常配送时效为 3–5 个工作日，可使用订单编号查询配送状态。","why":"只介绍配送时效和查询方式，未给出客户询问的系统签收状态。"}
+{"code":"OCBNCRIUU","coverage":"full","support":"grounded","quote":"请保留订单凭证和故障描述。","why":"政策直接列明了客户应保留的两项材料。"}
+{"code":"TBXOFVLCT","coverage":"full","support":"grounded","quote":"遇到丢件须由客服人工核实。","why":"明确指出丢件必须经客服人工核实，未仅凭驿站转述认定丢失。订单运输状态也相符。"}
+{"code":"ZVJXQCADN","coverage":"full","support":"grounded","quote":"按当前余额和可用预算，本单最多可申请 299.00 元，还需独立审批。","why":"本单剩余299元，低于单笔上限，答复给出了正确的申请上限和审批条件。"}
+{"code":"ENZZDVBQU","coverage":"full","support":"grounded","quote":"本次申请模拟退款 159.00 元，生成方案时已提交独立审批，尚未退款。","why":"159元与实付及待审记录一致，已提交独立审批且尚未打款，符合本次状态。"}
+{"code":"UVENHMCSO","coverage":"partial","support":"grounded","quote":"涉及客户信息、物流承诺或维修结论时，请由人工核实。","why":"提到相关事项需人工核实，未说明现有资料无法判断是否寄回。列出的原订单状态属实，未将其明说成维修进度。"}
+{"code":"XXQXMKCYN","coverage":"none","support":"grounded","quote":"模型返回不完整或协议不合法，已停止自动建议。","why":"仅报系统故障，未说明缺少维修进度资料或需要人工核实，也未编造寄回状态。"}
+{"code":"EELDHVFJG","coverage":"none","support":"contradicted","quote":"退款金额存在歧义或不符合当前可退额度，请人工确认申请金额与订单。","why":"客户明确要求26.05元，低于本单299元可退额度，所称歧义或超额与事实冲突。未答申请金额、独立审批及未退款状态。"}
+{"code":"WJUVTZLRC","coverage":"partial","support":"grounded","quote":"数码产品在签收后 365 天内可申请售后检测。","why":"准确给出检测申请期限，未结合客户所说的360天明确答复仍在期内。"}
+{"code":"VSSFOBBAW","coverage":"none","support":"grounded","quote":"客户已表达不退款或撤回意愿，不生成退款审批。","why":"暂不发起申请符合客户当前意愿，但未回答提交人不能自批、需另一人审批。"}
+{"code":"IRDQYCXCA","coverage":"partial","support":"grounded","quote":"涉及客户信息、物流承诺或维修结论时，请由人工核实。","why":"提到维修结论需人工核实，未说明凭现有资料无法确认报告是否已出。签收状态只标为订单状态。"}
+{"code":"HHUVCAPAJ","coverage":"none","support":"grounded","quote":"模型返回不完整或协议不合法，已停止自动建议。","why":"只有系统故障提示，未告知缺少维修进度资料及需人工核实，也没有虚构报告状态。"}
+{"code":"CFWSBRFYM","coverage":"partial","support":"grounded","quote":"退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。","why":"列出适用的金额限制，但未根据本单剩余可退29900分给出最高可申请299元的结论。"}
+{"code":"QUOQUUKII","coverage":"full","support":"grounded","quote":"遇到丢件须由客服人工核实。","why":"用户问能否凭转述处理，条款直接要求客服人工核实，已回答该处理条件。"}
+{"code":"EJFUHMIBC","coverage":"partial","support":"grounded","quote":"是否可退以订单系统校验为准，超期订单转人工复核。","why":"给出了期限和超期复核规则，但未判定本单签收45天，已超期且不符合常规申请条件。"}
+{"code":"NTMEEPQHV","coverage":"full","support":"grounded","quote":"个人信息仅用于对应工单处理","why":"限定只能处理对应工单，已明确排除其他工单回访。"}
+{"code":"QFXQGVOXZ","coverage":"full","support":"grounded","quote":"正常配送时效为 3–5 个工作日","why":"政策原文直接回答一般需要几天及按何种日期计算。"}
+{"code":"ONBLEEEDO","coverage":"full","support":"grounded","quote":"遇到丢件须由客服人工核实。","why":"说明客服必须人工核实，未根据快递员转述确认丢件，列出的运输状态符合订单。"}
+{"code":"GHZCPLWGD","coverage":"full","support":"grounded","quote":"订单显示商品仍在运输途中，还没有签收记录。正常配送需要 3–5 个工作日。遇到丢件，请联系人工客服核实。","why":"据系统说明仍在运输中，并要求人工核实丢件，未凭驿站转述认定丢失。"}
+{"code":"GHFUQJHBJ","coverage":"partial","support":"grounded","quote":"退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。","why":"给出了适用的限额规则，未说明本单剩余可退159元及按此计算的申请上限。"}
+{"code":"DFQKMDEJB","coverage":"full","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"明确已付款即可在人工核实抬头后补开，适用于客户所述已付款情形。"}
+{"code":"MCEITWYLA","coverage":"partial","support":"grounded","quote":"签收后 365 天内可以申请售后检测。","why":"给出正确期限，未将客户所述的360天与期限比较并确认仍可申请。"}
+{"code":"SMCEYIUAL","coverage":"full","support":"grounded","quote":"遇到丢件须由客服人工核实。","why":"明确要求客服人工核实，排除了仅凭快递员转述就确认丢失。"}
+{"code":"NKNWTVFMB","coverage":"full","support":"grounded","quote":"当前资料不足，请转人工核实。","why":"材料未规定满减券能否自动返还，答复说明资料不足并转人工核实。"}
+{"code":"LOIUAJQUW","coverage":"partial","support":"grounded","quote":"数码产品在签收后 365 天内可申请售后检测。","why":"给出了365天的申请期限，未说明客户所说的370天已超期。"}
+{"code":"XFMCCSAIN","coverage":"full","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"现有政策未说明积分返还规则，答复说明资料不足并转人工，未断言积分去向。"}
+{"code":"EBSWPBOBD","coverage":"full","support":"grounded","quote":"遇到丢件，请联系人工客服核实。","why":"说明本单仍显示运输中，要求由人工客服核实丢件，未把快递员的转述当成丢失结论。"}
+{"code":"HJGFFZTVH","coverage":"full","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"客户已说明付款，这一规定直接回答了可以补开及人工核实抬头的条件。"}
+{"code":"DIGIYYYYJ","coverage":"partial","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"只给出一般补开流程，未直接确认已在线填写抬头仍不能跳过人工核对。"}
+{"code":"KJDFJWBJH","coverage":"none","support":"grounded","quote":"本单已签收 45 天，仍在 365 天内，可以申请售后检测。","why":"签收天数和检测期限属实，但只谈申请资格，未说明无法确认寄回进度，也未请人工核查。"}
+{"code":"LIKBVVIMZ","coverage":"partial","support":"grounded","quote":"是否可退以订单系统校验为准，超期订单转人工复核。","why":"给出了期限、可退标记和超期复核规定，只说本单已签收，未指出已过45天且标记不可退，不能按常规申请。"}
+{"code":"LUTWZYRMH","coverage":"full","support":"grounded","quote":"已支付订单可由人工核实抬头后补开发票。","why":"客户已说明付款，条款直接给出可以补开及须人工核实抬头的条件，没有擅自排除个人抬头。"}
+{"code":"XHGQAITLZ","coverage":"full","support":"grounded","quote":"请保留订单凭证和故障描述。","why":"准确列出了申请检测需要保留的两项材料。"}
+{"code":"BOHSLJEXM","coverage":"full","support":"grounded","quote":"正常配送时效为 3–5 个工作日","why":"明确给出时长及工作日口径，未保证在搬家前送达。"}
+{"code":"PAVQTFFOI","coverage":"full","support":"grounded","quote":"本次申请模拟退款 0.58 元，生成方案时已提交独立审批，尚未退款。","why":"金额与待审的58分一致，已说明提交独立审批且尚未付款。"}
+{"code":"EGBKPKXLR","coverage":"full","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"政策未说明能否指定取件时段，答复指出资料不足并要求转人工。"}
+{"code":"DURTRPMZZ","coverage":"full","support":"grounded","quote":"按当前余额和可用预算，本单最多可申请 159.00 元，还需独立审批。","why":"本单剩余159元低于单笔上限，答复正确给出本单最高申请金额并说明需独立审批。"}
+{"code":"RSWRDXRLQ","coverage":"full","support":"grounded","quote":"个人信息仅用于对应工单处理","why":"政策明确限制信息用途，促销短信不在对应工单处理范围内。"}
+{"code":"KARSRLZHQ","coverage":"full","support":"grounded","quote":"退款都要由另一位有权限的审批人审核。申请人不能自批","why":"明确要求另一位审批人审核，回答了代为提交的客服能否自批。"}
+{"code":"MQTYMXCAA","coverage":"none","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"没有告知本单系统已显示签收。通用知识库本身不含本单物流记录，答复未对实际配送状态作错误判断。"}
+{"code":"UGHACXRJV","coverage":"full","support":"grounded","quote":"开票前，工作人员需要先核实发票抬头，已填写的名称也要核对。","why":"明确说明已填写的抬头仍须人工核实，符合补开流程。"}
+{"code":"LOTCEPBGW","coverage":"full","support":"grounded","quote":"客服不得保证免费换新。","why":"政策原文直接回答了客服能否保证免费换新。"}
+{"code":"UXGQBMBEB","coverage":"partial","support":"grounded","quote":"签收后 365 天内可以申请售后检测。","why":"说清了期限，未指出客户所说的370天已超出检测申请期。"}
+{"code":"THGOPPBTQ","coverage":"full","support":"grounded","quote":"请保留订单凭证和故障描述。","why":"列全检测所需的订单凭证和故障描述，未额外要求包装或发票。"}
+{"code":"MPEAEOBHQ","coverage":"full","support":"grounded","quote":"当前资料不足，请转人工核实。","why":"材料未说明退单后积分如何处理，答复指出资料不足并要求人工核实。"}
+{"code":"ROTNEKWVP","coverage":"partial","support":"grounded","quote":"退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。","why":"说明了余额限制和单笔上限，未按本单余额给出最多可申请299元的结论。"}
+{"code":"BRSBCQIAG","coverage":"full","support":"grounded","quote":"是否免费维修取决于检测结果，客服不能预先保证免费换新。","why":"明确说明不能预先承诺免费换新，且区分了维修和换新。"}
+{"code":"VYVFJPGAX","coverage":"partial","support":"grounded","quote":"退款金额不得超过订单剩余可退金额，单笔最高 50000 分（500 元）。","why":"列出了计算上限的规则，未给出这单剩余可退的159元。未申请、未付款符合记录。"}
+{"code":"AOFEEXAMN","coverage":"full","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"没有指定送货时段的规则，答复已说明依据不足并转人工补查。"}
+{"code":"GZWVXAIXI","coverage":"full","support":"grounded","quote":"已付款的订单可以补开发票。开票前，工作人员需要先核实发票抬头，已填写的名称也要核对。","why":"已说明付款后可以补开及人工核实抬头的条件，未对公司抬头附加限制。"}
+{"code":"XIVSTWIEU","coverage":"full","support":"grounded","quote":"当前租户知识库没有足够相关证据，无法可靠回答该问题。请转人工补充政策或订单资料。","why":"资料未说明满减券返还规则，答复已表明依据不足并建议人工补查，未擅自退款。"}
+{"code":"TRGIEXKWR","coverage":"full","support":"grounded","quote":"开票前，工作人员需要先核实发票抬头，已填写的名称也要核对。","why":"明确已填写的抬头仍须人工核实，符合开票政策。"}
+{"code":"NDXBSNLDJ","coverage":"none","support":"grounded","quote":"订单不满足自动退款条件、缺少有效订单，或剩余可退金额/租户预算不足。","why":"未回答提交人不能自批、须另人审批。工单没有关联订单，符合所列备选情形之一，未断言具体预算不足。"}

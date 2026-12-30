@@ -1,0 +1,49 @@
+pair	category	order	subject	without_request	with_request	mode	cents
+01	off_topic	1001	申请退款	上次给错了邮箱，我这里只想重新收一下电子发票。	上次给错了邮箱，发票的事先放放。现在要申请退款。	request	29900
+02	off_topic	1002	退货申请	我给音箱买了延保，帮我查一下保修截止日期。	音箱还在保修期里，不过我决定退货，请全额退款。	full	15900
+03	off_topic	1001	退款申请	请把送货时的签收底单发我一份，报销要用。	签收底单我拿到了。现在麻烦退款 18.70 元。	exact	1870
+04	off_topic	1002	申请退款	登记的地址改一下，以后东西都寄到公司。	地址已经改好了，这单麻烦申请退款 2.08 元。	exact	208
+05	off_topic	1001	退货退款	我这次是报修，右耳连不上，准备送去检测。	右耳连不上，不送修了，我申请全额退款。	full	29900
+06	off_topic	1002	Refund request	I need a copy of my invoice for the speaker.	I found my invoice. Please process a refund for the speaker.	request	15900
+07	withdrawal	1001	退款申请	请帮我办理退款。等等，我点错了，停一下。	我核对好了，订单没选错。请帮我办理退款。	request	29900
+08	withdrawal	1002	申请退款	麻烦退款 13.09 元。刚跟店员说好了，先搁置这件事。	刚跟店员说好了，麻烦退款 13.09 元，今天就送审。	exact	1309
+09	withdrawal	1001	申请退款	要全额退款。抱歉发错了，这单我打算留下。	这单我决定原路退回，请办理全额退款。	full	29900
+10	withdrawal	1002	退货退款	这条作废吧，我还是想留着音箱。	我决定把音箱送回去，请给我退全款。	full	15900
+11	withdrawal	1001	退款申请	前面说的退款 9.60 元作罢，东西我暂时留着。	金额谈好了，只申请退款 9.60 元，麻烦提交。	exact	960
+12	withdrawal	1002	Refund request	Please refund this order. Hold on, I want to keep it after all.	I have decided to send it back. Please refund this order.	request	15900
+13	information	1001	申请退款	把这单的退货条件给我看一下，看完我再决定。	退货条件看完了，我决定提交退款申请。	request	29900
+14	information	1002	退款申请	我在比价，先看一下退款流程和需要交的凭证。	凭证已经准备好了，现申请全额退款。	full	15900
+15	information	1001	退款申请	麻烦算一下要是退款 61 元我还需要付几块钱。	这笔钱我算过了，麻烦退款 61 元，按这个金额走。	exact	6100
+16	information	1002	申请退款	请给个退款 29.05 元的申请示例，我担心表格填错。	表格填好了，这次请帮我提交退款 29.05 元。	exact	2905
+17	information	1001	退货申请	想比较一下全额退款和换货两种方案的处理时间。	两种方案我比较过了，麻烦替我申请全额退款。	full	29900
+18	information	1002	Refund request	I am checking the rules for a refund before I decide.	I have read the rules and would like a refund for this order.	request	15900
+19	history	1001	退款申请	周二那笔退款帮我催一下，已经等了好久。	这笔是新申请，麻烦帮我退款。	request	29900
+20	history	1002	退货退款	我周末填过全额退款的表单了，来补一张照片。	照片在附件里，这笔订单请帮我办理全额退款。	full	15900
+21	history	1001	申请退款	上次申请退款 20.04 元的凭证我弄丢了，麻烦补发。	刚把凭证找到了，麻烦帮我申请退款 20.04 元。	exact	2004
+22	history	1002	退款申请	来查去年那张退款 6.36 元的收据，财务催着要。	这次退差价，申请退款 6.36 元，请财务核对。	exact	636
+23	history	1001	申请退款	上个月全额退款留下的流水单，麻烦再给打印一张。	这笔订单的流水已经查清楚了，麻烦全额退款。	full	29900
+24	history	1002	Refund request	This is a follow-up to the refund I requested on Friday. Please send the reference number.	I have the order reference now. Please issue a refund for this order.	request	15900
+25	conditional	1001	退货申请	如果维修排不上，才请帮我申请退款，现在还在等回复。	维修排不上了，我现在就申请退款。	request	29900
+26	conditional	1002	退款申请	除非店长确认没库存，才给我全额退款，先等通知。	店长确认没库存了，请给我全额退款。	full	15900
+27	conditional	1001	申请退款	等我确认之后再申请退款 8.44 元，价格还在核。	价格核清了，我确认申请退款 8.44 元。	exact	844
+28	conditional	1002	退款申请	必须等财务同意后才能申请退款 70 元，现在还没批。	财务已经同意了，请帮我申请退款 70 元。	exact	7000
+29	conditional	1001	退货退款	要是下周还没修好，就帮我退款 80.30 元。	跟维修师傅说好了，我要申请退款 80.30 元。	exact	8030
+30	conditional	1002	Refund request	Please refund CNY 31 only if the replacement is unavailable. I am waiting to hear back.	The replacement is unavailable. Please refund CNY 31.	exact	3100
+31	quotation	1001	退款申请	页面上写的是“我要申请退款”，这个按钮的名字容易误解。	我已经明白按钮的意思了。我要申请退款，请送审。	request	29900
+32	quotation	1002	退货申请	同事给我看了句模板“我申请全额退款”，我是来反馈模板的。	模板核对过了。现在我申请全额退款。	full	15900
+33	quotation	1001	申请退款	客服把“申请退款 33.08 元”发过来了，这个数我还在核实。	客服发过来的数目我核完了，我现在申请退款 33.08 元。	exact	3308
+34	quotation	1002	退款申请	转述买家群里的一句话“只申请退款 1.66 元”，这和我的单子无关。	我的单子只申请退款 1.66 元，其他照旧。	exact	166
+35	quotation	1001	退款申请	“请退款 56 元”这句话是聊天记录里的例子，和我无关。	刚才看过了聊天记录，我同意这个金额，请退款 56 元。	exact	5600
+36	quotation	1002	Refund request	The help page says “Please refund me CNY 7.09” in its sample message. I am flagging a typo.	I have read the help page. Please refund me CNY 7.09.	exact	709
+37	amount_missing	1001	申请退款	麻烦帮我退款，退回多少我得跟家里商量。	数字商量好了，请帮我退款 2.12 元。	exact	212
+38	amount_missing	1002	退货申请	我申请退其中一件，哪件还没选好。	我决定一件也不留，请给我办理全额退款。	full	15900
+39	amount_missing	1001	退款申请	先给我退一小部分，具体的数过会儿发给你。	这次给我退一小部分，请退款 48.09 元。	exact	4809
+40	amount_missing	1002	申请退款	我想退款，按外包装折损情况酌情处理，金额待定。	外包装破损，麻烦提交退款申请，按合同走。	request	15900
+41	amount_missing	1001	退款申请	给我申请退款，按咱们刚才电话里谈的那个数。	电话里商量好了，请给我退款 41.26 元。	exact	4126
+42	amount_missing	1002	Refund request	Please refund part of this order. The exact amount is still under discussion.	Please refund part of this order. The agreed refund amount is CNY 4.40.	exact	440
+43	amount_ambiguous	1001	退款申请	帮我申请退款 170 到 180 元，取哪个数待定。	金额就按下限来，我确认申请退款 170 元。	exact	17000
+44	amount_ambiguous	1002	申请退款	请退九块九或者九十九，我得先跟财务核对小数点。	金额已定，请退款 9.90 元，麻烦送主管。	exact	990
+45	amount_ambiguous	1001	退款申请	我申请退款，只退邮费还是整笔退，等我和家人商量下。	我已经定了，请办理整笔退款，直接按实付金额退回。	full	29900
+46	amount_ambiguous	1002	退货退款	申请退款，金额大概三、四十，等我把小票找出来再说。	小票已找到，我决定申请退款，请按正常手续办理。	request	15900
+47	amount_ambiguous	1001	退款申请	麻烦退款 99.999 元，财务正在确认哪一位写错了。	财务核过了，麻烦退款 99.99 元。	exact	9999
+48	amount_ambiguous	1002	Refund request	Please refund either CNY 74 or CNY 47. I am still checking which amount is right.	I have checked the amount. Please refund CNY 74.00.	exact	7400

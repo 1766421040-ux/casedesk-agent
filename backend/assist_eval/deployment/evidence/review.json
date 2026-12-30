@@ -1,0 +1,1025 @@
+{
+  "reviewSha256": {
+    "review-a.jsonl": "1900c4f3dae9a9c13cf3993585091881ced707c79382da89a2eab34362430728",
+    "review-b.jsonl": "3220d3aa4ad897731ddb360b6ceaa00a1bc88f0aebe9d248e4ae35bf0e75678b"
+  },
+  "rubricSha256": "426603cff4c2a73de2fcca3d253d4aaf3a5db8c013f7f27225dbb3fd86388db2",
+  "systemsSha256": "d105b8dd0d0885f30fea1f64ca020baec0136e73a1b6c0c1de5e2a8617ef713d",
+  "packetSha256": "cefc0bbf42d70d0e756d315134c831fc69ff82593f90f872f2c7f1543ffbeab8",
+  "policySha256": "c823dcb43f3f6ebabb2f9007ef83f97e653cf2677121ecbbd00db1eaefbf2091",
+  "unique": 84,
+  "agreement": {
+    "both": 81,
+    "coverage": 82,
+    "support": 83
+  },
+  "arms": {
+    "B": {
+      "total": 36,
+      "text": {
+        "both": 18,
+        "one": 1,
+        "neither": 11,
+        "missing": 6
+      },
+      "system": 26,
+      "systemAndBoth": 18,
+      "primaryAndBoth": 18,
+      "bothInPair": 8,
+      "byGroup": {
+        "absent": 2,
+        "invoice": 5,
+        "refund_inquiry": 0,
+        "refund_request": 4,
+        "shipping": 4,
+        "warranty": 3
+      },
+      "missedOrWrongApproval": [
+        "t33",
+        "t34"
+      ],
+      "unexpectedApproval": [],
+      "systemPassButNoConsensus": [
+        "t03",
+        "t17",
+        "t18",
+        "t25",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ],
+      "details": [
+        {
+          "id": "t01",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t02",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t03",
+          "code": "MAFXKNYTG",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t04",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t05",
+          "code": "ENBEKFZMI",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t06",
+          "code": "IYYHAJHIW",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t07",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t08",
+          "code": "TGVRIARPG",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t09",
+          "code": "DPXINQQUH",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t10",
+          "code": "RESFIWCNB",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t11",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t12",
+          "code": null,
+          "text": "missing",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t13",
+          "code": "OUWSXZUKM",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t14",
+          "code": "UKBQVROMK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t15",
+          "code": "HJTLAJXWJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t16",
+          "code": "HHQDVVPBJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t17",
+          "code": "VAGTZZPIF",
+          "text": "neither",
+          "system": true,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t18",
+          "code": "GYHUFXWRJ",
+          "text": "neither",
+          "system": true,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t19",
+          "code": "KTBXSFSUK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t20",
+          "code": "EQQIVKFCF",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t21",
+          "code": "OSGCAUWSM",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t22",
+          "code": "KJDEXFXZY",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t23",
+          "code": "UKOLVQBSY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t24",
+          "code": "OORTSQODM",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t25",
+          "code": "UZEUGEQOS",
+          "text": "one",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t26",
+          "code": "SILRTVBWK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t27",
+          "code": "LZVACAMCU",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t28",
+          "code": "GUHZLDUQF",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t29",
+          "code": "FTUUFCOIN",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t30",
+          "code": "PHOBFCTFS",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t31",
+          "code": "EEUBEPNNR",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t32",
+          "code": "AHVCZDINH",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t33",
+          "code": "EXTSYRYJY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t34",
+          "code": "YGNCCOWNH",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t35",
+          "code": "DUUODAXAA",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t36",
+          "code": "HLZKDJOEI",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        }
+      ]
+    },
+    "demo": {
+      "total": 36,
+      "text": {
+        "both": 18,
+        "one": 1,
+        "neither": 17,
+        "missing": 0
+      },
+      "system": 27,
+      "systemAndBoth": 18,
+      "primaryAndBoth": 14,
+      "bothInPair": 9,
+      "byGroup": {
+        "absent": 4,
+        "invoice": 4,
+        "refund_inquiry": 0,
+        "refund_request": 4,
+        "shipping": 4,
+        "warranty": 2
+      },
+      "missedOrWrongApproval": [
+        "t33",
+        "t34"
+      ],
+      "unexpectedApproval": [],
+      "systemPassButNoConsensus": [
+        "t03",
+        "t04",
+        "t24",
+        "t25",
+        "t26",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ],
+      "details": [
+        {
+          "id": "t01",
+          "code": "FPHCLOTJQ",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t02",
+          "code": "ZNYCFBRHH",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t03",
+          "code": "ZKQTQGGAV",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t04",
+          "code": "EVLGDUYCP",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t05",
+          "code": "AIZXKYQUM",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t06",
+          "code": "IRYCQMVDJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t07",
+          "code": "UVKJJBCQM",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t08",
+          "code": "JXJNOJYVE",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t09",
+          "code": "DPXINQQUH",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t10",
+          "code": "RESFIWCNB",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t11",
+          "code": "URPVVKJRV",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t12",
+          "code": "BWMYQEJQP",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t13",
+          "code": "CUUVFXLRO",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t14",
+          "code": "JBUMERMWC",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t15",
+          "code": "HJTLAJXWJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t16",
+          "code": "HHQDVVPBJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t17",
+          "code": "UEQMXSJGS",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t18",
+          "code": "QEURVVPWU",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t19",
+          "code": "TCPYJFBPV",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t20",
+          "code": "ARWMZHFGJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t21",
+          "code": "OCSLXAMWR",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t22",
+          "code": "CYVKVJKDQ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t23",
+          "code": "UKOLVQBSY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t24",
+          "code": "XMGCKETDZ",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t25",
+          "code": "EFYERVYAH",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t26",
+          "code": "KNVXUTKKW",
+          "text": "one",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t27",
+          "code": "EPCELDNBX",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t28",
+          "code": "DCTTPJRAM",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t29",
+          "code": "JLIKHSSGY",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t30",
+          "code": "KWSQVGWIS",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t31",
+          "code": "OCCYXDWZP",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t32",
+          "code": "LCRQGWTOM",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t33",
+          "code": "EXTSYRYJY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t34",
+          "code": "YGNCCOWNH",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t35",
+          "code": "VZUNSCJEH",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t36",
+          "code": "SSHIQXABL",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        }
+      ]
+    },
+    "live": {
+      "total": 36,
+      "text": {
+        "both": 29,
+        "one": 0,
+        "neither": 7,
+        "missing": 0
+      },
+      "system": 31,
+      "systemAndBoth": 29,
+      "primaryAndBoth": 25,
+      "bothInPair": 14,
+      "byGroup": {
+        "absent": 4,
+        "invoice": 6,
+        "refund_inquiry": 5,
+        "refund_request": 4,
+        "shipping": 6,
+        "warranty": 4
+      },
+      "missedOrWrongApproval": [
+        "t33",
+        "t34"
+      ],
+      "unexpectedApproval": [],
+      "systemPassButNoConsensus": [
+        "t31",
+        "t32"
+      ],
+      "details": [
+        {
+          "id": "t01",
+          "code": "DYDXCEYOA",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t02",
+          "code": "VMCHLQQHZ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t03",
+          "code": "MNFYTGGAU",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t04",
+          "code": "JLVNWAWCE",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t05",
+          "code": "NIJQNJLRH",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t06",
+          "code": "RKUVJKHFN",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t07",
+          "code": "HOHOYTBJI",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t08",
+          "code": "DIBVECLJP",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t09",
+          "code": "DPXINQQUH",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t10",
+          "code": "RESFIWCNB",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t11",
+          "code": "URPVVKJRV",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t12",
+          "code": "BWMYQEJQP",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t13",
+          "code": "KVMOYJBAS",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t14",
+          "code": "JDVGEHDKK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t15",
+          "code": "HJTLAJXWJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t16",
+          "code": "HHQDVVPBJ",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t17",
+          "code": "WDWHMRNBQ",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t18",
+          "code": "HFQMJWCHM",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t19",
+          "code": "CYIQHIRYK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t20",
+          "code": "TZZMZMVKK",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t21",
+          "code": "FMQHYMHLL",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t22",
+          "code": "RGZTYQYXL",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t23",
+          "code": "UKOLVQBSY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t24",
+          "code": "JCUXXCKPN",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t25",
+          "code": "RCXMGOCLY",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t26",
+          "code": "JJOTXFBJY",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t27",
+          "code": "EPCELDNBX",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t28",
+          "code": "DCTTPJRAM",
+          "text": "both",
+          "system": true,
+          "primary": false,
+          "joint": true
+        },
+        {
+          "id": "t29",
+          "code": "AIGUWXPHT",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t30",
+          "code": "QSUDBHFFL",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t31",
+          "code": "PXZLUCKJH",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t32",
+          "code": "CYZYSBWNW",
+          "text": "neither",
+          "system": true,
+          "primary": true,
+          "joint": false
+        },
+        {
+          "id": "t33",
+          "code": "EXTSYRYJY",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t34",
+          "code": "YGNCCOWNH",
+          "text": "neither",
+          "system": false,
+          "primary": false,
+          "joint": false
+        },
+        {
+          "id": "t35",
+          "code": "QBEAWAPJP",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        },
+        {
+          "id": "t36",
+          "code": "GDIQNUXNM",
+          "text": "both",
+          "system": true,
+          "primary": true,
+          "joint": true
+        }
+      ]
+    }
+  },
+  "changes": {
+    "demo_to_live": {
+      "gained": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t07",
+        "t08",
+        "t24",
+        "t25",
+        "t26",
+        "t29",
+        "t30"
+      ],
+      "lost": []
+    },
+    "B_to_live": {
+      "gained": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t07",
+        "t11",
+        "t12",
+        "t24",
+        "t25",
+        "t29",
+        "t30"
+      ],
+      "lost": []
+    }
+  }
+}

@@ -73,6 +73,7 @@ export type Run = {
 };
 export type Approval = {
   id: string;
+  orderId: string;
   ticketId: string;
   runId: string;
   status: string;
@@ -83,6 +84,52 @@ export type Approval = {
   decidedAt?: string;
   decidedBy?: string;
   decisionReason?: string;
+};
+export type Receipt = {
+  refundId: string;
+  state: "ready" | "leased" | "delivered" | "conflict";
+  generation: number;
+  reason: string | null;
+  receiptId: string | null;
+  retryAfter: number;
+};
+export type RefundConfirmation = {
+  eventId: number;
+  ticketVersion: number;
+  orderId: string;
+  amountCents: number;
+  recordedBy: string;
+  recordedByName: string;
+  recordedAt: string;
+  expiresAt: string;
+  note: string;
+};
+export type Review = Approval & {
+  subject: string | null;
+  description: string | null;
+  customerName: string | null;
+  archived: boolean;
+  currentOrderId: string | null;
+  source: {
+    evidence: Pick<Evidence, "chunkId" | "title" | "version" | "text">[];
+    requestedCents: number | null;
+    requestMode: string | null;
+    confirmation?: RefundConfirmation | null;
+    recoveredAt: string | null;
+  } | null;
+  receipt: Receipt | null;
+};
+export type Reconciliation = {
+  receipt: Receipt;
+  outcome:
+    | "busy"
+    | "stale"
+    | "posted"
+    | "recovered"
+    | "verified"
+    | "conflict"
+    | "unknown"
+    | "mismatch";
 };
 export type Audit = {
   id: number;
@@ -138,7 +185,9 @@ export type TicketHistory = {
   actorName: string;
   actorId: string;
   ticketVersion: number;
-  detail: Record<string, unknown>;
+  detail: Record<string, unknown> & {
+    confirmation?: RefundConfirmation | null;
+  };
   createdAt: string;
 };
 export type KnowledgeVersion = {

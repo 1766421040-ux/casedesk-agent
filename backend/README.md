@@ -1,28 +1,30 @@
-# CaseDesk 后端：运行、API 与模型协议
+# CaseDesk 后端运行与接口
 
-FastAPI 提供业务 API；LangGraph 编排工单处理；SQLite 保存版本、运行和审批。默认 `demo` 不联网，真实模型通过服务端配置启用。完整安装入口见 [根 README](../README.md)。
+工单从 FastAPI 进入 LangGraph，运行步骤、政策版本、审批和模拟退款保存在 SQLite。默认 `demo` 在本地执行。连接真实模型需要单独配置。安装依赖见[根 README](../README.md)。
 
 ## 独立启动与配置
 
-完成根目录依赖安装后，从仓库根目录启动后端：
+按根 README 安装依赖后，在仓库根目录启动后端。
 
 ```bash
-.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+.venv/bin/python -m uvicorn workbench:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
+
+[工作台入口](workbench/__init__.py)复用原来的工单流程，在提案、重启恢复和审批阶段使用同一套[申请核验规则](assist/amount.py)。历史入口 `app.main:app` 供旧版回归和对照实验使用。请将旧版实验和当前工作台分开建库，不要交替操作同一份数据。
 
 **只使用一个 Uvicorn worker。** 启动时会检查遗留的 `running` 记录。最后一次校验快照已保存且当前依据仍有效时，服务会在本地完成提交。其余情况标为失败。多个应用进程可能把彼此的运行误当成遗留任务。详见 [故障恢复与退款校验](../docs/故障恢复与退款校验.md)。
 
-Windows PowerShell 可在仓库根目录完成安装：
+在 Windows PowerShell 中，从仓库根目录安装依赖并启动后端。
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements-lock.txt
 npm --prefix frontend ci
 $env:CASEDESK_PROVIDER = "demo"
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn workbench:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-保持该终端运行，在另一个 PowerShell 终端进入仓库根目录执行 `npm --prefix frontend run dev -- --port 5173 --strictPort`，访问 `http://127.0.0.1:5173`。Windows 原生路径为运行说明；本轮实际验证的平台以 [验收记录](../docs/验收记录.md) 为准。
+保持该终端运行，在另一个 PowerShell 终端进入仓库根目录执行 `npm --prefix frontend run dev -- --port 5173 --strictPort`，访问 `http://127.0.0.1:5173`。各平台的实际测试范围见[验收记录](../docs/验收记录.md)。
 
 | 环境变量 | 默认值 | 说明 |
 |---|---|---|
@@ -36,11 +38,11 @@ $env:CASEDESK_PROVIDER = "demo"
 
 shell 用 `export`（PowerShell 用 `$env:`）设置环境变量。`scripts/dev.sh` 不自动加载 `.env`；Compose 使用根目录 `.env`。`CASEDESK_DEMO_SEED=false` 也不会删除已有数据；全新空库此时没有可登录账号，当前没有用户创建 API。
 
-数据库使用 WAL、外键、写事务与增量 schema 迁移。v2 为旧库增加工单版本、工单事件、政策历史和签收时间；迁移保留既有业务数据。旧订单按迁移当时的 `delivery_days` 一次性推导 `delivered_at`；之后随日期计算窗口，不在每次重启时重置。政策迁移保留的是升级时可见的版本，不能重建此前未保存的历史。升级前可在服务停止后复制数据库及相关 WAL/SHM 文件作本地备份。
+数据库使用 WAL、外键、写事务与增量 schema 迁移。v2 为旧库增加工单版本、工单事件、政策历史和签收时间；迁移保留既有业务数据。旧订单按迁移当时的 `delivery_days` 一次性推导 `delivered_at`；之后随日期计算窗口，不在每次重启时重置。政策迁移保留的是升级时可见的版本，不能重建此前未保存的历史。升级前先停止服务，备份工单库、已创建的模拟商家库及相关 WAL/SHM 文件。
 
 ## 身份与通用约定
 
-[OpenAPI](http://127.0.0.1:8000/docs) 展示完整字段 schema。除 `/api/health` 和 `/api/auth/login` 外，接口要求：
+在 [OpenAPI](http://127.0.0.1:8000/docs) 查看请求字段和参数限制。除 `/api/health` 和 `/api/auth/login` 外，调用接口时需带上登录令牌。
 
 ```http
 Authorization: Bearer <login 返回的 token>
@@ -65,14 +67,17 @@ Authorization: Bearer <login 返回的 token>
 | `POST /api/tickets/{id}/transition` | 结案 / 重开 | 版本匹配、合法状态、无运行和待审批 |
 | `POST /api/tickets/{id}/runs` | 生成处理方案 | `open`、无另一运行；支持幂等键 |
 | `GET /api/runs/{id}` | 读取轨迹与结果 | 不重放工具或业务动作 |
-| `GET /api/approvals` | 审批列表 | 当前租户，当前保留最多 500 条 |
+| `GET /api/tickets/{id}/preview` | 读取本单与当前政策，返回带时间和工单版本的核对结果 | 不运行模型，不写审批或账本 |
+| `GET /api/approvals` | 旧版审批列表 | 当前租户，最多返回最近 500 条 |
+| `GET /api/reviews` | 申请时的工单快照、引用、原订单与商家对账状态 | 当前租户，分页读取 |
+| `POST /api/approvals/{id}/reconcile` | 登记模拟商家流水，或按历史流水重新核对 | reviewer，须有对应退款任务 |
 | `POST /api/approvals/{id}/decision` | 批准 / 拒绝 | 独立 reviewer；事务中重新校验 |
 | `GET /api/knowledge` | 当前政策与片段 | 当前租户 |
 | `GET /api/knowledge/{id}/history` | 政策历史版本 | 当前租户 |
 | `POST /api/knowledge/{id}/publish` | 发布新版本 | reviewer、版本匹配、内容确有变化 |
 | `GET /api/audit` | 审计检索、动作筛选、分页 | 当前租户 |
 
-客服与 reviewer 都可以创建、编辑和变更工单。角色限制重点在审批和政策发布：客服不能批准退款，reviewer 不能批准自己生成的提案。前端按角色组织常用入口，权限最终由 API 校验。
+客服和主管（`reviewer`）都能创建、编辑和变更工单。只有主管能审批、发布政策和登记商家流水。主管不能审批自己生成的提案。API 按当前会话校验这些权限。
 
 演示库每个租户只有一位 reviewer，工作台只允许客服发起运行。直接从 API 使用唯一的 reviewer 建立退款申请，会因为缺少另一位独立审批人而无法批准或拒绝。演示退款流程请用客服身份发起。
 
@@ -84,6 +89,22 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 ```
 
 两者返回 `{items,total,limit,offset}`；默认 `limit=50`，范围 1–100，`offset` 范围 0–100000。工单状态为 `open / awaiting_approval / resolved / rejected`。审计的 `status` 匹配动作后缀，例如 `approved` 对应 `approval.approved`。搜索将 `%` 和 `_` 作为普通字符处理。
+
+### 客服核对与运行草稿
+
+点「核对当前资料」时，`GET /api/tickets/{id}/preview` 在同一只读事务内查询工单、订单和政策，返回建议 `preview`、工单版本 `ticketVersion` 和时间 `checkedAt`。它不调用模型，也不创建运行或审批。再次查询时，余额和可用预算可能已有变化。
+
+点「运行 Agent」会保存本次运行。默认的[本地工作流](workbench/replies.py)在初次检索缺少所需类别时，最多再调用一次 `search_policies`，记录中的调用编号为 `topic_search`。只有本次检索返回的编号和文字都对得上[已核对的政策](assist/catalog.py)，才采用对应的中文回复。比如工单问“这笔订单还在配送吗？”，同一句话绑定 AURORA-1004 和 AURORA-1002，答复分别是运输途中和已签收。
+
+政策已改且检索到了新版时，保留新版摘录供人工核对。资料没有说明能否开纸质发票时，转人工，不推断开票形式。草稿在 `submit_proposal` 之前生成，仍要经过工具和最终校验。它只能处理已有的普通回复候选，不能把咨询改成退款申请。真实模型使用下面的工具协议，更新前保存的历史运行保持原样。
+
+### 审批与模拟商家
+
+创建待审记录时，[数据库触发器](workbench/db.py)把工单标题、描述、客户名和订单号一并存入 `approval_inputs`。描述包含已追加的 `note`，可能有客服转述。`archived=true` 表示有当时的工单快照，不能据此认定客户本人确认过金额。旧记录没有快照时，只有待审批项会显示当前工单内容，并标记 `archived=false`。
+
+`GET /api/reviews?q=AURORA-1001&status=unmatched&limit=8&offset=0` 搜索已保存的申请标题、客户、原订单及工单、审批、退款编号。可省略状态或指定 `pending / approved / rejected / unmatched`。最后一类包括未登记、回执待确认和存在冲突的记录。每页默认 8 条，范围 1–24。完整运行轨迹仍通过 `GET /api/runs/{id}` 读取。
+
+在审批卡提交 `POST /api/approvals/{id}/reconcile` 时只传 `{"refundId":"退款编号"}`。首次登记前服务端校验原审批、订单与金额。已登记后再次核对时，服务端会向模拟商家回查原流水，不会再次写入商家账本。商家数据保存在主库文件路径后追加 `.merchant.sqlite3` 的第二个文件中，备份时应一并保留。[测试步骤与异常处理](../docs/审批原文与商家对账.md)说明商家已经登记但本地尚未收到回执时如何恢复。
 
 ### 编辑与状态变更
 
@@ -110,7 +131,9 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 
 `open → resolved` 使用 `resolve`；`resolved/rejected → open` 使用 `reopen`。有待审批时需先由独立 reviewer 决策，不能通过编辑、结案或重开跳过。重开不撤销已执行的模拟退款，也不删除历史审批。
 
-已经为该工单和订单办过退款时，即使尚有余额，重开后再次发起退款也会转人工，停止原因为 `ticket_already_refunded`。确有新的申请需另建工单。该约束以租户、工单和订单为范围，不能识别所有跨工单的重复申请。
+同一工单和订单已经退过款时，即使还有余额，重开后再次申请也会转人工（`ticket_already_refunded`）。同一订单确有新申请时需另建工单，跨工单是否重复需人工核实。
+
+若重开后改绑其他订单，工作台会[核对同一工单上已退款的申请](assist/reuse.py)。仅改绑订单、改标题或追加“已确认，谢谢。”会转人工（`refund_request_reused`）。历史退款缺少工单快照时转人工（`refund_source_unavailable`）。新描述能识别出另一笔订单的新申请时，金额可以与上次相同，见[换绑与补充信息测试](tests/test_current_request.py)。
 
 ### 规则版本发布
 
@@ -141,17 +164,17 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 
 ```json
 {
-  "answer": "符合当前退款条件，可提交人工审批。[aurora-refund:v1:1]",
+  "answer": "客户申请退差价 55.50 元，需主管复核。[aurora-refund:v1:1] [aurora-refund:v1:2]",
   "proposal": {
     "action": "refund",
-    "amountCents": 29900,
+    "amountCents": 5550,
     "reason": "订单符合退货条件，待独立审批人复核。",
-    "citations": ["aurora-refund:v1:1"]
+    "citations": ["aurora-refund:v1:1", "aurora-refund:v1:2"]
   }
 }
 ```
 
-此例必须与实际 run 的证据、订单和余额一致才可能通过。动作只有 `refund / reply / abstain`；金额严格为整数，不能用浮点数、字符串或布尔值。`reply/abstain` 的金额必须为 0。回答中的引用 ID 与 `proposal.citations` 一致，均来自此次证据；退款至少引用退款类别证据。
+本例假定工单写明只退 55.50 元，订单与政策允许，本次运行读到了这两段证据。动作只有 `refund / reply / abstain`；金额严格为整数，不能用浮点数、字符串或布尔值。`reply/abstain` 的金额必须为 0。回答中的引用 ID 与 `proposal.citations` 一致，均来自此次证据；退款至少引用退款类别证据。
 
 模型输入中 `refundRequest` 与 `maxRefundCents` 分开提供。`mode=exact` 要求提案等于 `requestedCents`，`full` 要求覆盖完整剩余余额，`request` 允许可退上限内的正整数分。`none / declined / inquiry / unclear` 均不允许退款。无法确认的部分金额及超限申请会在调用模型前转人工，轨迹里的 `providerCalls` 可能为 0。
 
@@ -178,7 +201,7 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 
 ## 审批与数据一致性
 
-批准在 `BEGIN IMMEDIATE` 内完成：读取当前订单签收时间与资格，检查订单剩余金额、单笔 50000 分上限、租户累计 100000 分预算和方案中的政策版本；之后共同写入订单、模拟退款记录、审批、工单状态、幂等响应及审计。任一步失败会回滚。
+批准时，服务端在 `BEGIN IMMEDIATE` 事务内重查签收时间、退货资格、剩余金额、单笔 50000 分上限、租户累计 100000 分预算和引用的政策版本。订单、模拟退款、待对账记录、审批、工单状态、幂等响应及审计一起提交，失败则回滚。主管随后登记的商家流水在另一份数据库中独立提交。
 
 批准还会核对审批与原工单、原运行、工具返回和原申请人之间的关联，重新解析客户意愿和指定金额。`APPROVAL_SOURCE_MISMATCH`、`REFUND_REQUEST_MISMATCH`、`TICKET_ALREADY_REFUNDED` 都返回 HTTP 409，原提案可由独立主管拒绝。
 
@@ -188,16 +211,19 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 
 ## 开发验证与排错
 
-从仓库根目录执行：
+从仓库根目录依次执行。最后一条命令需要 Git 历史中的基线提交 `62e7d43`。
 
 ```bash
 (cd backend && ../.venv/bin/python -m pytest -q)
-(cd backend && ../.venv/bin/python evaluate.py)
+.venv/bin/python scripts/replay_reviews.py
+.venv/bin/python backend/evaluate.py --output runs/eval-demo.json
 .venv/bin/python backend/evaluate_recovery.py --case guard_saved
 .venv/bin/python scripts/compare_handoffs.py --output runs/comparison
 ```
 
-测试和评估使用临时数据库。`evaluate.py` 默认强制 demo；真实模型需显式 `--provider configured --allow-model-network`，见 [评测清单](../docs/真实模型评测清单.md)。
+上述命令都使用临时数据库。[工作台接口测试](tests/test_workbench.py)覆盖审批、只读核对与商家对账。`replay_reviews.py` 对比 8 张审批卡的读取次数和解码后的 JSON 大小，不测延迟。
+
+后三条命令检查历史入口 `app.main:app`。`evaluate.py` 默认用离线 demo，省略 `--output` 会覆盖 `backend/evidence/eval-demo.json`。真实模型需显式指定 `--provider configured --allow-model-network`，见[评测清单](../docs/真实模型评测清单.md)。`evaluate_recovery.py` 与 `compare_handoffs.py` 检查中断后运行、审批和本地账本的状态。
 
 | 现象 | 优先检查 |
 |---|---|

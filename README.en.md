@@ -1,19 +1,19 @@
 # CaseDesk · After-sales support workbench
 
-[简体中文](README.md) · English · [Quick start](#quick-start) · [Try eight tickets](backend/review_queue/practice.html?raw=1) · [Reviewer spot checks](docs/漏单抽查.md) · [Verification and evidence](#verification-and-evidence) · [Runbook](docs/运行与复核.md)
+[简体中文](README.md) · English · [Quick start](#quick-start) · [Reviewer spot checks](docs/漏单抽查.md) · [Verification and evidence](#verification-and-evidence) · [Runbook](docs/运行与复核.md)
 
-**[Try a case handoff (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+**Demos in Chinese** · [Hand off a queue](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html) · [Review eight tickets](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent-practice.html) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
 
 [![CaseDesk checks](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-CaseDesk lets support staff inspect an order, check the applicable policy and ask an agent to draft a reply with citations or propose a refund. A separate reviewer sees the original request and order, decides whether to approve it, and checks the simulated merchant receipt. Reviewers can also sample tickets that never reached the approval queue to find missed requests. At shift change, two people can work through the same list of tickets while reading each ticket's current version.
+CaseDesk is a local support workbench. An agent drafts a reply or proposes a refund. A reviewer checks the original request and order before approving it, then verifies the simulated merchant receipt. To find requests the agent missed, the reviewer samples tickets outside the approval queue.
 
 **Try turning the page.** You have read tickets 04 and 03. A colleague closes 04. Ticket 02 moves up from third place to second. Asking the live queue to skip the first two rows now skips an open ticket you have never seen.
 
 ![After 04 closes, offset pagination returns only 01. The handover list still returns 02 and 01.](docs/preview.png)
 
-[Download the interactive replay](https://raw.githubusercontent.com/1766421040-ux/casedesk-agent/main/backend/shiftboard/replay.html), save it as `replay.html` and open it locally in a browser. If you see source code, right-click the link and choose **Save Link As**. Select **总数不变的例子** (unchanged count), then switch between **接班人** (incoming reviewer) and **交班人的下一轮** (outgoing agent’s next round). The file contains all 64 recorded scenarios and requires no installation or server.
+Select **总数不变的例子** (unchanged count). Compare what the incoming reviewer sees with the outgoing agent’s next round. The [offline replay](https://raw.githubusercontent.com/1766421040-ux/casedesk-agent/main/backend/shiftboard/replay.html) includes all 64 scenarios. Save it as `replay.html` and open it locally.
 
 The interface and most linked guides are in Chinese. Customers, tickets and orders are synthetic. The demo sends no customer messages and makes no real payments. The default provider uses local rules and needs no model or API key.
 
@@ -88,7 +88,7 @@ If a reopened ticket is linked to a speaker order later, its [approval card](doc
 
 ## Finding requests missing from the approval queue
 
-A customer asks for a CNY 20 price adjustment. The agent fails to submit a request, so it never appears in the approval queue. Download the [eight-ticket exercise](backend/review_queue/practice.html?raw=1), save it as `practice.html` and open it locally. Decide whether each customer asked for action at that time, then submit your answers to see the explanations. The exercise includes reference labels. The live workbench leaves the decision to the reviewer.
+A customer asks for a CNY 20 price adjustment. The agent never submits a request, so the reviewer sees nothing in the approval queue. [Read eight tickets](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent-practice.html) and decide which customers asked for action right away. Submit the set to see the reasoning. The [offline exercise](backend/review_queue/practice.html?raw=1) includes the same reference answers. Reviewers in the workbench make their own decisions.
 
 In the [two-ticket walkthrough](docs/漏单抽查.md#客户后来改口应该按哪一句判), run the agent once on each ticket as support staff. Sign in as a reviewer and open **审批中心 → 漏单抽查** (Approval center → Spot checks). Set **抽查张数** (sample size) to 2 and **随机名额** (random slots) to 1. The workbench chooses one ticket using text rules and draws the other at random from the remainder. It reveals the groups only after submission.
 

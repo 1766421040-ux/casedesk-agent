@@ -1,19 +1,19 @@
 # CaseDesk · 售后工单 Agent
 
-简体中文 · [English](README.en.md) · [快速启动](#快速启动) · [试判八张工单](backend/review_queue/practice.html?raw=1) · [主管抽查](docs/漏单抽查.md) · [验证与证据](#验证与证据) · [运行与复核命令](docs/运行与复核.md)
+简体中文 · [English](README.en.md) · [快速启动](#快速启动) · [主管抽查](docs/漏单抽查.md) · [验证与证据](#验证与证据) · [运行与复核命令](docs/运行与复核.md)
 
-**[在线演示 · 模拟工单交接](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+**在线演示**　[模拟工单交接](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html) · [试判八张工单](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent-practice.html) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
 
 [![CaseDesk checks](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-CaseDesk 是一个本地售后工作台。客服核对订单和政策，让 Agent 起草带引用的答复或退款申请。另一位主管核对申请时的原文和订单，决定是否批准，再核对模拟商家的回执。主管也可以抽查未进审批的工单，找出遗漏的申请。交班时，两个人可以按同一份清单逐张查看工单的当前版本。
+CaseDesk 是一个本地售后工作台。客服让 Agent 起草带引用的答复或提交退款申请。主管核对客户原话和订单，批准申请后再查模拟商家的回执。如果客户明确要求退款，Agent 却没提交申请，主管可以从未进入审批的工单中抽查。
 
 **先试一次翻页。** 客服刚看完 04、03，同事就把 04 结案了。原本排第三的 02 移到第二位。按页码跳过两张，仍待处理的 02 就漏了。
 
 ![交班回放中，04 结案后 02 移到第一页。按页码继续只返回 01，交班清单仍返回 02 和 01。](docs/preview.png)
 
-[下载交班回放页](https://raw.githubusercontent.com/1766421040-ux/casedesk-agent/main/backend/shiftboard/replay.html)后保存为 `replay.html`，用浏览器在本地打开。如果浏览器显示源码，右键链接选择「链接另存为」。点击「总数不变的例子」，再切换「接班人」和「交班人的下一轮」。页面内嵌 64 组实验记录，无需安装依赖或启动服务。
+在交班页点「总数不变的例子」，对照「接班人」和「交班人的下一轮」各自看到了哪些工单。[离线回放](https://raw.githubusercontent.com/1766421040-ux/casedesk-agent/main/backend/shiftboard/replay.html)包含全部 64 组记录，保存为 `replay.html` 即可在本地打开。
 
 所有工单、客户与订单均为合成数据。演示不向客户发消息，不接真实支付。默认模式在本地执行规则，无需模型或密钥。
 
@@ -88,7 +88,7 @@ CASEDESK_PROVIDER=demo bash scripts/dev.sh
 
 ## 主管怎么查出没有进入审批的申请
 
-客户说“麻烦现在就给我提交 20 元的价保退款”，Agent 却没建审批。只看待审批列表，主管就看不到这次遗漏。可以先下载[八张工单的试判页](backend/review_queue/practice.html?raw=1)，保存为 `practice.html` 后在本地打开。逐张判断客户当时有没有要求立即办理，提交后对照解释。练习页内含参考答案，工作台由主管独立判断。
+客户说“麻烦现在就给我提交 20 元的价保退款”，Agent 却没建审批。请你当一次主管，[试判八张工单](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent-practice.html)。哪些客户要求现在办理，哪些只想问问条件？交卷后可以逐张核对理由。[离线练习页](backend/review_queue/practice.html?raw=1)也附有参考答案。工作台里的抽查由主管独立判断。
 
 在完整工作台的[两张工单示例](docs/漏单抽查.md#客户后来改口应该按哪一句判)中，用客服账号分别为两张工单各运行一次 Agent，再用主管账号进入「审批中心 → 漏单抽查」。抽查张数填 2，随机名额填 1。系统按正文规则选一张，再从剩余候选中随机抽一张。入选原因在提交后才显示。
 

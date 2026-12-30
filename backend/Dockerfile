@@ -5,6 +5,7 @@ RUN pip install --no-cache-dir -r requirements-lock.txt && useradd --create-home
 COPY app ./app
 COPY assist ./assist
 COPY workbench ./workbench
+COPY review_queue/__init__.py review_queue/sampling.py review_queue/triage.py ./review_queue/
 COPY relay/__init__.py relay/core.py ./relay/
 RUN mkdir -p /app/data && chown -R appuser:appuser /app
 USER appuser

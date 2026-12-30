@@ -69,6 +69,9 @@ Authorization: Bearer <login 返回的 token>
 | `GET /api/runs/{id}` | 读取轨迹与结果 | 不重放工具或业务动作 |
 | `GET /api/tickets/{id}/preview` | 读取本单与当前政策，返回带时间和工单版本的核对结果 | 不运行模型，不写审批或账本 |
 | `GET /api/approvals` | 旧版审批列表 | 当前租户，最多返回最近 500 条 |
+| `GET /api/spot-checks`、`GET /api/spot-checks/{id}` | 当前可抽数量和本人最近或指定批次 | 仅主管，同租户 |
+| `POST /api/spot-checks` | 生成一批未建审批的运行快照 | 仅主管，同时一批在审 |
+| `POST /api/spot-checks/{id}/labels` | 提交整批判断，返回命中数和可能范围 | 仅本人，同判可重试，异判冲突 |
 | `GET /api/reviews` | 申请时的工单快照、引用、原订单与商家对账状态 | 当前租户，分页读取 |
 | `POST /api/approvals/{id}/reconcile` | 登记模拟商家流水，或按历史流水重新核对 | reviewer，须有对应退款任务 |
 | `POST /api/approvals/{id}/decision` | 批准 / 拒绝 | 独立 reviewer；事务中重新校验 |
@@ -105,6 +108,14 @@ GET /api/audit?q=退款&status=approved&limit=20&offset=0
 `GET /api/reviews?q=AURORA-1001&status=unmatched&limit=8&offset=0` 搜索已保存的申请标题、客户、原订单及工单、审批、退款编号。可省略状态或指定 `pending / approved / rejected / unmatched`。最后一类包括未登记、回执待确认和存在冲突的记录。每页默认 8 条，范围 1–24。完整运行轨迹仍通过 `GET /api/runs/{id}` 读取。
 
 在审批卡提交 `POST /api/approvals/{id}/reconcile` 时只传 `{"refundId":"退款编号"}`。首次登记前服务端校验原审批、订单与金额。已登记后再次核对时，服务端会向模拟商家回查原流水，不会再次写入商家账本。商家数据保存在主库文件路径后追加 `.merchant.sqlite3` 的第二个文件中，备份时应一并保留。[测试步骤与异常处理](../docs/审批原文与商家对账.md)说明商家已经登记但本地尚未收到回执时如何恢复。
+
+### 漏单抽查
+
+主管打开[抽查窗口](../docs/漏单抽查.md)时才会请求 `GET /api/spot-checks`。响应中的 `eligible` 是本租户当前可抽的数量，`batch` 是本人最近的批次，第一次为 `null`。工单须处于待处理状态，最近一次运行成功且没有提交审批，运行后工单未再变更。这次运行一旦抽过就不再重复。
+
+向 `POST /api/spot-checks` 提交 `{"previous":null,"slots":8,"reserve":2}`。再次开批时换成上一批的编号。每批 1–24 张，随机名额包含在总数内。上批没结束、批号已过期或可抽张数不足时返回 409。
+
+交卷时向 `POST /api/spot-checks/{id}/labels` 提交 `{"labels":[{"runId":"运行编号","label":"yes"}]}`。示例是一张，实际列表必须完整覆盖本批，每个编号只出现一次。选项 `yes`、`no`、`unsure` 分别表示明确要求现在申请、没有要求、无法判断。按批次号和运行编号核对，顺序不限。未交卷时不返回每条的组别和判断。提交后 `estimatedTotal` 返回精确的分子、分母，无法估计时为 `null`。有未确定的判断或没查完又没留随机名额时，只给出可能范围。
 
 ### 编辑与状态变更
 

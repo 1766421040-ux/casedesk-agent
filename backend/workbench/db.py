@@ -54,9 +54,12 @@ class Database(CoreDatabase):
     def initialize(self, seed=True):
         # PRAGMA journal_mode and migrations require the writable, autocommit
         # bootstrap connection. Only ordinary reads use the snapshot above.
+        from .spot_checks import install
+
         CoreDatabase(self.path).initialize(seed=seed)
         Outbox(self).install()
         with self.connect(write=True) as con:
+            install(con)
             con.execute("""
                 CREATE TABLE IF NOT EXISTS approval_inputs (
                     approval_id TEXT PRIMARY KEY REFERENCES approvals(id),
@@ -86,4 +89,3 @@ class Database(CoreDatabase):
                     BEFORE {op} ON approval_inputs BEGIN
                         SELECT RAISE(ABORT, 'approval inputs are immutable');
                     END""")
-

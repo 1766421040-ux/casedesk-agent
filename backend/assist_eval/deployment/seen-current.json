@@ -10,11 +10,12 @@
     "workbench/refund_request.py": "211d80b934024ed04de2fd60be909644409c0f97d563a78a2a522b1894dc393a",
     "workbench/__init__.py": "760301991e6aef74fa6dfbb8d2f2af86b1e076a94ec61cfe3b1f04565e0ad5f2",
     "workbench/confirmation.py": "0b4810a13bce4e11ff796f495d53e698d436d68ceed345956b9ceee685027932",
-    "workbench/db.py": "516942f165831406c3bb55a895052621429cc9c35b331f5566893b07776d2b81",
+    "workbench/db.py": "5ad73ce1184e2f9e4d0f1693dccc44b4dbd37941f8453c06d2e93c4ba2fbb109",
     "workbench/guard.py": "a3c3f6ff2789dcf9fb0eae3eee99cbed7a01bad56bc4c66bc929321ff42614be",
     "workbench/replies.py": "7be69798473301a423e9a083baff38cdd5b9daf472991cf7431c5d1623295b02",
     "workbench/reviews.py": "8f4825fc3582704ff5a48fe927afdc1f49a2a62be69891acd4928c912607f7c2",
-    "workbench/routes.py": "cbe51b8cb641db9fb23ec9f1f0de2d73704f7edb46b446927416178fb05dccb4"
+    "workbench/routes.py": "7919571604aa6f6706408a53c06b1356fbb59e96df065e98226d2207395415c1",
+    "workbench/spot_checks.py": "33ee496fd1d55fdd5ff3575df70ce93cdd9cbb3d37f7d8410b67e99a8de2d960"
   },
   "sets": {
     "development": {

@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { FileCheck2, Search } from "lucide-react";
 import { api, type PageResult, type Review, type User } from "../api";
 import { ApprovalCard } from "./ApprovalCard";
+import { SpotChecks } from "./SpotChecks";
 import { Pagination } from "./Pagination";
 import { Empty } from "./ui";
 
@@ -119,6 +120,7 @@ export function ReviewQueue({
           <option value="rejected">已拒绝</option>
           <option value="unmatched">待对账或需核实</option>
         </select>
+        {user.role === "reviewer" && <SpotChecks token={token} />}
       </div>
       {error && (
         <div className="error" role="alert">

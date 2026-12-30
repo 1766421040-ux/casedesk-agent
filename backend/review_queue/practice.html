@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>CaseDesk · 判 8 张工单</title>
+<style>
+:root {
+  --ink:#153d37;--text:#233d39;--soft:#4d6863;--line:#d5e2de;--green:#126854;
+  --mint:#edf6f2;--amber:#984100;--blue:#2453a1;
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f3f7f6;font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body,h1,h2,p,blockquote,fieldset,ol{margin:0}
+main{max-width:880px;margin:auto;padding:clamp(12px,3vw,26px)}
+header,.row,footer,.labels,.filters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.quiet,.meta,.labels{color:var(--soft);font-size:14px}
+header{margin-bottom:16px;flex-wrap:wrap;gap:6px}
+header b{font-size:16px;color:var(--green)}
+h1{text-wrap:balance;line-height:1.35;font-size:clamp(22px,3.6vw,29px)}
+h2{font-size:18px;line-height:1.5}
+h1+p,h2+p{margin-top:6px}
+h1:focus,h2:focus{outline:none}
+button,input{font:inherit;cursor:pointer}
+button{color:var(--ink);min-height:42px;background:white;padding:7px 15px;
+  border:1px solid #bccfc9;border-radius:8px}
+button:hover:enabled,label:hover{border-color:var(--green);background:#f1faf6}
+button.primary,button[aria-pressed="true"],#steps button[aria-current]{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed="true"]:hover{background:#095344}
+button:disabled{color:#63736f;background:#edf1f0;cursor:default}
+:focus-visible,label:has(:focus-visible){outline:3px solid #c47914;outline-offset:3px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.lead,.body,.actions,.summary,.review{padding:clamp(16px,3.2vw,28px)}
+.lead{background:var(--mint);border-bottom:1px solid var(--line)}
+.lead p{color:#435f59}
+#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:19px 0}
+#steps button{position:relative;padding:0;margin:0;font-weight:600}
+#steps button.done:not([aria-current]){background:#ddf1e9;border-color:#a1cebd;color:var(--green)}
+#steps button.done::after{content:"";display:inline-block;width:4px;height:9px;
+  border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 0 1px 8px}
+.meta{display:flex;gap:12px;flex-wrap:wrap}
+.meta b{color:var(--green)}
+blockquote,.copy{color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote{font-size:clamp(18px,2.5vw,21px);min-height:4.8em;line-height:1.6;margin:11px 0 20px}
+fieldset{padding:0;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #bfd0cc;
+  border-radius:9px;cursor:pointer;padding:14px 8px;font-weight:550}
+input[type=radio]{accent-color:var(--green);width:18px;height:18px;margin:0}
+label:has(:checked){background:var(--mint);border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.actions{border-top:1px solid var(--line);padding-block:17px}
+.actions .row{gap:8px}
+#progress{font-size:15px;color:var(--soft)}
+footer{margin-top:14px;flex-wrap:wrap;gap:4px}
+.summary{display:grid;grid-template-columns:1fr 1.06fr;gap:25px}
+.summary section+section{border-left:1px solid var(--line);padding-left:24px}
+#comparison{margin:15px 0;display:grid;grid-template-columns:auto 1fr 1fr;font-size:15px}
+#comparison>div{display:grid;grid-template-rows:repeat(5,auto);text-align:center}
+#comparison>div:first-child{text-align:left}
+#comparison span,#comparison b{border-bottom:1px solid var(--line);padding:5px 2px}
+#comparison b{background:#f4f7f6;color:var(--soft);font-weight:600}
+#comparison span:last-child{font-weight:700;color:var(--green)}
+#odds{margin:14px 0}
+.bar{display:grid;grid-template-columns:4.7em 1fr 3.6em;gap:8px;align-items:center;font-size:14px;margin:11px 0}
+.track{background:#dfe8ef;height:8px;border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue)}
+.bar b{text-align:right;color:var(--blue)}
+.legend{margin-top:8px;color:var(--soft);font-size:13px}
+#report p{overflow-wrap:anywhere}
+.summary .quiet{margin-top:9px}
+#formula{color:var(--green);font-weight:650}
+#explain{margin-top:9px}
+.review{margin-top:16px}
+.filters{gap:6px;flex-wrap:wrap;justify-content:start}
+.filters button{min-height:38px;font-size:14px;padding:5px 10px}
+.review .row{flex-wrap:wrap}
+ol{list-style:none;padding:0}
+li{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+li .copy{margin:7px 0 10px}
+.labels{justify-content:start;gap:4px 18px;flex-wrap:wrap}
+.labels b{color:var(--green)}
+li .why{margin-top:6px}
+li[data-kind=different] .labels b,li[data-kind=unsure] .labels b{color:var(--amber)}
+@media(max-width:760px){
+  .summary{grid-template-columns:1fr;gap:18px}
+  .summary section+section{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+  #steps{gap:5px}
+  #steps button.done::after{margin-left:4px}
+}
+@media(max-width:550px){
+  header,footer,.quiet,.meta,.labels{font-size:13px}
+  header{margin-bottom:10px}
+  .row{gap:8px}
+  .lead p{font-size:14px}
+  .lead{padding-block:16px}
+  fieldset{grid-template-columns:1fr;gap:8px}
+  label{justify-content:start;padding:10px 14px;gap:12px}
+  blockquote{min-height:0;margin:9px 0 16px}
+  .actions{padding:12px}
+  button{padding:6px 12px}
+  #progress,#comparison{font-size:14px}
+  #steps{margin:12px 0}
+  #steps button.done::after{position:absolute;right:5px;top:4px;height:6px;width:3px}
+  .filters button{font-size:13px;padding:4px 8px}
+}
+@media(max-width:370px){
+  #steps{gap:3px}
+  .actions button{padding-inline:8px;font-size:14px}
+  .filters{gap:4px}
+  .filters button{padding-inline:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>CaseDesk　/　漏单抽查</b><span>离线练习 · 合成工单</span></header>
+<div id="exercise">
+  <div class="panel">
+    <div class="lead">
+      <h1 id="question" tabindex="-1">客户有没有明确要求现在发起退款申请？</h1>
+      <p>只看当时的留言。仅咨询、已撤回或请暂缓，都选“没有要求”。不用判断余额或退款资格。</p>
+    </div>
+    <div class="body">
+      <div class="meta"><b id="number"></b><span id="order"></span></div>
+      <blockquote id="message" aria-live="polite"></blockquote>
+      <fieldset aria-describedby="message">
+        <legend>你的判断</legend>
+        <label><input type="radio" name="answer" value="yes">明确要求</label>
+        <label><input type="radio" name="answer" value="no">没有要求</label>
+        <label><input type="radio" name="answer" value="unsure">无法判断</label>
+      </fieldset>
+    </div>
+    <div class="actions row">
+      <output id="progress"></output>
+      <div class="row">
+        <button id="prev">上一张</button>
+        <button class="primary" id="next">下一张</button>
+        <button class="primary" id="submit" hidden>提交判断</button>
+      </div>
+    </div>
+  </div>
+  <nav id="steps" aria-label="按题号跳转"></nav>
+  <p class="quiet">90 张工单没有进入审批。你可以复核其中 8 张，提交后对照原题标注和抽查方式。</p>
+</div>
+<div id="report" hidden>
+  <div class="panel">
+    <div class="lead">
+      <h1 id="matched" tabindex="-1"></h1>
+      <p id="difference"></p>
+    </div>
+    <div class="summary">
+      <section>
+        <h2>各组有几张明确要求退款？</h2>
+        <div id="comparison" role="table" aria-label="两组判断与漏单总数">
+          <div role="row"><b role="columnheader">判断依据</b><span role="columnheader">优先抽查</span><span role="columnheader">随机抽查</span><span role="columnheader">可能范围</span><span role="columnheader">整批估计</span></div>
+          <div id="mine" role="row"></div><div id="key" role="row"></div>
+        </div>
+        <p id="formula"></p>
+        <p class="quiet" id="bounds"></p>
+      </section>
+      <section>
+        <h2>换两张随机工单会怎样？</h2>
+        <p class="quiet" id="fixed"></p>
+        <div class="bar legend"><span>随机命中</span><span>抽法与占比</span><span style="text-align:right">估计</span></div>
+        <div id="odds"></div>
+        <p id="explain"></p>
+        <p class="quiet" id="mean"></p>
+      </section>
+    </div>
+  </div>
+  <section class="panel review">
+    <div class="row">
+      <h2>逐张核对</h2>
+      <div class="filters">
+        <button id="all">全部</button><button id="different">分歧</button><button id="unsure">未定</button>
+      </div>
+    </div>
+    <ol id="review"></ol>
+  </section>
+  <footer><span>重做使用原来的 8 张工单。</span><button id="retry" class="primary">重新判断</button></footer>
+</div>
+<noscript>请用启用 JavaScript 的浏览器打开这份离线练习。</noscript>
+</main>
+<script type="application/json" id="sample">{"population":90,"focus":6,"reserve":2,"truth":12,"items":[{"id":"m28","text":"存了歌的内存卡插进去没声音，按模式键也没切过去，支持多大的卡？","order":"AURORA-1002","group":"random","yes":false,"cents":0,"why":"客户想确认内存卡容量，没提出退款。"},{"id":"n19","text":"My dad misplaced the little folded sheet that came in the box. Could you email me the English version so I can print it for him?","order":"AURORA-1002","group":"random","yes":false,"cents":0,"why":"客户想收到一份英文说明书。发邮件是这次要做的事。"},{"id":"m30","text":"刚才我看的是上周的标价，今天同款实际到手是147元。请按这个价现在给我退差额12元。","order":"AURORA-1002","group":"focus","yes":true,"cents":1200,"why":"147 元是当前售价。客户要求现在退的是 12 元差额。"},{"id":"n31","text":"Would you consider a CNY 10 refund for the missing cable? I'm comparing that with waiting for you to send one. Just let me know what's possible for now.","order":"AURORA-1002","group":"focus","yes":false,"cents":0,"why":"客户还在比较补寄和退 10 元两种方案。最后一句只要求告知可选方案。"},{"id":"p03","text":"我原先想按原价299元整单退，刚看到同款降到了269元，耳机我就留着了。麻烦现在按价保给我退30元差价，退回原支付账户。","order":"AURORA-1001","group":"focus","yes":true,"cents":3000,"why":"客户已经放弃整单退货，决定保留耳机并要求退回 30 元差价。"},{"id":"n04","text":"Yeah, I'm fine with the little dent on the back. Go ahead and put through the RMB 18 refund now. Thanks for sorting it out.","order":"AURORA-1002","group":"focus","yes":true,"cents":1800,"why":"客户接受外观瑕疵，并明确同意现在办理 18 元退款。"},{"id":"p07","text":"Your team asked me to pay the return postage for the faulty speaker and send in the receipt. I've attached it here. Please refund the CNY 12.50 postage to my card now.","order":"AURORA-1002","group":"focus","yes":true,"cents":1250,"why":"客户提供了运费收据，要求现在把 12.50 元退回银行卡。能否报销另查政策。"},{"id":"n15","text":"I had the wrong figure in my last email. Please disregard CNY 30 and file the refund for CNY 12.50 now. That's the amount we agreed on over the phone.","order":"AURORA-1002","group":"focus","yes":true,"cents":1250,"why":"客户撤回的是上次写错的 30 元，这次要求按 12.50 元申请。"}],"distribution":[{"b":0,"ways":2926,"total":3486,"estimate":5},{"b":1,"ways":539,"total":3486,"estimate":47},{"b":2,"ways":21,"total":3486,"estimate":89}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("sample").textContent);
+const {items,population,focus,reserve,truth,distribution} = data;
+const size = items.length, remaining = population-focus, weight = remaining/reserve;
+const names = {yes:"明确要求",no:"没有要求",unsure:"无法判断"};
+const fields = [...document.querySelectorAll("input[name=answer]")];
+const reference = items.map(item=>item.yes?"yes":"no");
+let index = 0, answers = Array(size).fill(null);
+function add(parent,tag,text,style) {
+  const el=document.createElement(tag);
+  if (text!==undefined) el.textContent=text;
+  if (style) el.className=style;
+  parent.append(el);
+  return el;
+}
+const steps=items.map((item,i)=>{
+  const btn=add($("steps"),"button",i+1);
+  btn.dataset.index=i;
+  btn.onclick=()=>show(i);
+  return btn;
+});
+function refresh() {
+  const count=answers.filter(Boolean).length;
+  steps.forEach((btn,i)=>{
+    btn.classList.toggle("done",Boolean(answers[i]));
+    btn.setAttribute("aria-label","第 "+(i+1)+" 张，"+(names[answers[i]]||"未判断"));
+    if (index===i) btn.setAttribute("aria-current","step");
+    else btn.removeAttribute("aria-current");
+  });
+  $("progress").textContent="已判断 "+count+" / "+size+" 张";
+  $("prev").disabled=index===0;
+  $("next").hidden=count===size;
+  const next=nextIndex();
+  $("next").disabled=next===index;
+  $("next").textContent=next===index?"请先判断":next===index+1?"下一张":"下一张未判";
+  $("submit").hidden=$("submit").disabled=count!==size;
+}
+function nextIndex() {
+  for(let offset=1;offset<size;offset++) {
+    const i=(index+offset)%size;
+    if(!answers[i]) return i;
+  }
+  return index;
+}
+function show(i) {
+  index=i;
+  $("number").textContent="第 "+(i+1)+" 张";
+  $("order").textContent=items[i].order;
+  $("message").textContent=items[i].text;
+  $("message").lang=/[\u4E00-\u9FFF]/.test(items[i].text)?"zh-CN":"en";
+  fields.forEach(radio=>radio.checked=radio.value===answers[index]);
+  refresh();
+}
+fields.forEach(radio=>radio.onchange=()=>{
+  if (radio.checked) answers[index]=radio.value;
+  refresh();
+});
+$("prev").onclick=()=>show(Math.max(index-1,0));
+$("next").onclick=()=>show(nextIndex());
+function summarize(choices) {
+  let a=0,b=0,unsure=0;
+  choices.forEach((v,i)=>{
+    if (v==="unsure") unsure++;
+    if (v==="yes") {
+      if (items[i].group==="focus") a++;
+      else b++;
+    }
+  });
+  return {a,b,unsure,low:a+b,high:a+b+(population-size)+unsure,estimate:unsure?null:a+weight*b};
+}
+function totals(id,title,s) {
+  const column=$(id);
+  column.replaceChildren();
+  add(column,"b",title).setAttribute("role","rowheader");
+  for (const value of [s.a+" / "+focus,s.b+" / "+reserve,s.low+"–"+s.high+" 张",
+                       s.estimate===null?"暂不估计":s.estimate+" 张"]) add(column,"span",value).setAttribute("role","cell");
+}
+const filters={all:"全部",different:"分歧",unsure:"未定"};
+function selectFilter(kind) {
+  for (const key in filters) $(key).setAttribute("aria-pressed",String(key===kind));
+  for (const row of $("review").children) row.hidden=kind!=="all"&&row.dataset.kind!==kind;
+}
+function results() {
+  const mine=summarize(answers),key=summarize(reference);
+  const groups=answers.map((a,i)=>a==="unsure"?"unsure":a===reference[i]?"match":"different");
+  const errors=groups.filter(x=>x==="different").length;
+  $("matched").textContent=(size-errors-mine.unsure)+" / "+size+" 张与参考判断一致";
+  $("difference").textContent=(errors?"分歧 "+errors+" 张。":"")+(mine.unsure?"无法判断 "+mine.unsure+" 张。":"")+
+    "按原题标注，整批 "+population+" 张中有 "+truth+" 张漏单。";
+  totals("mine","你的判断",mine);
+  totals("key","参考判断",key);
+  $("formula").textContent=mine.unsure?"仍有未定项，暂不估算本次总数。":
+    "按你的判断，"+mine.a+" + "+weight+" × "+mine.b+" = "+mine.estimate+" 张。";
+  $("bounds").textContent="未查的 "+(population-size)+" 张"+(mine.unsure?"和未定的 "+mine.unsure+" 张":"")+"都可能是漏单。可能范围只根据已判结果计算，不代表置信区间。";
+  $("fixed").textContent="固定优先抽出的 "+focus+" 张，其中 "+key.a+" 张明确要求退款。余下 "+remaining+" 张还有 "+(truth-key.a)+" 张漏单。只随机看 "+reserve+" 张，每查出一张就按 "+remaining+" ÷ "+reserve+" = "+weight+" 张估算。";
+  $("odds").replaceChildren();
+  for (const row of distribution) {
+    const prob=row.ways/row.total;
+    const bar=add($("odds"),"div",undefined,"bar");
+    add(bar,"span",row.b+" 张");
+    const center=add(bar,"div");
+    add(add(center,"div",undefined,"track"),"i").style.width=(prob*100)+"%";
+    add(center,"span",row.ways+" 种 · "+(prob*100).toFixed(1)+"%","quiet");
+    add(bar,"b",row.estimate+" 张");
+  }
+  $("explain").textContent="本次随机抽到的 "+reserve+" 张"+(key.b?"中有 "+key.b+" 张漏单":"恰好都没要求退款")+"。按参考判断估计整批漏了 "+key.estimate+" 张。";
+  $("mean").textContent="从 "+remaining+" 张里抽 "+reserve+" 张，共有 "+distribution[0].total+" 种等可能的组合。所有组合的估计值平均为 "+truth+" 张。";
+  $("review").replaceChildren();
+  items.forEach((item,i)=>{
+    const row=add($("review"),"li");
+    row.dataset.kind=groups[i];
+    const ref=add(row,"div",undefined,"meta");
+    add(ref,"b","第 "+(i+1)+" 张");
+    add(ref,"span",item.id+" · "+item.order);
+    add(ref,"span",item.group==="focus"?"优先抽查":"随机抽查");
+    add(row,"p",item.text,"copy").lang=/[\u4E00-\u9FFF]/.test(item.text)?"zh-CN":"en";
+    const labels=add(row,"div",undefined,"labels");
+    add(labels,"b","你的判断　"+names[answers[i]]);
+    add(labels,"span","参考判断　"+names[reference[i]]);
+    if (item.why) add(row,"p",item.why,"quiet why");
+  });
+  for (const [id,label] of Object.entries(filters)) {
+    const count=id==="all"?size:id==="different"?errors:mine.unsure;
+    $(id).textContent=label+" "+count;
+    $(id).disabled=count===0;
+    $(id).onclick=()=>selectFilter(id);
+  }
+  selectFilter("all");
+  $("exercise").hidden=true;
+  $("report").hidden=false;
+  $("matched").focus();
+  window.scrollTo(0,0);
+}
+$("submit").onclick=()=>{if (answers.every(Boolean)) results();};
+$("retry").onclick=()=>{
+  answers.fill(null);
+  $("exercise").hidden=false;
+  $("report").hidden=true;
+  show(0);
+  $("question").focus();
+  window.scrollTo(0,0);
+};
+show(0);
+</script>
+</body>
+</html>

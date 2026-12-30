@@ -34,6 +34,8 @@ export const auditActions: Record<string, string> = {
   "approval.requested": "提交退款审批",
   "approval.approved": "批准退款",
   "approval.rejected": "拒绝退款",
+  "spot.started": "开始漏单抽查",
+  "spot.completed": "提交抽查判断",
   "refund.simulated": "写入本地模拟账本",
   "reconciliation.leased": "领取商家对账任务",
   "reconciliation.delivered": "核对商家回执",

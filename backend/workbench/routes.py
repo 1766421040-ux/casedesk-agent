@@ -16,6 +16,7 @@ from .reconcile import Reconciliation
 from .guard import RequestConflict
 from .replies import configure_workflow
 from .reviews import read_page
+from . import spot_checks
 
 
 class ReconcileRequest(StrictModel):
@@ -85,6 +86,6 @@ def register(app):
     def reconcile(approval_id: str, request: ReconcileRequest, user=Depends(current_user)):
         return service.run(user, approval_id, request.refundId)
 
+    spot_checks.register(router, db, current_user)
     app.include_router(router)
     return app
-

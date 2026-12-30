@@ -1,0 +1,201 @@
+.review-tools .spot-open {
+  margin-left: auto;
+  color: var(--green);
+  padding: 9px 14px;
+}
+.spot-modal {
+  width: min(680px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  color: var(--dark);
+  border: 0;
+  border-radius: 13px;
+  box-shadow: 0 20px 65px #16312f38;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.spot-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.spot-modal::backdrop {
+  background: #112e2aaa;
+}
+.spot-modal header,
+.spot-modal footer,
+.spot-counts,
+.spot-choices,
+.spot-choices label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.spot-modal header,
+.spot-modal footer {
+  padding: 15px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.spot-modal footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.spot-modal footer strong {
+  margin-left: 10px;
+  color: #8b490e;
+}
+.spot-modal h2,
+.spot-modal footer span {
+  margin-right: auto;
+}
+.spot-modal h2 {
+  font-size: 20px;
+}
+.spot-modal h3 {
+  font-size: 16px;
+}
+.spot-modal .icon-button {
+  color: #526b62;
+  padding: 5px;
+}
+.spot-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px;
+}
+.spot-intro,
+.spot-question p,
+.spot-hint,
+.spot-modal footer {
+  color: #496559;
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.spot-intro {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.spot-counts {
+  align-items: end;
+  margin: 12px 0;
+}
+.spot-modal label {
+  margin: 0;
+}
+.spot-counts label {
+  flex: 1 1 90px;
+  min-width: 0;
+}
+.spot-counts input {
+  font-size: 15px;
+  padding: 7px 10px;
+  margin-top: 4px;
+}
+.spot-counts .primary {
+  flex: 1 1 110px;
+}
+.spot-warning,
+.spot-question {
+  padding: 13px 24px;
+  background: #eff7f2;
+}
+.spot-warning {
+  background: #fff5ed;
+  color: #942f1a;
+}
+.spot-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.spot-item + .spot-item {
+  margin-top: 16px;
+}
+.spot-item legend {
+  width: 100%;
+  padding: 0;
+  color: #546b61;
+  font-size: 12px;
+}
+.spot-item + .spot-item legend {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.spot-item legend span {
+  display: inline-block;
+  max-width: 100%;
+  margin-left: 8px;
+  color: #8b490e;
+}
+.spot-item p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+  color: #203330;
+  font-size: 15px;
+}
+.spot-choices label {
+  cursor: pointer;
+  gap: 5px;
+  padding: 6px 0;
+  color: #4b605a;
+  font-weight: 400;
+}
+.spot-choices input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--green);
+}
+.spot-choices label:has(:checked),
+.spot-item strong,
+.spot-modal summary {
+  color: var(--green);
+  font-weight: 600;
+}
+.spot-modal summary {
+  cursor: pointer;
+  margin-block: 10px;
+}
+.spot-modal details {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding-bottom: 6px;
+}
+.spot-modal .spot-summary {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.spot-results .spot-hint:last-child {
+  margin-top: 6px;
+}
+@media (max-width: 520px) {
+  .spot-modal header,
+  .spot-modal footer,
+  .spot-question,
+  .spot-warning,
+  .spot-body {
+    padding: 12px 14px;
+  }
+  .spot-modal h2 {
+    font-size: 17px;
+  }
+  .spot-modal h3 {
+    font-size: 15px;
+  }
+  .spot-item legend span,
+  .spot-modal footer strong {
+    display: block;
+    margin-left: 0;
+  }
+  .spot-choices {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .spot-choices label {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

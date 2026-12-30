@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CaseDesk · 交班清单与实时队列</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#142d38;background:#f4f7f6;line-height:1.6;--ink:#102d36;--sub:#50656e;--line:#d5e0df;--teal:#04685f;--soft:#e4f5ee;--red:#96361c;--rose:#ffede3;--white:#fff}
+*{box-sizing:border-box}
+body,h1,h2,p,pre,button{margin:0}
+body{font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer;line-height:1.5}
+button,summary{touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #127acf;outline-offset:3px}
+button:hover{filter:brightness(.96)}
+b,strong,th{font-weight:650}
+main{width:min(1160px,100%);margin:auto;padding:18px clamp(14px,3vw,40px) 50px}
+.brand,.row,.cta,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{font-size:13px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:13px}
+.brand strong{letter-spacing:.25px;color:var(--ink);display:inline-flex;gap:9px;align-items:center;font-size:16px}
+svg{width:26px;height:26px}
+h1{font-size:clamp(25px,3.2vw,36px);line-height:1.35;letter-spacing:-.02em;margin:22px 0 5px}
+h2,.title{font-size:17px;line-height:1.45;font-weight:650}
+.intro,.muted,.note{color:var(--sub)}
+.muted,.note{font-size:13px}
+.intro{max-width:60em}
+.section{background:white;border-radius:15px;border:1px solid var(--line);margin-top:16px;padding:18px 20px}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:13px 0 15px}
+.toggle,.tab{background:white;border-radius:8px;border:1px solid #bfcecd;padding:8px 12px;font-size:14px}
+.toggle{text-align:left;white-space:normal;display:flex;align-items:center;gap:7px;line-height:1.45}
+.toggle:before{content:"";display:flex;justify-content:center;align-items:center;flex:0 0 14px;height:14px;border:1.5px solid #98aba9;border-radius:4px;font-weight:700;font-size:12px}
+.toggle[aria-pressed=true],.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.toggle[aria-pressed=true]:before{content:"✓";background:#fff;color:var(--teal);border-color:white}
+.plain{padding:3px 5px;background:transparent;border:0;color:var(--teal);font-size:13px;font-weight:620}
+#mask,.mono,.id,.nums td{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.timeline{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:11px;color:#e7f4f2;background:var(--ink)}
+.step{padding:15px 19px;min-width:0}
+.step + .step{border-left:1px solid #436169}
+.step p{font-size:13px;color:#bdd0d0}
+.stamp{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+.stamp span{font-size:12px;color:#b9cecf}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step .flow{margin:9px 0}
+.id{border-radius:6px;display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:center;min-width:42px;color:#1e4552;background:#ecf1f3;font-size:14px;min-height:30px;padding:3px 8px;gap:4px;font-weight:600;white-space:nowrap}
+.id small{font:11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-weight:550}
+.id.add{color:#433586;background:#f0ebff}
+.id.old{color:var(--red);background:var(--rose)}
+.id.live{color:#075f50;background:#b9f0d8}
+.id.read{color:#e1edee;background:#335762}
+.dash{align-self:stretch;border-left:1px dashed #afc4c9;margin:0 4px}
+.verdict{border-left:3px solid #1f897b;padding:1px 0 1px 10px;margin:14px 0 0;font-size:15px;color:#214955}
+.report{margin-top:14px}
+.method{display:grid;grid-template-columns:minmax(132px,.9fr) minmax(255px,1.55fr) 1.25fr;gap:10px;align-items:center;min-height:49px;border-top:1px solid #e2e9e8;padding:7px 4px}
+.method:first-child{border-top:none;min-height:auto;padding-top:0}
+.method.head{font-size:13px;color:var(--sub)}
+.method strong{font-weight:600;font-size:14px}
+.flag{font-size:13px;background:var(--rose);border-radius:5px;color:var(--red);padding:3px 7px;white-space:nowrap}
+.good{font-weight:580;font-size:13px;color:var(--teal)}
+.note{line-height:1.75;margin-top:11px}
+.tabset{display:flex;gap:5px;flex-wrap:wrap}
+.tab{padding:5px 10px;font-size:13px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:9px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:9px;padding:12px;display:grid;gap:5px;background:#fbfcfc}
+.card h3{font-size:14px;margin:0;overflow-wrap:anywhere}
+.card strong{font-size:13px;color:var(--teal)}
+.card .warn{color:var(--red)}
+.card .grey{color:var(--sub)}
+.card .id{font-size:13px;min-height:24px;min-width:35px}
+.summaryline{margin:10px 0 0;font-size:14px;color:#244b55}
+table.nums{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+.nums td,.nums th{padding:9px 11px;text-align:right;border-bottom:1px solid #e2e9e8}
+.nums thead th{color:var(--sub);font-weight:500;font-size:13px}
+.nums th:first-child{text-align:left}
+.nums tr:last-child td,.nums tr:last-child th{border-bottom:none}
+.nums tr:last-child{color:var(--teal);background:#f0f8f5}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+summary{font-size:14px;color:var(--teal);cursor:pointer}
+pre{overflow:auto;max-height:360px;max-width:100%;font-size:12px;background:#f2f6f5;border-radius:8px;padding:14px;margin-top:11px;tab-size:2}
+a{color:var(--teal)}
+@media(max-width:940px){.controls{grid-template-columns:repeat(3,1fr)}.timeline{grid-template-columns:1fr 1fr}.method{grid-template-columns:minmax(125px,.9fr) 1.6fr 1.2fr}}
+@media(max-width:700px){.timeline{grid-template-columns:1fr}.step + .step{border-left:0;border-top:1px solid #436169}.section{padding:14px}.method{grid-template-columns:minmax(108px,.95fr) 1.5fr;padding:10px 0;gap:6px}.method .judgment{grid-column:2}.method.head{display:none}.id{min-width:34px;min-height:26px;padding:4px 6px;font-size:13px}.nums td,.nums th{padding:8px 4px}.nums th{font-size:12px}.nums thead th{font-size:12px}.nums td{font-size:13px}.id small{font-size:10px}.bar .muted{flex-basis:100%}.brand{font-size:12px}.control-heading{align-items:flex-start}.toggle{font-size:13px;padding:7px}.note{font-size:12px}}
+@media(max-width:510px){.controls{grid-template-columns:repeat(2,1fr)}.intro{font-size:14px}.step{padding:12px 13px}.method{grid-template-columns:105px 1fr}.tickets{grid-template-columns:1fr 1fr}.card{padding:9px}.tab{padding:5px 9px}.title,h2{font-size:16px}.nums td{font-size:12px}.mono{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand">
+<strong><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#076a60"/><path d="M7 9h16M7 15h8m-8 6h5m4-1 3 3 5-8" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.2"/></svg>CaseDesk <span class="muted">交班复盘</span></strong>
+<span>64 种组合 · 合成工单</span>
+</header>
+<h1>翻到下一页，哪些工单会漏掉？</h1>
+<p class="intro">交班时有四张待处理工单，每页看两张。核对完 04 和 03 后，同事还在处理队列。试着改变翻页前发生的事，比较五种做法。</p>
+<section class="section" aria-labelledby="event-title">
+<div class="row control-heading"><h2 id="event-title">翻页前发生了什么</h2>
+<div class="cta"><span class="muted" id="mask"></span><button class="plain" id="reset">恢复示例</button><button class="plain" id="equal">总数不变的例子</button><button class="plain" id="clear">清空</button></div></div>
+<div class="controls" id="events"></div>
+<div class="timeline">
+<div class="step"><div class="stamp"><b>交班时的顺序</b><span>按创建时间和编号倒序</span></div><div class="flow" id="initial"></div><p>虚线左边已看过，右边还没看。</p></div>
+<div class="step"><div class="stamp"><b>翻页时的待处理队列</b><span id="delta"></span></div><div class="flow" id="live"></div><p id="live-note"></p></div>
+</div>
+<div role="status" aria-live="polite"><p class="verdict" id="finding"></p></div>
+</section>
+<section class="section" aria-labelledby="method-title">
+<div class="bar"><h2 id="method-title">第二页起，实际拿到了什么</h2><span class="muted">核对交班时的四张，后续页看当前版本</span></div>
+<div id="methods" class="report"></div>
+<p class="note">游标从 03 之后继续查当前队列。整行副本保留最初的正文。后两种都记住起始编号并回读现状，交班清单还把顺序保存在服务端。紫色为后来才符合筛选的工单，橙色为退出、重复或旧版本。</p>
+</section>
+<section class="section" aria-labelledby="handover-title">
+<div class="row"><h2 id="handover-title">接班后，谁看过哪个版本？</h2>
+<div id="perspective" class="tabset" aria-label="切换观察者">
+<button class="tab" data-side="owner">交班人</button><button class="tab" data-side="recipient">接班人</button><button class="tab" data-side="next">交班人的下一轮</button>
+</div></div>
+<div class="tickets" id="cards"></div><p class="summaryline" id="carry"></p>
+<p class="note">这份清单只固定成员和次序。原工单退出筛选仍保留位置，新进工单若仍匹配，将在下一轮出现。每个人只继承自己已看过且版本未变的记录。标记已读不会改变业务状态。</p>
+</section>
+<section class="section" aria-labelledby="stats-title">
+<div class="bar"><h2 id="stats-title">换一个验收条件，结论就变了</h2><span class="muted">六个事件各发生或不发生，共 64 种组合</span></div>
+<table class="nums"><thead><tr><th scope="col">做法</th><th scope="col">不漏仍<br>匹配的原单</th><th scope="col">原序<br>逐张一次</th><th scope="col">原序逐张一次<br>且后页版本正确</th></tr></thead><tbody id="summary"></tbody></table>
+<p class="note">首项只检查仍匹配的原单，允许重复和新进工单。按这个标准，普通游标在这批记录里已经足够。最后一列检查翻页后取到的记录，第一页不会自动推送新版本。若只有一名客服、无需跨设备恢复，客户端保存编号再回读即可。</p>
+<p class="note">工单均为模拟数据。各方法共用临时 SQLite 库。游标用 SQL，其余用工单和清单接口。全程未调用模型、审批或退款。这 64 组只覆盖两次读取之间的六种指定变化，不能当作线上故障率。页面直接读取本地已保存记录。</p>
+<details><summary>查看当前组合的复盘记录与复现命令</summary><p class="note">进入源码的 backend 目录，用 <code id="cmd"></code> 复跑这一组。工单编号已缩写。X 在记录中记作 0-。每个二元组记录工单编号和版本。recipient 还记录筛选状态、接班人进度和交班人是否已读当前版。next 的第三项表示已读是否沿用。命令依赖项目后端环境。</p><pre id="receipt"></pre></details>
+</section>
+</main>
+<script type="application/json" id="trace">%%TRACE%%</script>
+<script>
+"use strict";
+const payload=JSON.parse(document.getElementById("trace").textContent);
+const names={offset:"按页码跳过",cursor:"普通游标",copy:"冻结整行",refetch:"客户端存编号",manifest:"服务端交班单"};
+const labels=["04 结案","02 结案","01 移出筛选","00 重开","X 改入筛选","05 新建"];
+const $=id=>document.getElementById(id);
+const alias=k=>k==="0-"?"X":k;
+const display=ks=>ks.map(alias).join("、");
+const chip=(k,cls="",desc="")=>'<span class="id '+cls+'">'+alias(k)+(desc?'<small>'+desc+'</small>':"")+'</span>';
+const keys=rows=>rows.map(x=>x[0]);
+let mask=1, side="owner";
+function findings(h,key){
+ const rows=h.remaining[key], first=keys(h.first), ids=first.concat(keys(rows)), old=keys(h.initial);
+ const present=keys(h.live), missed=old.filter(k=>!ids.includes(k)), added=ids.filter(k=>!old.includes(k));
+ const repeat=ids.filter((k,i)=>ids.indexOf(k)!==i), latest=Object.fromEntries(h.recipient.map(r=>[r[0],r[1]]));
+ const stale=rows.filter(([k,v])=>v!==latest[k]&&latest[k]!==undefined).map(r=>r[0]);
+ const left=old.filter(k=>!present.includes(k));
+ const pills=rows.map(([k,v])=>{
+  if(stale.includes(k))return chip(k,"old","旧版");
+  if(left.includes(k))return chip(k,"old","退出");
+  if(added.includes(k))return chip(k,"add","新进");
+  if(repeat.includes(k))return chip(k,"old","重复");
+  return chip(k);
+ }).join("");
+ const msg=[];
+ for(const [f,a] of [["漏掉 ",missed],["重复 ",repeat],["混入 ",added],["旧版 ",stale]])if(a.length)msg.push('<span class="flag">'+f+display(a)+'</span>');
+ return {issues:msg.join("")||'<span class="good">符合交班要求</span>',pills:pills||'<span class="muted">没有返回工单</span>',missed,added,repeat,stale,left};
+}
+function cards(h){
+ document.querySelectorAll("[data-side]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.side===side)));
+ const wave=side==="next", next=Object.fromEntries(h.next.map(x=>[x[0],x[2]]));
+ const rows=wave?h.next:h.recipient;
+ $("cards").innerHTML=rows.map(r=>{
+  const [k,v]=r, gone=!wave&&r[2]==="left", extra=!keys(h.initial).includes(k), checked=wave?next[k]:r[4];
+  const stale=!wave&&keys(h.first).includes(k)&&!checked;
+  const note=wave?(checked?"沿用本人的已读":"本轮待看"):side==="recipient"?(checked?"本人待看 · 对方已读":"本人待看"):(stale?"版本变了，需重看":checked?"本人已看过":"本人待看");
+  const tag=gone?"退出筛选":extra?"本轮新进":"仍待处理";
+  return '<article class="card"><div class="row">'+chip(k,gone?"old":extra?"add":"")+'<span class="muted">v'+v+'</span></div><h3>'+payload.data.titles[k]+'</h3><span class="muted">'+tag+'</span><strong class="'+(stale&&side==="owner"?"warn":(!checked||side==="recipient"?"grey":""))+'">'+note+'</strong></article>';
+ }).join("")||'<span class="muted">这轮没有待看的工单。</span>';
+ const inherited=h.next.filter(x=>x[2]).length;
+ let note;
+ if(wave)note="新一轮收进 "+h.newMatches+" 张新进工单，沿用 "+inherited+" 张未改版的已读记录，还有 "+(rows.length-inherited)+" 张待看。";
+ else if(side==="recipient")note="接班人可以看到对方的进度，但四张都还要自己看。另有 "+h.newMatches+" 张新进工单，下一轮纳入。";
+ else note="交班人已看过当前版本 "+h.ownerChecked+" 张，旧版已读失效 "+h.stale+" 张。另有 "+h.newMatches+" 张新进工单，下一轮纳入。";
+ $("carry").textContent=note;
+}
+function render(){
+ const h=payload.data.histories[mask], before=keys(h.initial), live=keys(h.live);
+ $("mask").textContent="组合 "+String(mask).padStart(2,"0");
+ $("events").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(Boolean(mask&(1<<i)))));
+ $("initial").innerHTML=before.map((k,i)=>(i===2?'<span class="dash"></span>':"")+chip(k,i<2?"read":"live")).join("");
+ $("live").innerHTML=live.map((k,i)=>(i===2?'<span class="dash"></span>':"")+chip(k,!before.includes(k)?"add":i<2?"read":"live")).join("");
+ $("delta").textContent="当前 "+live.length+" 张";
+ $("live-note").textContent="按页码查第二页会跳过 "+display(live.slice(0,2))+"。";
+ const curr=findings(h,"offset"), active=curr.missed.filter(k=>live.includes(k));
+ let explanation;
+ if(active.length)explanation=(live.length===before.length?"总数仍是四张，但队列成员变了。":"")+display(active)+" 仍待处理，却移到前两位。按页码继续，就看不到这张工单。";
+ else if(curr.repeat.length)explanation="前面插入了新工单。按页码跳过两张，会再次看到 "+display(curr.repeat)+"。";
+ else if(curr.missed.length)explanation=display(curr.missed)+" 已退出筛选。实时列表会忽略这些变化，交班清单仍会交代去向。";
+ else if(curr.added.length)explanation=display(curr.added)+" 刚刚进入筛选。普通游标也可能把它们算进上一班。";
+ else if(mask===0)explanation="队列没变，五种做法都能按原顺序把工单看完。";
+ else explanation="当前组合下，原队列后两张仍排在原位。接班还需要查看第一页工单的最新状态。";
+ $("finding").textContent=explanation;
+ $("methods").innerHTML='<div class="method head"><span>做法</span><span>翻页后返回的编号</span><span>与交班要求对照</span></div>'+Object.entries(names).map(([id,label])=>{
+  const outcome=findings(h,id);
+  return '<div class="method"><strong>'+label+'</strong><div class="flow">'+outcome.pills+'</div><div class="flow judgment">'+outcome.issues+'</div></div>';
+ }).join("");
+ cards(h);
+ $("receipt").textContent=JSON.stringify(h,null,2);
+ $("cmd").textContent="python -m shiftboard.experiment --case "+mask;
+}
+labels.forEach((label,i)=>{
+ const b=document.createElement("button"); b.className="toggle";b.textContent=label;
+ b.addEventListener("click",()=>{mask^=1<<i; render()});$("events").append(b);
+});
+$("summary").innerHTML=Object.entries(names).map(([id,label])=>{
+ const v=payload.report.byMethod[id];
+ return '<tr><th scope="row">'+label+'</th>'+[v.noLostActive,v.exact,v.exactAndFresh].map(n=>'<td>'+n+'/64</td>').join("")+'</tr>';
+}).join("");
+document.querySelectorAll("[data-side]").forEach(el=>el.addEventListener("click",()=>{side=el.dataset.side;cards(payload.data.histories[mask])}));
+$("reset").onclick=()=>{mask=1;side="owner";render()};
+$("clear").onclick=()=>{mask=0;render()};
+$("equal").onclick=()=>{mask=1|8;render()};
+render();
+</script>
+</body>
+</html>

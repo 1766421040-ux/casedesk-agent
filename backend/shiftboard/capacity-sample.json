@@ -1,0 +1,33 @@
+{
+  "sqlite": "3.55.0",
+  "samples": [
+    {
+      "tickets": 500,
+      "messageBytes": 32,
+      "pageSize": 4096,
+      "scanBytes": 77824,
+      "allCheckedIncrement": 61440
+    },
+    {
+      "tickets": 500,
+      "messageBytes": 1024,
+      "pageSize": 4096,
+      "scanBytes": 77824,
+      "allCheckedIncrement": 61440
+    },
+    {
+      "tickets": 5000,
+      "messageBytes": 32,
+      "pageSize": 4096,
+      "scanBytes": 856064,
+      "allCheckedIncrement": 737280
+    },
+    {
+      "tickets": 5000,
+      "messageBytes": 1024,
+      "pageSize": 4096,
+      "scanBytes": 856064,
+      "allCheckedIncrement": 737280
+    }
+  ]
+}

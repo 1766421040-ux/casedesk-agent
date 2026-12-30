@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="standard">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CaseDesk · 工单交班</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;color:#14323c;background:#f3f7f6;--green:#056459;--soft:#e5f5ef;--ink:#102e37;--muted:#556970;--line:#d6e1e0;--red:#973f2b;--rose:#ffefe5}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,button{margin:0}
+body{font-size:15px}
+button,select,input{font:inherit;color:inherit;min-width:0;max-width:100%;border-radius:8px;border:1px solid #b9cbcb;background:white;padding:8px 11px}
+button,summary{cursor:pointer}
+a{color:var(--green);text-underline-offset:4px}
+button{font-size:14px;font-weight:500}
+button:disabled{opacity:.55;cursor:default}
+button:enabled:hover{filter:brightness(.96)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2682c8;outline-offset:3px}
+[hidden],html:not([data-mode=sandbox]) .sandbox{display:none!important}
+.primary{background:var(--green);border-color:var(--green);color:#fff}
+main{max-width:1150px;margin:auto;padding:15px clamp(14px,3vw,33px) 50px}
+.row,.brand,.bar,.actions,.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.actions,.meta{justify-content:flex-start}
+.brand{padding:5px 0 16px;border-bottom:1px solid var(--line)}
+.brand strong{font-size:18px;letter-spacing:.1px}
+.brand a{font-size:14px}
+.muted,.note,.meta{font-size:13px;color:var(--muted)}
+.note{line-height:1.75;margin:9px 0}
+h1{font-size:clamp(24px,3.1vw,34px);line-height:1.4;margin:20px 0 4px}
+h2{font-size:17px;font-weight:650}
+h3{font-size:14px;font-weight:650}
+.card{background:#fff;border-radius:15px;padding:18px 20px;border:1px solid var(--line)}
+.login{margin:45px auto 0;max-width:436px;padding:26px}
+.login h1{font-size:26px;margin:0 0 8px}
+input,select{width:100%}
+label{display:grid;gap:5px;margin:12px 0;font-size:14px;color:#294750}
+.login button,aside .primary{width:100%;margin-top:3px}
+#flash{font-size:14px;margin:13px 0;padding:9px 15px;background:var(--soft);color:#135748;border-radius:7px;border-left:3px solid #168772}
+#flash.bad{background:var(--rose);color:var(--red);border-color:#cf6541}
+.grid{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:14px;align-items:start;margin-top:16px}
+aside{display:grid;gap:12px;min-width:0}
+.counter{background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);border-radius:12px;margin:12px 0 14px}
+.counter span{padding:11px 14px;color:#cce0de;font-size:13px}
+.counter b{display:block;color:#fff;font-size:23px;font-variant-numeric:tabular-nums}
+.counter span + span{border-left:1px solid #314f58}
+.counter .wake b{color:#ffce9d}
+#cohort,#newest,#who,#whoElse,.desc,summary strong{overflow-wrap:anywhere;min-width:0}
+#newest{color:#234c58;background:#edf3f6;padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:12px}
+#newest b{display:block}
+#rows{margin:8px 0 12px}
+details{border-top:1px solid #dfe8e7}
+details:last-child{border-bottom:1px solid #dfe8e7}
+summary{padding:13px 3px;list-style:none;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"›";font-size:23px;line-height:1;color:var(--muted);margin-left:auto}
+details[open] summary:after{transform:rotate(90deg)}
+.title{font-size:15px;flex:1;min-width:0}
+.title .meta{margin-top:4px;gap:5px}
+.seq{font-size:14px;color:#466268;background:#eef3f2;min-width:36px;text-align:center;padding:5px 8px;border-radius:7px;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;color:#44616a;background:#edf3f4;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.tag.good{color:#0a6355;background:var(--soft)}
+.tag.bad{color:var(--red);background:var(--rose)}
+.content{margin:0 0 14px 47px;background:#f5f8f7;padding:13px 15px;border-radius:10px}
+.desc{white-space:pre-wrap;line-height:1.8;margin:8px 0}
+#nav button{padding:6px 11px}
+.tip{font-size:14px;padding:17px;color:var(--muted);background:#fafcfb;border-radius:9px}
+.hint{font-size:13px;color:var(--muted)}
+#loginHint{margin-top:13px}
+#who{font-size:13px}
+#login p strong{font-size:13px}
+.manage{display:none}#management,#panel{scroll-margin:10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ready #panel{order:-1}.ready .manage{display:inline;font-size:13px}aside{grid-template-columns:1fr 1fr}.card{padding:14px}.counter span{padding:9px 11px}.counter b{font-size:21px}.content{margin-left:0}.row h2{flex-basis:100%}}
+@media(max-width:520px){aside{grid-template-columns:1fr}.counter{grid-template-columns:1fr 1fr}.counter span:nth-child(3){border-left:0}.counter span:nth-child(n+3){border-top:1px solid #314f58}.login{margin-top:20px;padding:20px 17px}.actions button{font-size:13px}.bar .muted{flex:auto}summary{gap:7px}.seq{min-width:29px;padding:5px}.title{font-size:14px}.meta{font-size:12px}.actions{gap:6px}.tag{padding:3px 5px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><strong>CaseDesk <span class="muted">工单交班</span></strong><div class="actions"><span id="who"></span><a href="/replay" target="_blank" rel="noopener">看翻页对照</a><button id="exit" hidden>退出</button></div></header>
+<p id="flash" role="status" hidden></p>
+<form id="login" class="card login">
+<h1>核对交班时的工单</h1>
+<p class="muted">清单固定开始时的工单顺序。每次查看都会读最新版本，新增工单归到下一轮。</p>
+<label>演示账号<select id="mail" name="username" autocomplete="username"><option value="agent@aurora.demo">极光数码 · 林晓 · 客服</option><option value="reviewer@aurora.demo">极光数码 · 陈默 · 审批人</option><option value="agent@harbor.demo">海港生活 · 林晓 · 客服</option><option value="reviewer@harbor.demo">海港生活 · 陈默 · 审批人</option></select></label>
+<label>演示密码<input type="password" required autocomplete="current-password" id="password" placeholder="DemoPass!2026"></label>
+<button class="primary">登录交班台</button>
+<p class="note" id="loginHint">合成工单专用。初始密码为 <strong>DemoPass!2026</strong>。可用另一个浏览器标签登录接班账号。</p>
+<p class="note sandbox">当前使用临时数据库，服务停止后清空。可在工单中演示结案或重开。</p>
+</form>
+<div id="workspace" hidden>
+<h1>交班清单</h1><p class="muted">只收录建立清单时符合筛选的待处理工单。已读只代表查看过对应版本，不会审批、付款或结案。</p>
+<div class="grid" id="board">
+<aside id="management">
+<form class="card" id="capture"><h2>建立清单</h2>
+<label>关键词<input type="search" id="q" placeholder="留空查看全部待处理工单" maxlength="180"></label>
+<label>接班人<select id="peer"></select></label>
+<button class="primary">新建一份清单</button>
+<p class="note">只有本人和明确指定的同事能看到这份清单及其筛选词。未指定时仅自己可见。</p>
+</form>
+<div class="card"><h2>我可以查看的清单</h2>
+<label>选择清单<select id="inbox"></select></label>
+<button id="reload">刷新列表和工单</button>
+<p class="note">清单默认保留 24 小时。刷新不会改变这轮的成员和次序。</p>
+</div>
+<div class="card sandbox"><h2>模拟班中变化</h2><p class="note">只修改当前演示库。展开工单可演示结案或重开，随后在另一标签刷新。</p><button id="add">录入一张演示工单</button></div>
+</aside>
+<section class="card" id="panel">
+<div id="empty" class="tip">暂时没有交班清单。请先新建一份，或让交班人把你选作接班人。</div>
+<div id="body" hidden>
+<div class="row"><h2 id="cohort"></h2><a href="#management" class="manage">新建或切换清单</a><button id="read">刷新当前页</button></div>
+<p class="note" id="whoElse"></p>
+<div class="counter" id="summary"></div>
+<div id="newest" hidden></div>
+<div class="bar"><h3 id="state"></h3><div class="actions"><button id="jump">定位首张未读</button><button id="nextRound" class="primary">按原条件开下一轮</button></div></div>
+<p class="note">下一轮沿用当前关键词，只继承本人已读且版本未变的工单。新清单默认只给本人，指定接班人请另建清单。</p>
+<div id="rows"></div>
+<div class="bar" id="nav"><span class="muted" id="page"></span><div class="actions"><button id="back">上一页</button><button id="more">下一页</button></div></div>
+<p class="note" id="foot"></p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), base="/api/shiftboard";
+const temporary=document.documentElement.dataset.mode==="sandbox";
+let token="", user=null, list=[], peers=[], current=null, pending=null, busy=false;
+const pageSize=temporary?2:8;
+function focusPanel(){if(matchMedia("(max-width:760px)").matches)$("panel").scrollIntoView()}
+const when=t=>new Date(1000*t).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+const make=(tag,cls,value)=>{const e=document.createElement(tag); if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
+const person=id=>id===user.id?user.name:peers.find(p=>p.id===id)?.name||id;
+const titleOf=s=>s.q?"筛选「"+s.q+"」":"全部待处理工单";
+const flag={checked:"已看过",unchecked:"未读",stale:"版本已变",unavailable:"不可用"};
+const situation={open:"待处理",resolved:"已结案",awaiting_approval:"待审批",rejected:"已拒绝"};
+function flash(text="",bad=false){$("flash").textContent=text;$("flash").className=bad?"bad":"";$("flash").hidden=!text}
+async function api(path,data){
+ const headers={};if(token)headers.Authorization="Bearer "+token;
+ const opts={headers,cache:"no-store"};
+ if(data!==undefined){opts.method="POST";headers["Content-Type"]="application/json";opts.body=JSON.stringify(data)}
+ const result=await fetch(path,opts);
+ const body=await result.json();
+ if(!result.ok){
+  if(result.status===401)clearSession();
+  const err=new Error(body.error?.message||"操作没有完成，请刷新工单。");err.code=body.error?.code;
+  throw err;
+ }
+ return body;
+}
+function clearSession(){
+ token="";user=null;current=null;pending=null;peers=[];list=[];
+ $("q").value="";$("password").value="";
+ ["who","rows","newest","inbox","peer","cohort","summary","whoElse","state","page","foot"].forEach(id=>$(id).replaceChildren());
+ $("board").classList.remove("ready");
+ $("body").hidden=$("workspace").hidden=$("exit").hidden=true;
+ $("login").hidden=false;
+}
+async function action(fn){
+ if(busy)return;busy=true;flash();document.querySelector("main").inert=true;
+ try{await fn()}catch(err){
+  if(err.code==="VERSION_CHANGED"&&current){try{await page(current.scan.id,current.offset)}catch{}}
+  if(["SCAN_EXPIRED","SCAN_NOT_FOUND"].includes(err.code)){current=null;pending=null;$("board").classList.remove("ready");$("body").hidden=true;$("empty").hidden=false;$("empty").textContent="清单已过期或不可用，请刷新列表。"}
+  flash(err.message,true);
+ }finally{busy=false;document.querySelector("main").inert=false}
+}
+async function inbox(prefer=null,offset=0){
+ const data=await api(base);peers=data.peers;list=data.scans;
+ const selected=$("peer").value;
+ $("peer").replaceChildren(new Option("只给自己",""),...peers.map(p=>new Option(p.name,p.id)));
+ if(peers.some(p=>p.id===selected))$("peer").value=selected;
+ $("inbox").replaceChildren(...list.map(s=>new Option((s.ownerId===user.id?"我建的":"接收的")+" · "+when(s.capturedAt)+" · "+titleOf(s)+" · "+s.total+" 张",s.id)));
+ $("empty").hidden=list.length>0;$("body").hidden=!list.length;$("inbox").disabled=!list.length;
+ if(!list.length){
+  current=null;$("board").classList.remove("ready");$("inbox").add(new Option("还没有清单",""));$("empty").textContent="暂时没有交班清单。请新建一份，或让同事指定你为接班人。";return;
+ }
+ const chosen=list.find(s=>s.id===prefer)||list[0];
+ await page(chosen.id,chosen.id===prefer?offset:0);
+}
+async function page(id,offset=0){
+ const report=await api(base+"/"+encodeURIComponent(id)+"?offset="+offset+"&limit="+pageSize);
+ current=report;$("inbox").value=id;draw();
+}
+async function reload(){return inbox(current?.scan.id,current?.offset||0)}
+async function refresh(){return page(current.scan.id,current.offset)}
+async function capture(spec){
+ const body=JSON.stringify(spec);
+ if(!pending||body!==pending.body)pending={body,key:crypto.randomUUID()};
+ const data=await api(base,{...spec,requestId:pending.key});
+ await inbox(data.scan.id);focusPanel();
+ pending=null;flash(data.replayed?"已找回同一份清单。":"清单已建立，共 "+data.scan.total+" 张。");
+}
+function draw(){
+ const {scan:s,items,summary:c,newMatches,newest,asOf,offset}=current;
+ $("board").classList.add("ready");$("body").hidden=false;$("empty").hidden=true;
+ $("cohort").textContent=titleOf(s)+" · "+s.total+" 张";
+ $("whoElse").textContent=person(s.ownerId)+" 建立于 "+when(s.capturedAt)+(s.recipientId?"，接班人 "+person(s.recipientId)+"。对方已看过 "+c.peerChecked+" 张当前版本。":"，仅本人可见。");
+ $("summary").replaceChildren(...[["本人已读",c.checked],["已读失效",c.stale],["退出筛选",c.departed],["筛选中新进",newMatches]].map(([k,v],i)=>{
+  const e=make("span",i>0&&v?"wake":"",k);e.append(make("b","",v));return e;
+ }));
+ $("newest").hidden=!newMatches;$("newest").replaceChildren();
+ if(newMatches)$("newest").append(make("b","","当前另有 "+newMatches+" 张符合筛选的工单不在本轮清单中。"),make("span","","下一轮会收进到时仍符合条件的工单。"+(newMatches>3?"按创建时间列出三张，分别为":"包括")+newest.map(t=>t.subject).join("、")+"。"));
+ $("state").textContent="尚未查看当前版 "+(s.total-c.checked)+" 张"+(c.missing?"，含不可用 "+c.missing+" 张":"");
+ $("jump").disabled=c.nextUnchecked===null;
+ $("rows").replaceChildren(...items.map(card));
+ if(!items.length)$("rows").append(make("p","tip","本轮开始时没有匹配项。可刷新检查新进工单，按原条件开下一轮。"));
+ $("back").disabled=!offset;$("more").disabled=offset+items.length>=s.total;
+ $("page").textContent=(items.length?(offset+1)+"–"+(offset+items.length):0)+" / "+s.total+" 张";
+ $("foot").textContent="读取于 "+when(asOf)+" · 到期 "+when(s.expiresAt)+" · 沿用本人已读 "+c.carried+" 张。";
+}
+function card(r){
+ const box=make("details"), summary=make("summary"), title=make("div","title");
+ const tags=make("div","meta"), gone=r.membership==="left";
+ const version=r.version===null?"不可用":r.version===r.initialVersion?"v"+r.version:"v"+r.initialVersion+" → v"+r.version;
+ const details=make("div","content");
+ title.append(make("strong","",r.subject||"原工单不可用"));
+ tags.append(make("span","",version));
+ if(r.status)tags.append(make("span","",situation[r.status]||r.status));
+ if(gone)tags.append(make("span","tag bad","已退出筛选"));
+ if(r.membership==="changed")tags.append(make("span","tag bad","本轮有变动"));
+ if(r.carried)tags.append(make("span","tag good","上轮已读"));
+ title.append(tags);
+ summary.append(make("span","seq",String(r.position+1).padStart(2,"0")),title,
+  make("span","tag "+(r.check==="checked"?"good":r.check==="unchecked"?"":"bad"),flag[r.check]));
+ details.append(make("p","meta","编号 "+r.ticketId+(r.orderId?" · "+r.orderId:"")));
+ if(r.checkedAt)details.append(make("p","note","本人于 "+when(r.checkedAt)+" 看过 v"+r.checkedVersion+"。"));
+ if(r.peerChecked)details.append(make("p","note","交接对方已确认看过此版。"));
+ if(r.description)details.append(make("p","desc",r.description));
+ const buttons=make("div","actions");
+ if(r.version&&r.check!=="checked"){
+  const mark=make("button","primary","看过 v"+r.version);
+  mark.onclick=()=>action(async()=>{await api(base+"/"+current.scan.id+"/checks",{ticketId:r.ticketId,version:r.version});await refresh();flash("已确认看过这一版，不改变工单状态。")});buttons.append(mark);
+ }
+ if(temporary&&["open","resolved"].includes(r.status)){
+  const resolve=r.status==="open", change=make("button","",resolve?"演示结案":"演示重开");
+  change.onclick=()=>action(async()=>{await api("/api/tickets/"+encodeURIComponent(r.ticketId)+"/transition",{expectedVersion:r.version,action:resolve?"resolve":"reopen",reason:"仅用于交班台临时演示"});await refresh();flash("已更新临时工单。另一标签需刷新才能读到新版本。")});buttons.append(change);
+ }
+ details.append(buttons);box.append(summary,details);return box;
+}
+$("login").onsubmit=event=>{event.preventDefault();action(async()=>{
+ const auth=await api("/api/auth/login",{email:$("mail").value,password:$("password").value});
+ token=auth.token;user=auth.user;$("who").textContent=user.tenantName+" · "+user.name;$("password").value="";
+ $("exit").hidden=$("workspace").hidden=false;$("login").hidden=true;await inbox();
+})};
+$("exit").onclick=()=>action(async()=>{try{await api("/api/auth/logout",{})}finally{clearSession()}});
+$("capture").onsubmit=event=>{event.preventDefault();action(()=>capture({q:$("q").value.trim(),recipientId:$("peer").value||null}))};
+$("nextRound").onclick=()=>action(()=>capture({previousId:current.scan.id,q:current.scan.q,recipientId:null}));
+$("inbox").onchange=()=>action(async()=>{const target=$("inbox").value;try{await page(target);focusPanel()}catch(e){$("inbox").value=current?.scan.id||"";throw e}});
+$("reload").onclick=()=>action(async()=>{await reload();focusPanel()});
+$("read").onclick=()=>action(refresh);
+$("back").onclick=()=>action(()=>page(current.scan.id,Math.max(current.offset-pageSize,0)));
+$("more").onclick=()=>action(()=>page(current.scan.id,current.offset+pageSize));
+$("jump").onclick=()=>action(()=>page(current.scan.id,Math.floor(current.summary.nextUnchecked/pageSize)*pageSize));
+if(temporary)$("add").onclick=()=>action(async()=>{
+ await api("/api/tickets",{subject:"新到 · 配送进度查询",description:"演示工单，请帮忙确认包裹何时送达。",customerName:"模拟客户"});
+ await reload();flash("临时库新增了一张演示工单。已有清单顺序不变。");if(current)focusPanel();
+});
+</script>
+</body>
+</html>

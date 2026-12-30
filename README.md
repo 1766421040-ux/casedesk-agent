@@ -2,6 +2,8 @@
 
 简体中文 · [English](README.en.md) · [快速启动](#快速启动) · [试判八张工单](backend/review_queue/practice.html?raw=1) · [主管抽查](docs/漏单抽查.md) · [验证与证据](#验证与证据) · [运行与复核命令](docs/运行与复核.md)
 
+**[在线演示 · 模拟工单交接](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+
 [![CaseDesk checks](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 

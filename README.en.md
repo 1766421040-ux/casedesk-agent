@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English · [Quick start](#quick-start) · [Try eight tickets](backend/review_queue/practice.html?raw=1) · [Reviewer spot checks](docs/漏单抽查.md) · [Verification and evidence](#verification-and-evidence) · [Runbook](docs/运行与复核.md)
 
+**[Try a case handoff (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/casedesk-agent.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 [![CaseDesk checks](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/casedesk-agent/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
